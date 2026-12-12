@@ -289,18 +289,7 @@ def test_watchlists_replace_config_watchlists_reset_to_default():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.watchlists.replace_all(
-            request=[
-                {
-                    "name": "<value>",
-                    "symbols": [
-                        "AAPL",
-                        "GOOGL",
-                        "MSFT",
-                    ],
-                },
-            ]
-        )
+        res = fd_client.watchlists.replace_all(request=[])
         assert res.http_meta is not None
         assert res.http_meta.response is not None
         assert res.http_meta.response.status_code == 201
