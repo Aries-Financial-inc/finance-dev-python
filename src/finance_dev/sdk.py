@@ -45,7 +45,6 @@ if TYPE_CHECKING:
     from finance_dev.stocks import Stocks
     from finance_dev.technicalanalysis_sdk import TechnicalAnalysisSDK
     from finance_dev.users import Users
-    from finance_dev.watchlist_sdk import WatchlistSDK
     from finance_dev.watchlists import Watchlists
 
 
@@ -160,7 +159,6 @@ class FinanceDev(BaseSDK):
     chart: "Chart"
     company: "Company"
     watchlists: "Watchlists"
-    watchlist: "WatchlistSDK"
     corporate_actions: "CorporateActions"
     economy: "Economy"
     market: "Market"
@@ -192,7 +190,6 @@ class FinanceDev(BaseSDK):
         "chart": ("finance_dev.chart", "Chart"),
         "company": ("finance_dev.company", "Company"),
         "watchlists": ("finance_dev.watchlists", "Watchlists"),
-        "watchlist": ("finance_dev.watchlist_sdk", "WatchlistSDK"),
         "corporate_actions": ("finance_dev.corporateactions", "CorporateActions"),
         "economy": ("finance_dev.economy", "Economy"),
         "market": ("finance_dev.market", "Market"),

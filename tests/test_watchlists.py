@@ -316,6 +316,63 @@ def test_watchlists_replace_config_watchlists_reset_to_default():
         )
 
 
+def test_watchlists_delete_config_watchlist_by_id_deleted():
+    test_http_client = create_test_http_client("deleteConfigWatchlistById-deleted")
+
+    with FinanceDev(
+        server_url=os.getenv("TEST_SERVER_URL", "http://localhost:18080"),
+        client=test_http_client,
+        security=models.Security(
+            client_id="<YOUR_CLIENT_ID_HERE>",
+            client_secret="<YOUR_CLIENT_SECRET_HERE>",
+            token_url="/_mockserver/oauth2/token",
+        ),
+    ) as fd_client:
+        assert fd_client is not None
+
+        res = fd_client.watchlists.delete(watchlist_id=12345)
+        assert res.http_meta is not None
+        assert res.http_meta.response is not None
+        assert res.http_meta.response.status_code == 200
+        assert res.watchlist is not None
+        assert res.watchlist == models.Watchlist(
+            id=12345,
+            name="Tech Stocks",
+            symbols=[
+                "AAPL",
+                "GOOGL",
+                "MSFT",
+            ],
+        )
+
+
+def test_watchlists_delete_config_watchlist_by_id_reset_to_default():
+    test_http_client = create_test_http_client(
+        "deleteConfigWatchlistById-resetToDefault"
+    )
+
+    with FinanceDev(
+        server_url=os.getenv("TEST_SERVER_URL", "http://localhost:18080"),
+        client=test_http_client,
+        security=models.Security(
+            client_id="<YOUR_CLIENT_ID_HERE>",
+            client_secret="<YOUR_CLIENT_SECRET_HERE>",
+            token_url="/_mockserver/oauth2/token",
+        ),
+    ) as fd_client:
+        assert fd_client is not None
+
+        res = fd_client.watchlists.delete(watchlist_id=12345)
+        assert res.http_meta is not None
+        assert res.http_meta.response is not None
+        assert res.http_meta.response.status_code == 200
+        assert res.watchlist is not None
+        assert res.watchlist == models.Watchlist(
+            id=12345,
+            name="Default",
+        )
+
+
 def test_watchlists_get_config_watchlist_by_id_found():
     test_http_client = create_test_http_client("getConfigWatchlistById-found")
 
