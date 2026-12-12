@@ -409,7 +409,6 @@ def test_orders_preview_order():
 
         res = fd_client.orders.preview(
             request={
-                "account_id": "<id>",
                 "currency": "USD",
                 "legs": [
                     {
