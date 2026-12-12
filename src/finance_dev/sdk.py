@@ -35,6 +35,8 @@ if TYPE_CHECKING:
     from finance_dev.options import Options
     from finance_dev.orders import Orders
     from finance_dev.ownership import Ownership
+    from finance_dev.predictionmarketcategories import PredictionMarketCategories
+    from finance_dev.predictionorders import PredictionOrders
     from finance_dev.predictions import Predictions
     from finance_dev.signals import Signals
     from finance_dev.stockalternative import StockAlternative
@@ -44,6 +46,7 @@ if TYPE_CHECKING:
     from finance_dev.technicalanalysis_sdk import TechnicalAnalysisSDK
     from finance_dev.users import Users
     from finance_dev.watchlist_sdk import WatchlistSDK
+    from finance_dev.watchlists import Watchlists
 
 
 class FinanceDev(BaseSDK):
@@ -156,6 +159,7 @@ class FinanceDev(BaseSDK):
     calendar: "Calendar"
     chart: "Chart"
     company: "Company"
+    watchlists: "Watchlists"
     watchlist: "WatchlistSDK"
     corporate_actions: "CorporateActions"
     economy: "Economy"
@@ -173,6 +177,8 @@ class FinanceDev(BaseSDK):
     options: "Options"
     orders: "Orders"
     predictions: "Predictions"
+    prediction_market_categories: "PredictionMarketCategories"
+    prediction_orders: "PredictionOrders"
     signals: "Signals"
     stock_alternative: "StockAlternative"
     stock_estimates: "StockEstimates"
@@ -185,6 +191,7 @@ class FinanceDev(BaseSDK):
         "calendar": ("finance_dev.calendar", "Calendar"),
         "chart": ("finance_dev.chart", "Chart"),
         "company": ("finance_dev.company", "Company"),
+        "watchlists": ("finance_dev.watchlists", "Watchlists"),
         "watchlist": ("finance_dev.watchlist_sdk", "WatchlistSDK"),
         "corporate_actions": ("finance_dev.corporateactions", "CorporateActions"),
         "economy": ("finance_dev.economy", "Economy"),
@@ -205,6 +212,11 @@ class FinanceDev(BaseSDK):
         "options": ("finance_dev.options", "Options"),
         "orders": ("finance_dev.orders", "Orders"),
         "predictions": ("finance_dev.predictions", "Predictions"),
+        "prediction_market_categories": (
+            "finance_dev.predictionmarketcategories",
+            "PredictionMarketCategories",
+        ),
+        "prediction_orders": ("finance_dev.predictionorders", "PredictionOrders"),
         "signals": ("finance_dev.signals", "Signals"),
         "stock_alternative": ("finance_dev.stockalternative", "StockAlternative"),
         "stock_estimates": ("finance_dev.stockestimates", "StockEstimates"),
