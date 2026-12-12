@@ -38,7 +38,7 @@ workflows:
           - condition: $response.header.Content-Type == application/json
           - context: $response.body
             condition: |
-              {"accountId":"TEST-ACCOUNT-001","amountAvailableToWithdraw":"100000","balance":"248874.14377781","costOfPositions":"180000","credit":"0","creditRemaining":"0","dayOpenPnl":"512.14","dayRealizedPnl":"37.5","dayTotalPnl":"549.64","dayTradeBuyingPower":"50000","dayTradeOvernightRegTBuyingPower":"48000","freestockFrozenCash":"0","grossMargin":"120000","heldBackFunds":"0","intradayMarginBalance":"7000","maintReq":"75000","marketValue":"180836.64377781","netBuyingPower":"125000.5","openPnl":"836.64377781","optionBuyingPower":"25000","pdt":"0","pdtCreditRemaining":"0","pendingOrdersCount":0,"pendingOrdersMarginRequirements":"0","realizedPl":"37.5","settledFunds":"100000","sma":"0","smaCreditRemaining":"0","sodFundsAvailableDate":"2026-01-14","sodGrossFundsAvailable":"100000","sodMarginTradeBalance":"-40000","sodNetFundsAvailable":"98500","sodPositionsMarketValue":"180000","sodTtlEquity":"248000","sodTtlEquityUpdatedAt":"2026-01-15T09:30:00Z","startOfDayCash":"95000","stockBuyingPower":"125000.5","unrealizedPl":"836.64377781","unsettledFunds":"5000","valueBought":"45000","valueSold":"12000"}
+              {"accountId":"TEST-ACCOUNT-001","amountAvailableToWithdraw":"100000","balance":"248874.14377781","cashBalance":"105000","costOfPositions":"180000","credit":"0","creditRemaining":"0","dayOpenPnl":"512.14","dayRealizedPnl":"37.5","dayTotalPnl":"549.64","dayTradeBuyingPower":"50000","dayTradeOvernightRegTBuyingPower":"48000","fundsAvailableForWithdrawal":"98500","grossMargin":"120000","heldBackFunds":"0","intradayMarginBalance":"7000","maintReq":"75000","netBuyingPower":"125000.5","openPnl":"836.64377781","optionBuyingPower":"25000","pdt":"0","pdtCreditRemaining":"0","pendingOrdersCount":0,"pendingOrdersMarginRequirements":"0","realizedPl":"37.5","settledFunds":"100000","sma":"0","smaCreditRemaining":"0","sodFundsAvailableDate":"2026-01-14","sodGrossFundsAvailable":"100000","sodMarginTradeBalance":"-40000","sodNetFundsAvailable":"98500","sodPositionsMarketValue":"180000","sodTtlEquity":"248000","sodTtlEquityUpdatedAt":"2026-01-15T09:30:00Z","startOfDayCash":"95000","stockBuyingPower":"125000.5","unrealizedPl":"836.64377781","unsettledFunds":"5000","valueBought":"45000","valueSold":"12000"}
             type: simple
     x-speakeasy-test-group: accounts
     x-speakeasy-test-rebuild: true
@@ -53,7 +53,7 @@ workflows:
             condition: |
               {"accounts":[]}
             type: simple
-    x-speakeasy-test-group: Users_accounts
+    x-speakeasy-test-group: accounts
     x-speakeasy-test-rebuild: true
   - workflowId: getAnalystInsights
     steps:
@@ -212,7 +212,7 @@ workflows:
             condition: |
               [{"change":1.25,"changePercent":0.72,"isETF":false,"lastPrice":175.43,"logoUrl":"https://cdn.example.com/logos/AAPL.png","previousClose":174.18,"sector":"Technology","sicCode":"3571","symbol":"AAPL","timestamp":1736956800,"type":"stock","volume":52000000}]
             type: simple
-    x-speakeasy-test-group: topMostActive
+    x-speakeasy-test-group: analytics
     x-speakeasy-test-rebuild: true
   - workflowId: getOptionsETFsTopVolume
     steps:
@@ -373,7 +373,7 @@ workflows:
             condition: |
               {"conferenceCalls":[{"accessCode":"987654","date":"2024-01-16","exchange":"NASDAQ","id":"123456","importance":5,"internationalNum":"+1-212-123-4567","name":"Apple Inc.","notes":"Q1 FY2024 Earnings Call","phoneNum":"1-800-123-4567","reservationNum":"","startTime":"5:00 PM ET","ticker":"AAPL","time":"17:00:00","updated":1705401600,"webcastUrl":"https://investor.apple.com/earnings"}]}
             type: simple
-    x-speakeasy-test-group: calendars
+    x-speakeasy-test-group: calendar
     x-speakeasy-test-rebuild: true
   - workflowId: getEarningsCalendar
     steps:
@@ -419,7 +419,7 @@ workflows:
             condition: |
               [{"analystRating":{"averageReturn":"15.3%","currentRating":"Buy","priceTarget":200.5,"successRate":"72%","totalRatings":45},"date":"2024-01-16","epsActual":2.18,"epsEstimate":2.1,"epsSurprise":0.08,"hour":"amc","importance":3,"logo":{"logoDark":"https://example.com/aapl-dark.png","logoLight":"https://example.com/aapl-light.png"},"marketCap":2850000,"name":"Apple Inc.","quarter":1,"revenueActual":119580000000,"revenueEstimate":118000000000,"revenueSurprise":1580000000,"symbol":"AAPL","time":"06:45:00","year":2024}]
             type: simple
-    x-speakeasy-test-group: calendars
+    x-speakeasy-test-group: calendar
     x-speakeasy-test-rebuild: true
   - workflowId: getEconomicsCalendar
     steps:
@@ -440,9 +440,9 @@ workflows:
           - condition: $response.header.Content-Type == application/json
           - context: $response.body
             condition: |
-              {"events":[{"calendarID":"te_395222","category":"Continuing Jobless Claims","country":"United States","date":"2026-03-05","event":"Continuing Jobless Claims","forecast":"1850K","importance":1,"lastUpdate":"2026-03-03T10:49:26.58","previous":"1833K","reference":"Feb/21","referenceDate":"2026-02-21T00:00:00Z","source":"U.S. Department of Labor","sourceUrl":"http://www.dol.gov","symbol":"UNITEDSTACONJOBCLA","teForecast":"1840.0K","ticker":"UNITEDSTACONJOBCLA","time":"13:30:00","unit":"K"}]}
+              {"events":[{"calendarID":"te_395222","category":"Continuing Jobless Claims","country":"United States","date":"2026-03-05","event":"Continuing Jobless Claims","forecast":"1850K","importance":1,"lastUpdate":"2026-03-03T10:49:26.58","previous":"1833K","reference":"Feb/21","referenceDate":"2026-02-21T00:00:00","source":"U.S. Department of Labor","sourceUrl":"http://www.dol.gov","symbol":"UNITEDSTACONJOBCLA","teForecast":"1840.0K","ticker":"UNITEDSTACONJOBCLA","time":"13:30:00","unit":"K"}]}
             type: simple
-    x-speakeasy-test-group: calendars
+    x-speakeasy-test-group: calendar
     x-speakeasy-test-rebuild: true
   - workflowId: getHistoricalData
     steps:
@@ -459,7 +459,7 @@ workflows:
             condition: |
               [{"category":"Employment","country":"US","dateTime":"2026-01-15T08:30:00Z","frequency":"monthly","historicalDataSymbol":"USURTOT","lastUpdate":"2026-01-15T08:30:00Z","value":3.7}]
             type: simple
-    x-speakeasy-test-group: calendars
+    x-speakeasy-test-group: calendar
     x-speakeasy-test-rebuild: true
   - workflowId: getMergersAndAcquisitions
     steps:
@@ -488,7 +488,7 @@ workflows:
             condition: |
               {}
             type: simple
-    x-speakeasy-test-group: calendars
+    x-speakeasy-test-group: calendar
     x-speakeasy-test-rebuild: true
   - workflowId: getChartConfig
     steps:
@@ -864,7 +864,7 @@ workflows:
             condition: |
               {"peers":["AAPL","DELL","WDC","SNDK","HPE","PSTG","HPQ","NTAP","SMCI","IONQ","QUBT","CMPO"]}
             type: simple
-    x-speakeasy-test-group: companies
+    x-speakeasy-test-group: company
     x-speakeasy-test-rebuild: true
   - workflowId: getCompanyProfile-default
     steps:
@@ -900,7 +900,7 @@ workflows:
             condition: |
               {"user_id":98765,"watchlist":[{"id":12345,"name":"Tech Stocks","symbols":["AAPL","GOOGL","MSFT"]}, {"id":12346,"name":"Finance","symbols":["JPM","BAC","GS"]}]}
             type: simple
-    x-speakeasy-test-group: watchlists
+    x-speakeasy-test-group: watchlist_SDK
     x-speakeasy-test-rebuild: true
   - workflowId: createConfigWatchlist-createWatchlist
     steps:
@@ -921,7 +921,7 @@ workflows:
             condition: |
               {}
             type: simple
-    x-speakeasy-test-group: watchlists
+    x-speakeasy-test-group: watchlist_SDK
     x-speakeasy-test-rebuild: true
   - workflowId: createConfigWatchlist-created
     steps:
@@ -942,7 +942,7 @@ workflows:
             condition: |
               {"id":12345,"name":"Tech Stocks","symbols":["AAPL","GOOGL","MSFT"]}
             type: simple
-    x-speakeasy-test-group: watchlists
+    x-speakeasy-test-group: watchlist_SDK
     x-speakeasy-test-rebuild: true
   - workflowId: createConfigWatchlist-createdWithInvalidSymbols
     steps:
@@ -963,7 +963,7 @@ workflows:
             condition: |
               {"id":12346,"invalid_symbols":["NOTASYMBOL"],"name":"Tech Stocks","symbols":["AAPL","GOOGL"]}
             type: simple
-    x-speakeasy-test-group: watchlists
+    x-speakeasy-test-group: watchlist_SDK
     x-speakeasy-test-rebuild: true
   - workflowId: replaceConfigWatchlists-replaceAll
     steps:
@@ -989,7 +989,7 @@ workflows:
             condition: |
               {}
             type: simple
-    x-speakeasy-test-group: watchlists
+    x-speakeasy-test-group: watchlist_SDK
     x-speakeasy-test-rebuild: true
   - workflowId: replaceConfigWatchlists-resetAll
     steps:
@@ -1005,7 +1005,7 @@ workflows:
             condition: |
               {}
             type: simple
-    x-speakeasy-test-group: watchlists
+    x-speakeasy-test-group: watchlist_SDK
     x-speakeasy-test-rebuild: true
   - workflowId: replaceConfigWatchlists-replaced
     steps:
@@ -1026,7 +1026,7 @@ workflows:
             condition: |
               {"user_id":98765,"watchlist":[{"id":12345,"name":"Tech Stocks","symbols":["AAPL","GOOGL","MSFT"]}, {"id":12347,"name":"Finance","symbols":["JPM","BAC","GS"]}]}
             type: simple
-    x-speakeasy-test-group: watchlists
+    x-speakeasy-test-group: watchlist_SDK
     x-speakeasy-test-rebuild: true
   - workflowId: replaceConfigWatchlists-resetToDefault
     steps:
@@ -1034,21 +1034,16 @@ workflows:
         operationId: replaceConfigWatchlists
         requestBody:
           contentType: application/json
-          payload:
-            - name: <value>
-              symbols:
-                - AAPL
-                - GOOGL
-                - MSFT
+          payload: []
         successCriteria:
           - condition: $statusCode == 201
           - condition: $response.header.Content-Type == application/json
           - context: $response.body
             condition: |
-              {"user_id":98765,"watchlist":[{"id":12348,"name":"Default","symbols":[]}]}
+              {"user_id":98765,"watchlist":[{"id":12348,"name":"Default"}]}
             type: simple
     x-speakeasy-test-group: watchlists
-    x-speakeasy-test-rebuild: true
+    x-speakeasy-test-rebuild: false
   - workflowId: deleteConfigWatchlistById-deleted
     steps:
       - stepId: test
@@ -1064,7 +1059,7 @@ workflows:
             condition: |
               {"id":12345,"name":"Tech Stocks","symbols":["AAPL","GOOGL","MSFT"]}
             type: simple
-    x-speakeasy-test-group: watchlists
+    x-speakeasy-test-group: watchlist_SDK
     x-speakeasy-test-rebuild: true
   - workflowId: deleteConfigWatchlistById-resetToDefault
     steps:
@@ -1079,10 +1074,10 @@ workflows:
           - condition: $response.header.Content-Type == application/json
           - context: $response.body
             condition: |
-              {"id":12345,"name":"Default","symbols":[]}
+              {"id":12345,"name":"Default"}
             type: simple
     x-speakeasy-test-group: watchlists
-    x-speakeasy-test-rebuild: true
+    x-speakeasy-test-rebuild: false
   - workflowId: getConfigWatchlistById-found
     steps:
       - stepId: test
@@ -1098,7 +1093,7 @@ workflows:
             condition: |
               {"id":12345,"name":"Tech Stocks","symbols":["AAPL","GOOGL","MSFT"]}
             type: simple
-    x-speakeasy-test-group: watchlists
+    x-speakeasy-test-group: watchlist_SDK
     x-speakeasy-test-rebuild: true
   - workflowId: updateConfigWatchlistById-addAndRemoveSymbols
     steps:
@@ -1122,7 +1117,7 @@ workflows:
             condition: |
               {}
             type: simple
-    x-speakeasy-test-group: watchlists
+    x-speakeasy-test-group: watchlist_SDK
     x-speakeasy-test-rebuild: true
   - workflowId: updateConfigWatchlistById-renameWatchlist
     steps:
@@ -1143,7 +1138,7 @@ workflows:
             condition: |
               {}
             type: simple
-    x-speakeasy-test-group: watchlists
+    x-speakeasy-test-group: watchlist_SDK
     x-speakeasy-test-rebuild: true
   - workflowId: updateConfigWatchlistById-renamed
     steps:
@@ -1167,7 +1162,7 @@ workflows:
             condition: |
               {"id":12345,"name":"Growth Stocks","symbols":["AAPL","GOOGL","MSFT"]}
             type: simple
-    x-speakeasy-test-group: watchlists
+    x-speakeasy-test-group: watchlist_SDK
     x-speakeasy-test-rebuild: true
   - workflowId: updateConfigWatchlistById-symbolsUpdated
     steps:
@@ -1191,7 +1186,7 @@ workflows:
             condition: |
               {"id":12345,"name":"Growth Stocks","symbols":["AAPL","GOOGL","TSLA"]}
             type: simple
-    x-speakeasy-test-group: watchlists
+    x-speakeasy-test-group: watchlist_SDK
     x-speakeasy-test-rebuild: true
   - workflowId: updateConfigWatchlistById-symbolsUpdatedWithInvalid
     steps:
@@ -1215,7 +1210,7 @@ workflows:
             condition: |
               {"id":12345,"invalid_symbols":["NOTASYMBOL"],"name":"Growth Stocks","symbols":["AAPL","GOOGL"]}
             type: simple
-    x-speakeasy-test-group: watchlists
+    x-speakeasy-test-group: watchlist_SDK
     x-speakeasy-test-rebuild: true
   - workflowId: getDividends-default
     steps:
@@ -1565,7 +1560,7 @@ workflows:
             condition: |
               {"count":1,"results":{"AAPL":true}}
             type: simple
-    x-speakeasy-test-group: marketData
+    x-speakeasy-test-group: market
     x-speakeasy-test-rebuild: true
   - workflowId: searchEtbSymbols-mixedCase
     steps:
@@ -1585,7 +1580,7 @@ workflows:
             condition: |
               {"count":3,"results":{"AAPL":true,"GME":false,"MSFT":true}}
             type: simple
-    x-speakeasy-test-group: marketData
+    x-speakeasy-test-group: market
     x-speakeasy-test-rebuild: true
   - workflowId: getMarketHolidays-default
     steps:
@@ -1636,7 +1631,7 @@ workflows:
             condition: |
               {"data":[{"EPS3YearGrowthRate":17.6111,"EPS5YearGrowthRate":11.0713,"EPSDiluted":2.84,"EPSLatest12Month":18.3333,"PE":32.181,"askExchange":"BATS|BATS Trading","askPrice":268,"askSize":500,"assets":379297000,"avgVolume4Weeks":38174153,"bidExchange":"EDGX|Direct Edge X","bidPrice":267.5,"bidSize":1400,"closePrice":273.43,"dividend":0.26,"hasOptions":true,"high52WeekDate":"2025-12-03T00:00:00Z","high52WeekPrice":288.62,"highPrice":273.06,"instrumentType":"Equity","isETF":false,"lastPrice":271.06,"liabilities":291107000,"longTermDebt":905090000,"low52WeekDate":"2025-04-08","low52WeekPrice":169.2101,"lowPrice":269.65,"marketCap":30064771072,"midPrice":267.75,"name":"Apple Inc.","netChange":-3.53,"openPrice":272.78,"price":267.53,"quoteTimestamp":"2026-04-27T05:38:09.901000-04:00","sharesOutstanding":14681140,"shortSaleRestricted":0,"sicCode":3663,"size":1,"spread":0.5,"symbol":"AAPL","tick":0,"totalVolume":300562,"tradeExchange":"PACF|NYSE ARCA (Pacific)","tradeSeq":1009904,"tradeTimestamp":"2026-04-27T05:38:10.674000-04:00","type":"ETRADE"}],"errors":[]}
             type: simple
-    x-speakeasy-test-group: equities
+    x-speakeasy-test-group: market
     x-speakeasy-test-rebuild: true
   - workflowId: getOptionDetails
     steps:
@@ -1653,7 +1648,7 @@ workflows:
             condition: |
               {"data":[{"askPrice":80.9,"bidPrice":78.05,"closePrice":93.5,"lastPrice":79.76,"midPrice":79.475,"symbol":"GOOG270115C00285000"}],"errors":[]}
             type: simple
-    x-speakeasy-test-group: marketData
+    x-speakeasy-test-group: market
     x-speakeasy-test-rebuild: true
   - workflowId: getEtfCountryAllocation-default
     steps:
@@ -1670,7 +1665,7 @@ workflows:
             condition: |
               {"data":{"countryExposure":[{"country":"United States","exposure":99.40734100341797}, {"country":"Switzerland","exposure":0.2782300114631653}, {"country":"Netherlands","exposure":0.12555000185966492}],"symbol":"SPY"}}
             type: simple
-    x-speakeasy-test-group: etfs
+    x-speakeasy-test-group: etf
     x-speakeasy-test-rebuild: true
   - workflowId: getEtfHoldings-default
     steps:
@@ -1774,7 +1769,7 @@ workflows:
             condition: |
               {"nextUrl":"https://api.aries.com/v1/financials/cash-flow-statements?limit=5&next=ASYPBEFBUEwCAgABAQABAQUAAgEJ-zp0AQ8KMDAwMDMyMDE5Mw%3D%3D&tickersAnyOf=AAPL","requestId":"d9ebd27856db41dc8f24f8118f9cada0","results":[{"cashFromOperatingActivitiesContinuingOperations":5781000000,"changeInCashAndEquivalents":2346000000,"changeInOtherOperatingAssetsAndLiabilitiesNet":1564000000,"cik":"0000320193","depreciationDepletionAndAmortization":209000000,"dividends":0,"filingDate":"2011-01-19","fiscalQuarter":1,"fiscalYear":2010,"longTermDebtIssuancesRepayments":0,"netCashFromFinancingActivities":523000000,"netCashFromFinancingActivitiesContinuingOperations":523000000,"netCashFromInvestingActivities":-3958000000,"netCashFromInvestingActivitiesContinuingOperations":-3958000000,"netCashFromOperatingActivities":5781000000,"netIncome":3378000000,"otherFinancingActivities":523000000,"otherInvestingActivities":-3582000000,"otherOperatingActivities":630000000,"periodEnd":"2009-12-26","purchaseOfPropertyPlantAndEquipment":-376000000,"tickers":["AAPL"],"timeframe":"quarterly"}],"status":"OK"}
             type: simple
-    x-speakeasy-test-group: cashFlowStatements
+    x-speakeasy-test-group: financials
     x-speakeasy-test-rebuild: true
   - workflowId: getIncomeStatements-default
     steps:
@@ -2348,7 +2343,7 @@ workflows:
             condition: |
               [{"description":"Apple Inc.","symbol":"AAPL","tag":"XNAS","type":"stock"}, {"description":"AAPL Jan 19 2024 190 Call","symbol":"AAPL240119C00190000","tag":"OPRA","type":"option"}]
             type: simple
-    x-speakeasy-test-group: marketData
+    x-speakeasy-test-group: market
     x-speakeasy-test-rebuild: true
   - workflowId: searchMarketSymbols-stock
     steps:
@@ -2368,7 +2363,7 @@ workflows:
             condition: |
               [{"description":"Apple Inc.","symbol":"AAPL","tag":"XNAS","type":"stock"}, {"description":"AAPL Jan 19 2024 190 Call","symbol":"AAPL240119C00190000","tag":"OPRA","type":"option"}]
             type: simple
-    x-speakeasy-test-group: marketData
+    x-speakeasy-test-group: market
     x-speakeasy-test-rebuild: true
   - workflowId: searchMarketSymbols-futures
     steps:
@@ -2388,7 +2383,7 @@ workflows:
             condition: |
               [{"description":"Apple Inc.","symbol":"AAPL","tag":"XNAS","type":"stock"}, {"description":"AAPL Jan 19 2024 190 Call","symbol":"AAPL240119C00190000","tag":"OPRA","type":"option"}]
             type: simple
-    x-speakeasy-test-group: marketData
+    x-speakeasy-test-group: market
     x-speakeasy-test-rebuild: true
   - workflowId: searchMarketSymbols
     steps:
@@ -2408,7 +2403,7 @@ workflows:
             condition: |
               [{"description":"Apple Inc.","symbol":"AAPL","tag":"XNAS","type":"stock"}, {"description":"AAPL Jan 19 2024 190 Call","symbol":"AAPL240119C00190000","tag":"OPRA","type":"option"}]
             type: simple
-    x-speakeasy-test-group: marketData
+    x-speakeasy-test-group: market
     x-speakeasy-test-rebuild: true
   - workflowId: getNews-default
     steps:
@@ -2751,7 +2746,6 @@ workflows:
           contentType: application/json
           payload:
             accountId: <id>
-            clientId: CLIENT-001
             currency: USD
             legs:
               - maturity: "2025-01-17"
@@ -3106,7 +3100,7 @@ workflows:
         requestBody:
           contentType: application/json
           payload:
-            clientId: CLIENT-001
+            accountId: <id>
             currency: USD
             legs:
               - maturity: "2025-01-17"
@@ -3141,8 +3135,6 @@ workflows:
         requestBody:
           contentType: application/json
           payload:
-            accountId: <id>
-            clientId: CLIENT-001
             currency: USD
             legs:
               - maturity: "2025-01-17"
@@ -3274,7 +3266,7 @@ workflows:
             condition: |
               {"orders":[{"exDestination":"MNGD","side":"BUY","timeInForce":"DAY","type":"LIMIT"}]}
             type: simple
-    x-speakeasy-test-group: accounts_orders
+    x-speakeasy-test-group: orders
     x-speakeasy-test-rebuild: true
   - workflowId: listOrderHistory
     steps:
@@ -3326,7 +3318,7 @@ workflows:
             condition: |
               {"data":{"baseEvent":{"baseEventId":"<id>","categoryLevels":["Economic Indicators","Labor","United States"],"displayName":"US Unemployment Rate","firstSeenAt":"2024-09-06T05:59:28.906Z","lastSyncedAt":"2025-10-02T11:47:14.927Z"},"events":[]},"success":true}
             type: simple
-    x-speakeasy-test-group: predictionMarkets
+    x-speakeasy-test-group: markets
     x-speakeasy-test-rebuild: true
   - workflowId: listCategories
     steps:
@@ -3339,7 +3331,7 @@ workflows:
             condition: |
               {"data":{"categories":[{"children":[{"name":"United States House","path":"Elections > United States House"}],"name":"United States House","path":"Elections > United States House"}]},"success":true}
             type: simple
-    x-speakeasy-test-group: predictionMarketCategories
+    x-speakeasy-test-group: markets
     x-speakeasy-test-rebuild: true
   - workflowId: getEventContracts
     steps:
@@ -3356,7 +3348,7 @@ workflows:
             condition: |
               {"data":{"contracts":[{"baseEventId":"<id>","candidateStatus":"C","eventId":"<id>","frontRunner":true,"incumbent":false,"lastSyncedAt":"2024-08-22T02:52:07.818Z","nonTradable":true,"party":"O","photo":{"credit":"Gage Skidmore","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","sourceUrl":"https://commons.wikimedia.org/wiki/File:K_Paxton.jpg","url":"https://grubby-fisherman.org"},"state":"Pennsylvania","symbol":"<value>","symbolSubTypes":[],"tickSize":"0.01","tradable":false}],"event":{"baseEventId":"<id>","eventId":"<id>","lastSyncedAt":"2025-09-06T06:35:19.053Z","timeSpecifier":"2026.06"}},"success":true}
             type: simple
-    x-speakeasy-test-group: predictionMarkets
+    x-speakeasy-test-group: markets
     x-speakeasy-test-rebuild: true
   - workflowId: search
     steps:
@@ -3400,7 +3392,7 @@ workflows:
             condition: |
               {"data":{"found":161806,"hits":[{"baseEventId":"<id>","contracts":[],"contractsFound":596463,"eventId":"<id>"}],"page":337360,"perPage":440776,"type":"events"},"success":true}
             type: simple
-    x-speakeasy-test-group: predictionsMarkets
+    x-speakeasy-test-group: markets
     x-speakeasy-test-rebuild: true
   - workflowId: getHistory
     steps:
@@ -3426,7 +3418,7 @@ workflows:
             condition: |
               {"data":{"count":584162,"symbol":"<value>","ticks":[{"noPrice":"0.46","quantity":10,"timestamp":"2026-04-18T13:45:01.234Z","yesPrice":"0.54"}]},"success":true}
             type: simple
-    x-speakeasy-test-group: predictionHistoricalData
+    x-speakeasy-test-group: history
     x-speakeasy-test-rebuild: true
   - workflowId: getHistoryBatch
     steps:
@@ -3447,7 +3439,7 @@ workflows:
             condition: |
               {"data":{"results":[]},"success":true}
             type: simple
-    x-speakeasy-test-group: predictions
+    x-speakeasy-test-group: history
     x-speakeasy-test-rebuild: true
   - workflowId: listPredictionOrders
     steps:
@@ -3470,7 +3462,7 @@ workflows:
             condition: |
               {"data":{"orders":[{"accountId":"ACCOUNT-0001","avgPx":"0","clientOrderRef":"7d1c8e0a-4b8f-4e3a-9f43-2a6b1d0c9e11","contract":{"description":"Shelley Moore Capito","eventDisplayName":"West Virginia Senate General Election November 3 2026","eventId":"AXXWV_110326","question":"Will Shelley Moore Capito win the West Virginia general election for US Senate in 2026?","settlementValue":"1","state":"SETTLED"},"createdAt":"2026-02-03T23:48:41.308Z","cumQty":"0","leavesQty":"10","orderId":"0b9f3c2e-5d6a-4f1b-8e7c-9a0d1e2f3a4b","orderType":"limit","outcome":"YES","price":"0.54","quantity":"10","side":"buy","state":"pending_new","stopPx":"0.50","symbol":"HORC_1126_Republican","timeInForce":"day","updatedAt":"2026-12-06T13:43:49.554Z","workingPrice":"0.54","workingQuantity":"10"}]},"success":true}
             type: simple
-    x-speakeasy-test-group: predictions
+    x-speakeasy-test-group: predictions_orders
     x-speakeasy-test-rebuild: true
   - workflowId: placePredictionOrder
     steps:
@@ -3500,7 +3492,7 @@ workflows:
             condition: |
               {"data":{"accountId":"ACCOUNT-0001","avgPx":"0","clientOrderRef":"7d1c8e0a-4b8f-4e3a-9f43-2a6b1d0c9e11","contract":{"description":"Shelley Moore Capito","eventDisplayName":"West Virginia Senate General Election November 3 2026","eventId":"AXXWV_110326","question":"Will Shelley Moore Capito win the West Virginia general election for US Senate in 2026?","settlementValue":"1","state":"DELETED"},"createdAt":"2024-06-25T22:58:46.837Z","cumQty":"0","leavesQty":"10","orderId":"0b9f3c2e-5d6a-4f1b-8e7c-9a0d1e2f3a4b","orderType":"limit","outcome":"YES","price":"0.54","quantity":"10","side":"buy","state":"pending_new","stopPx":"0.50","symbol":"HORC_1126_Republican","timeInForce":"day","updatedAt":"2026-12-13T22:29:12.787Z","workingPrice":"0.54","workingQuantity":"10"},"success":true}
             type: simple
-    x-speakeasy-test-group: predictionOrders
+    x-speakeasy-test-group: predictions_orders
     x-speakeasy-test-rebuild: true
   - workflowId: getPredictionOrder
     steps:
@@ -3520,7 +3512,7 @@ workflows:
             condition: |
               {"data":{"events":[{"kind":"cancel_requested"}],"order":{"accountId":"ACCOUNT-0001","avgPx":"0","clientOrderRef":"7d1c8e0a-4b8f-4e3a-9f43-2a6b1d0c9e11","contract":{"description":"Shelley Moore Capito","eventDisplayName":"West Virginia Senate General Election November 3 2026","eventId":"AXXWV_110326","question":"Will Shelley Moore Capito win the West Virginia general election for US Senate in 2026?","settlementValue":"1","state":"CLOSED"},"createdAt":"2024-05-18T17:00:40.400Z","cumQty":"0","leavesQty":"10","orderId":"0b9f3c2e-5d6a-4f1b-8e7c-9a0d1e2f3a4b","orderType":"limit","outcome":"YES","price":"0.54","quantity":"10","side":"buy","state":"pending_new","stopPx":"0.50","symbol":"HORC_1126_Republican","timeInForce":"day","updatedAt":"2026-06-01T14:19:20.151Z","workingPrice":"0.54","workingQuantity":"10"},"reports":[{"avgPx":"0.54","cumQty":"10","execId":"<id>","execType":"trade","lastPx":"0.54","lastQty":"10","leavesQty":"0","status":"filled","transactTime":"2025-08-27T21:08:04.489Z"}]},"success":true}
             type: simple
-    x-speakeasy-test-group: predictionOrders
+    x-speakeasy-test-group: predictions_orders
     x-speakeasy-test-rebuild: true
   - workflowId: getBullBearAnalysis-success
     steps:
@@ -3560,7 +3552,7 @@ workflows:
             condition: |
               {}
             type: simple
-    x-speakeasy-test-group: stockAlternative
+    x-speakeasy-test-group: alternativeData
     x-speakeasy-test-rebuild: true
   - workflowId: getCongressionalTrading
     steps:
@@ -3583,7 +3575,7 @@ workflows:
             condition: |
               {}
             type: simple
-    x-speakeasy-test-group: stockAlternative
+    x-speakeasy-test-group: alternativeData
     x-speakeasy-test-rebuild: true
   - workflowId: getCovid19UsCases
     steps:
@@ -3596,7 +3588,7 @@ workflows:
             condition: |
               {}
             type: simple
-    x-speakeasy-test-group: stockAlternative
+    x-speakeasy-test-group: alternativeData
     x-speakeasy-test-rebuild: true
   - workflowId: getEarningsCallLive
     steps:
@@ -3613,7 +3605,7 @@ workflows:
             condition: |
               {}
             type: simple
-    x-speakeasy-test-group: stockAlternative
+    x-speakeasy-test-group: alternativeData
     x-speakeasy-test-rebuild: true
   - workflowId: getEarningsQualityScore
     steps:
@@ -3633,7 +3625,7 @@ workflows:
             condition: |
               {"freq":"quarterly"}
             type: simple
-    x-speakeasy-test-group: stockAlternative
+    x-speakeasy-test-group: alternativeData
     x-speakeasy-test-rebuild: true
   - workflowId: getCompanyEsg
     steps:
@@ -3650,7 +3642,7 @@ workflows:
             condition: |
               {}
             type: simple
-    x-speakeasy-test-group: stockAlternative
+    x-speakeasy-test-group: alternativeData
     x-speakeasy-test-rebuild: true
   - workflowId: getFdaAdvisoryCommitteeCalendar
     steps:
@@ -3663,7 +3655,7 @@ workflows:
             condition: |
               {}
             type: simple
-    x-speakeasy-test-group: stockAlternative
+    x-speakeasy-test-group: alternativeData
     x-speakeasy-test-rebuild: true
   - workflowId: getHistoricalEsg
     steps:
@@ -3680,7 +3672,7 @@ workflows:
             condition: |
               {}
             type: simple
-    x-speakeasy-test-group: stockAlternative
+    x-speakeasy-test-group: alternativeData
     x-speakeasy-test-rebuild: true
   - workflowId: getInvestmentTheme
     steps:
@@ -3697,7 +3689,7 @@ workflows:
             condition: |
               {"theme":"ai"}
             type: simple
-    x-speakeasy-test-group: stockAlternative
+    x-speakeasy-test-group: alternativeData
     x-speakeasy-test-rebuild: true
   - workflowId: getCompanyPresentation
     steps:
@@ -3714,7 +3706,7 @@ workflows:
             condition: |
               {}
             type: simple
-    x-speakeasy-test-group: stockAlternative
+    x-speakeasy-test-group: alternativeData
     x-speakeasy-test-rebuild: true
   - workflowId: getSocialSentiment
     steps:
@@ -3731,7 +3723,7 @@ workflows:
             condition: |
               {}
             type: simple
-    x-speakeasy-test-group: stockAlternative
+    x-speakeasy-test-group: alternativeData
     x-speakeasy-test-rebuild: true
   - workflowId: getSupplyChain
     steps:
@@ -3748,7 +3740,7 @@ workflows:
             condition: |
               {}
             type: simple
-    x-speakeasy-test-group: stockAlternative
+    x-speakeasy-test-group: alternativeData
     x-speakeasy-test-rebuild: true
   - workflowId: listTranscripts
     steps:
@@ -3765,7 +3757,7 @@ workflows:
             condition: |
               {}
             type: simple
-    x-speakeasy-test-group: stockAlternative
+    x-speakeasy-test-group: alternativeData
     x-speakeasy-test-rebuild: true
   - workflowId: getUsaSpending
     steps:
@@ -3788,7 +3780,7 @@ workflows:
             condition: |
               {}
             type: simple
-    x-speakeasy-test-group: stockAlternative
+    x-speakeasy-test-group: alternativeData
     x-speakeasy-test-rebuild: true
   - workflowId: getUsptoPatents
     steps:
@@ -3811,7 +3803,7 @@ workflows:
             condition: |
               {}
             type: simple
-    x-speakeasy-test-group: stockAlternative
+    x-speakeasy-test-group: alternativeData
     x-speakeasy-test-rebuild: true
   - workflowId: getVisaApplications
     steps:
@@ -3834,7 +3826,7 @@ workflows:
             condition: |
               {}
             type: simple
-    x-speakeasy-test-group: stockAlternative
+    x-speakeasy-test-group: alternativeData
     x-speakeasy-test-rebuild: true
   - workflowId: getEarningsSurprises-default
     steps:
@@ -3851,7 +3843,7 @@ workflows:
             condition: |
               {"earningSurprises":[{"actual":1.850000023841858,"estimate":1.8075000047683716,"period":"2025-09-30","quarter":4,"surprise":0.042500000447034836,"surprisePercent":2.351300001144409,"symbol":"AAPL","year":2025}]}
             type: simple
-    x-speakeasy-test-group: stockEstimates
+    x-speakeasy-test-group: estimates
     x-speakeasy-test-rebuild: true
   - workflowId: getEbitEstimates-default
     steps:
@@ -3871,7 +3863,7 @@ workflows:
             condition: |
               {"ebitEstimates":{"data":[{"ebitAvg":36118999040,"ebitHigh":37274001408,"ebitLow":34582003712,"numberAnalysts":25,"period":"2027-09-30","quarter":4,"year":2027}, {"ebitAvg":26133999616,"ebitHigh":26983999488,"ebitLow":24916000768,"numberAnalysts":25,"period":"2027-06-30","quarter":3,"year":2027}, {"ebitAvg":23142000640,"ebitHigh":23946999808,"ebitLow":21992001536,"numberAnalysts":25,"period":"2027-03-31","quarter":2,"year":2027}],"freq":"quarterly","symbol":"AAPL"}}
             type: simple
-    x-speakeasy-test-group: stockEstimates
+    x-speakeasy-test-group: estimates
     x-speakeasy-test-rebuild: true
   - workflowId: getEbitdaEstimates-default
     steps:
@@ -3891,7 +3883,7 @@ workflows:
             condition: |
               {"ebitdaEstimates":{"data":[{"ebitdaAvg":41837998080,"ebitdaHigh":43157000192,"ebitdaLow":39904002048,"numberAnalysts":25,"period":"2027-09-30","quarter":4,"year":2027}, {"ebitdaAvg":31958001664,"ebitdaHigh":33003999232,"ebitdaLow":30474000384,"numberAnalysts":25,"period":"2027-06-30","quarter":3,"year":2027}, {"ebitdaAvg":29007001600,"ebitdaHigh":30011000832,"ebitdaLow":27699001344,"numberAnalysts":25,"period":"2027-03-31","quarter":2,"year":2027}],"freq":"quarterly","symbol":"AAPL"}}
             type: simple
-    x-speakeasy-test-group: stockEstimates
+    x-speakeasy-test-group: estimates
     x-speakeasy-test-rebuild: true
   - workflowId: getEpsEstimates-default
     steps:
@@ -3911,7 +3903,7 @@ workflows:
             condition: |
               {"epsEstimates":{"data":[{"epsAvg":2.1215999126434326,"epsHigh":2.309999942779541,"epsLow":1.8717999458312988,"numberAnalysts":6,"period":"2027-09-30","quarter":4,"year":2027}, {"epsAvg":1.7481000423431396,"epsHigh":1.850000023841858,"epsLow":1.6100000143051147,"numberAnalysts":6,"period":"2027-06-30","quarter":3,"year":2027}, {"epsAvg":1.611199975013733,"epsHigh":1.7200000286102295,"epsLow":1.4600000381469727,"numberAnalysts":6,"period":"2027-03-31","quarter":2,"year":2027}],"freq":"quarterly","symbol":"AAPL"}}
             type: simple
-    x-speakeasy-test-group: stockEstimates
+    x-speakeasy-test-group: estimates
     x-speakeasy-test-rebuild: true
   - workflowId: getPriceTarget-default
     steps:
@@ -3928,7 +3920,7 @@ workflows:
             condition: |
               {"lastUpdated":"2025-12-03 00:00:00","numberAnalysts":48,"symbol":"AAPL","targetHigh":341.25,"targetLow":217.15,"targetMean":286.45,"targetMedian":286.61}
             type: simple
-    x-speakeasy-test-group: stockEstimates
+    x-speakeasy-test-group: estimates
     x-speakeasy-test-rebuild: true
   - workflowId: getRevenueEstimates-default
     steps:
@@ -3948,7 +3940,7 @@ workflows:
             condition: |
               {"revenueEstimates":{"data":[{"numberAnalysts":25,"period":"2027-09-30","quarter":4,"revenueAvg":136963997696,"revenueHigh":143836995584,"revenueLow":13001984,"year":2027}, {"numberAnalysts":25,"period":"2027-06-30","quarter":3,"revenueAvg":100541997056,"revenueHigh":103684997120,"revenueLow":97506000000,"year":2027}, {"numberAnalysts":25,"period":"2027-03-31","quarter":2,"revenueAvg":94224998400,"revenueHigh":96551002112,"revenueLow":90791997440,"year":2027}],"freq":"quarterly","symbol":"AAPL"}}
             type: simple
-    x-speakeasy-test-group: stockEstimates
+    x-speakeasy-test-group: estimates
     x-speakeasy-test-rebuild: true
   - workflowId: getUpgradesDowngrades-default
     steps:
@@ -3968,7 +3960,7 @@ workflows:
             condition: |
               {"data":[{"action":"main","company":"Citigroup","fromGrade":"Buy","gradeTime":1765238400,"symbol":"AAPL","toGrade":"Buy"}, {"action":"upgrade","company":"Goldman Sachs","fromGrade":"Neutral","gradeTime":1765065600,"symbol":"AAPL","toGrade":"Buy"}, {"action":"main","company":"Morgan Stanley","fromGrade":"Overweight","gradeTime":1764547200,"symbol":"AAPL","toGrade":"Overweight"}]}
             type: simple
-    x-speakeasy-test-group: stockEstimates
+    x-speakeasy-test-group: estimates
     x-speakeasy-test-rebuild: true
   - workflowId: getLobbying
     steps:
@@ -3991,7 +3983,7 @@ workflows:
             condition: |
               {}
             type: simple
-    x-speakeasy-test-group: stockAlternatives
+    x-speakeasy-test-group: alternativeData
     x-speakeasy-test-rebuild: true
   - workflowId: getTranscript
     steps:
@@ -4008,7 +4000,7 @@ workflows:
             condition: |
               {}
             type: simple
-    x-speakeasy-test-group: stockAlternatives
+    x-speakeasy-test-group: alternativeData
     x-speakeasy-test-rebuild: true
   - workflowId: getStockAggregates
     steps:
@@ -4298,7 +4290,7 @@ workflows:
           - condition: $response.header.Content-Type == application/json
           - context: $response.body
             condition: |
-              {"accountId":"TEST-ACCOUNT-001","amountAvailableToWithdraw":"266.06","balance":"298.5939","cashBalance":"266.96","costOfPositions":"37.885","credit":"267","creditRemaining":"265.9","dayOpenPnl":"-1.0061","dayRealizedPnl":"0","dayTotalPnl":"-1.0061","dayTradeBuyingPower":"1063.7","dayTradeOvernightRegTBuyingPower":"265.9","freestockFrozenCash":"0","grossMargin":"0","heldBackFunds":"0","maintReq":"0","marketValue":"32.537","netBuyingPower":"267","openPnl":"-5.348","optionBuyingPower":"265.9","pdt":"0","pdtCreditRemaining":"0","pendingOrdersCount":1,"pendingOrdersMarginRequirements":"0","realizedPl":"0","settledFunds":"266.96","sma":"0","smaCreditRemaining":"0","sodFundsAvailableDate":"2026-10-29","sodGrossFundsAvailable":"266.06","sodMarginTradeBalance":"0.9","sodNetFundsAvailable":"266.06","sodPositionsMarketValue":"0","sodTtlEquity":"299.6","sodTtlEquityUpdatedAt":"2026-10-30T11:00:02.353449Z","startOfDayCash":"0","stockBuyingPower":"265.9","unrealizedPl":"-5.348","unsettledFunds":"0","valueBought":"0","valueSold":"0"}
+              {"accountId": "TEST-ACCOUNT-001", "amountAvailableToWithdraw": "266.06", "balance": "298.5939", "cashBalance": "266.96", "costOfPositions": "37.885", "credit": "267", "creditRemaining": "265.9", "dayOpenPnl": "-1.0061", "dayRealizedPnl": "0", "dayTotalPnl": "-1.0061", "dayTradeBuyingPower": "1063.7", "dayTradeOvernightRegTBuyingPower": "265.9", "freestockFrozenCash": "0", "grossMargin": "0", "heldBackFunds": "0", "maintReq": "0", "marketValue": "32.537", "netBuyingPower": "267", "openPnl": "-5.348", "optionBuyingPower": "265.9", "pdt": "0", "pdtCreditRemaining": "0", "pendingOrdersCount": 1, "pendingOrdersMarginRequirements": "0", "realizedPl": "0", "settledFunds": "266.96", "sma": "0", "smaCreditRemaining": "0", "sodFundsAvailableDate": "2026-10-29", "sodGrossFundsAvailable": "266.06", "sodMarginTradeBalance": "0.9", "sodNetFundsAvailable": "266.06", "sodPositionsMarketValue": "0", "sodTtlEquity": "299.6", "sodTtlEquityUpdatedAt": "2026-10-30T11:00:02.353449Z", "startOfDayCash": "0", "stockBuyingPower": "265.9", "unrealizedPl": "-5.348", "unsettledFunds": "0", "valueBought": "0", "valueSold": "0"}
             type: simple
     x-speakeasy-test-group: accounts
     x-speakeasy-test-rebuild: true
@@ -4315,7 +4307,7 @@ workflows:
           - condition: $response.header.Content-Type == application/json
           - context: $response.body
             condition: |
-              {"accountId":"TEST-ACCOUNT-001","amountAvailableToWithdraw":"100000","balance":"248874.14377781","costOfPositions":"180000","credit":"0","creditRemaining":"0","dayOpenPnl":"512.14","dayRealizedPnl":"37.5","dayTotalPnl":"549.64","dayTradeBuyingPower":"50000","dayTradeOvernightRegTBuyingPower":"48000","freestockFrozenCash":"0","grossMargin":"120000","heldBackFunds":"0","intradayMarginBalance":"7000","maintReq":"75000","marketValue":"180836.64377781","netBuyingPower":"125000.5","openPnl":"836.64377781","optionBuyingPower":"25000","pdt":"0","pdtCreditRemaining":"0","pendingOrdersCount":0,"pendingOrdersMarginRequirements":"0","realizedPl":"37.5","settledFunds":"100000","sma":"0","smaCreditRemaining":"0","sodFundsAvailableDate":"2026-01-14","sodGrossFundsAvailable":"100000","sodMarginTradeBalance":"-40000","sodNetFundsAvailable":"98500","sodPositionsMarketValue":"180000","sodTtlEquity":"248000","sodTtlEquityUpdatedAt":"2026-01-15T09:30:00Z","startOfDayCash":"95000","stockBuyingPower":"125000.5","unrealizedPl":"836.64377781","unsettledFunds":"5000","valueBought":"45000","valueSold":"12000"}
+              {"accountId": "TEST-ACCOUNT-001", "amountAvailableToWithdraw": "100000", "balance": "248874.14377781", "costOfPositions": "180000", "credit": "0", "creditRemaining": "0", "dayOpenPnl": "512.14", "dayRealizedPnl": "37.5", "dayTotalPnl": "549.64", "dayTradeBuyingPower": "50000", "dayTradeOvernightRegTBuyingPower": "48000", "freestockFrozenCash": "0", "grossMargin": "120000", "heldBackFunds": "0", "intradayMarginBalance": "7000", "maintReq": "75000", "marketValue": "180836.64377781", "netBuyingPower": "125000.5", "openPnl": "836.64377781", "optionBuyingPower": "25000", "pdt": "0", "pdtCreditRemaining": "0", "pendingOrdersCount": 0, "pendingOrdersMarginRequirements": "0", "realizedPl": "37.5", "settledFunds": "100000", "sma": "0", "smaCreditRemaining": "0", "sodFundsAvailableDate": "2026-01-14", "sodGrossFundsAvailable": "100000", "sodMarginTradeBalance": "-40000", "sodNetFundsAvailable": "98500", "sodPositionsMarketValue": "180000", "sodTtlEquity": "248000", "sodTtlEquityUpdatedAt": "2026-01-15T09:30:00Z", "startOfDayCash": "95000", "stockBuyingPower": "125000.5", "unrealizedPl": "836.64377781", "unsettledFunds": "5000", "valueBought": "45000", "valueSold": "12000"}
             type: simple
     x-speakeasy-test-group: accounts
     x-speakeasy-test-rebuild: true
@@ -4518,7 +4510,7 @@ workflows:
             condition: |
               {"data":{"found":1110,"hits":[{"baseEventId":"HORC","contracts":[{"baseEventId":"HORC","candidateStatus":"C","evaluationType":"==","eventDisplayName":"US House of Representatives Control November 2026","eventId":"HORC_1126","eventQuestion":"Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?","expirationDate":"2027-01-04T00:00:00Z","frontRunner":true,"incumbent":false,"lastTradeDate":"2027-01-04T00:00:00Z","openInterest":1309471,"party":"R","photo":{"credit":"Gage Skidmore","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","sourceUrl":"https://commons.wikimedia.org/wiki/File:K_Paxton.jpg","url":"https://perfumed-godfather.net/"},"question":"Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?","startDate":"2025-04-02T00:00:00Z","state":"ACTIVE","strikeValue":"Republican","symbol":"HORC_1126_Republican","symbolSubTypes":["YES","NO"],"tickSize":"0.01","timeSpecifier":"2026.11","tradable":true,"underlyingSpec":"The underlying is the political party whose members control at least 218 seats in the US House of Representatives on January 3rd of the year following a Congressional election. The list of US Representatives at the convening of each Congress is published January 4th on Congress.gov."}, {"baseEventId":"HORC","candidateStatus":"C","evaluationType":"==","eventDisplayName":"US House of Representatives Control November 2026","eventId":"HORC_1126","eventQuestion":"Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?","expirationDate":"2027-01-04T00:00:00Z","frontRunner":false,"incumbent":true,"lastTradeDate":"2027-01-04T00:00:00Z","openInterest":1204730,"party":"R","photo":{"credit":"Gage Skidmore","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","sourceUrl":"https://commons.wikimedia.org/wiki/File:K_Paxton.jpg","url":"https://perfumed-godfather.net/"},"question":"Will the Democratic Party win a majority in the United States House of Representatives in the 2026 general election?","startDate":"2024-11-27T00:00:00Z","state":"ACTIVE","strikeValue":"Democratic","symbol":"HORC_1126_Democratic","symbolSubTypes":["YES","NO"],"tickSize":"0.01","timeSpecifier":"2026.11","tradable":true,"underlyingSpec":"The underlying is the political party whose members control at least 218 seats in the US House of Representatives on January 3rd of the year following a Congressional election. The list of US Representatives at the convening of each Congress is published January 4th on Congress.gov."}],"contractsFound":3,"openInterest":2514201,"underlyingSpec":"The underlying is the political party whose members control at least 218 seats in the US House of Representatives on January 3rd of the year following a Congressional election. The list of US Representatives at the convening of each Congress is published January 4th on Congress.gov."}],"page":1,"perPage":1,"type":"base-events"},"success":true}
             type: simple
-    x-speakeasy-test-group: predictionsMarkets
+    x-speakeasy-test-group: markets
     x-speakeasy-test-rebuild: true
   - workflowId: search-contracts
     steps:
@@ -4562,7 +4554,7 @@ workflows:
             condition: |
               {"data":{"found":35000,"hits":[{"baseEventId":"HORC","candidateStatus":"C","evaluationType":"==","eventDisplayName":"US House of Representatives Control November 2026","eventId":"HORC_1126","eventQuestion":"Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?","expirationDate":"2027-01-04T00:00:00Z","frontRunner":true,"incumbent":true,"lastTradeDate":"2027-01-04T00:00:00Z","openInterest":1309471,"party":"R","photo":null,"question":"Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?","startDate":"2025-04-02T00:00:00Z","state":"ACTIVE","strikeValue":"Republican","symbol":"HORC_1126_Republican","symbolSubTypes":["YES","NO"],"tickSize":"0.01","timeSpecifier":"2026.11","tradable":true,"underlyingSpec":"The underlying is the political party whose members control at least 218 seats in the US House of Representatives on January 3rd of the year following a Congressional election. The list of US Representatives at the convening of each Congress is published January 4th on Congress.gov."}],"page":1,"perPage":1,"type":"contracts"},"success":true}
             type: simple
-    x-speakeasy-test-group: predictionsMarkets
+    x-speakeasy-test-group: markets
     x-speakeasy-test-rebuild: true
   - workflowId: search-events
     steps:
@@ -4606,7 +4598,7 @@ workflows:
             condition: |
               {"data":{"found":4005,"hits":[{"baseEventId":"HORC","contracts":[{"baseEventId":"HORC","candidateStatus":"C","evaluationType":"==","eventDisplayName":"US House of Representatives Control November 2026","eventId":"HORC_1126","eventQuestion":"Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?","expirationDate":"2027-01-04T00:00:00Z","frontRunner":true,"incumbent":true,"lastTradeDate":"2027-01-04T00:00:00Z","openInterest":1309471,"party":"D","photo":{"credit":"Gage Skidmore","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","sourceUrl":"https://commons.wikimedia.org/wiki/File:K_Paxton.jpg","url":"https://perfumed-godfather.net/"},"question":"Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?","startDate":"2025-04-02T00:00:00Z","state":"ACTIVE","strikeValue":"Republican","symbol":"HORC_1126_Republican","symbolSubTypes":["YES","NO"],"tickSize":"0.01","timeSpecifier":"2026.11","tradable":true,"underlyingSpec":"The underlying is the political party whose members control at least 218 seats in the US House of Representatives on January 3rd of the year following a Congressional election. The list of US Representatives at the convening of each Congress is published January 4th on Congress.gov."}, {"baseEventId":"HORC","candidateStatus":"C","evaluationType":"==","eventDisplayName":"US House of Representatives Control November 2026","eventId":"HORC_1126","eventQuestion":"Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?","expirationDate":"2027-01-04T00:00:00Z","frontRunner":true,"incumbent":true,"lastTradeDate":"2027-01-04T00:00:00Z","openInterest":1204730,"party":"R","photo":{"credit":"Gage Skidmore","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","sourceUrl":"https://commons.wikimedia.org/wiki/File:K_Paxton.jpg","url":"https://perfumed-godfather.net/"},"question":"Will the Democratic Party win a majority in the United States House of Representatives in the 2026 general election?","startDate":"2024-11-27T00:00:00Z","state":"ACTIVE","strikeValue":"Democratic","symbol":"HORC_1126_Democratic","symbolSubTypes":["YES","NO"],"tickSize":"0.01","timeSpecifier":"2026.11","tradable":true,"underlyingSpec":"The underlying is the political party whose members control at least 218 seats in the US House of Representatives on January 3rd of the year following a Congressional election. The list of US Representatives at the convening of each Congress is published January 4th on Congress.gov."}],"contractsFound":2,"eventDisplayName":"US House of Representatives Control November 2026","eventId":"HORC_1126","eventQuestion":"Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?","openInterest":2514201,"timeSpecifier":"2026.11","underlyingSpec":"The underlying is the political party whose members control at least 218 seats in the US House of Representatives on January 3rd of the year following a Congressional election. The list of US Representatives at the convening of each Congress is published January 4th on Congress.gov."}],"page":1,"perPage":1,"type":"events"},"success":true}
             type: simple
-    x-speakeasy-test-group: predictionsMarkets
+    x-speakeasy-test-group: markets
     x-speakeasy-test-rebuild: true
   - workflowId: getUserInfo
     steps:
@@ -4619,5 +4611,198 @@ workflows:
             condition: |
               {"email":"user@example.com","id":12345}
             type: simple
-    x-speakeasy-test-group: Users
+    x-speakeasy-test-group: users
+    x-speakeasy-test-rebuild: true
+  - workflowId: placeAdvancedOrder-oco
+    steps:
+      - stepId: test
+        operationId: placeAdvancedOrder
+        requestBody:
+          contentType: application/json
+          payload:
+            payload:
+              orders:
+                - price: "165.00"
+                  qty: "100"
+                  side: SELL
+                  symbol: AAPL
+                  timeInForce: GTC
+                  type: LIMIT
+                - qty: "100"
+                  side: SELL
+                  stopPrice: "140.00"
+                  symbol: AAPL
+                  timeInForce: GTC
+                  type: STOP
+              tradingAccountId: ACC123456
+            type: OCO
+        successCriteria:
+          - condition: $statusCode == 200
+          - condition: $response.header.Content-Type == application/json
+          - context: $response.body
+            condition: |
+              {"success":true,"listId":"<id>","orders":[{"clOrdId":"<id>","status":"PENDING_NEW"}],"parent":{"clOrdId":"<id>","status":"PENDING_NEW"},"children":[{"clOrdId":"<id>","status":"PENDING_NEW"}],"entry":{"clOrdId":"<id>","status":"PENDING_NEW"},"profitTarget":{"clOrdId":"<id>","status":"PENDING_NEW"},"stopLoss":{"clOrdId":"<id>","status":"PENDING_NEW"}}
+            type: simple
+    x-speakeasy-test-group: orders
+    x-speakeasy-test-rebuild: true
+  - workflowId: placeAdvancedOrder-oto
+    steps:
+      - stepId: test
+        operationId: placeAdvancedOrder
+        requestBody:
+          contentType: application/json
+          payload:
+            payload:
+              children:
+                - price: "165.00"
+                  qty: "100"
+                  side: SELL
+                  symbol: AAPL
+                  timeInForce: GTC
+                  type: LIMIT
+              parent:
+                price: "150.00"
+                qty: "100"
+                side: BUY
+                symbol: AAPL
+                timeInForce: DAY
+                type: LIMIT
+              tradingAccountId: ACC123456
+            type: OTO
+        successCriteria:
+          - condition: $statusCode == 200
+          - condition: $response.header.Content-Type == application/json
+          - context: $response.body
+            condition: |
+              {"success":true,"listId":"<id>","orders":[{"clOrdId":"<id>","status":"PENDING_NEW"}],"parent":{"clOrdId":"<id>","status":"PENDING_NEW"},"children":[{"clOrdId":"<id>","status":"PENDING_NEW"}],"entry":{"clOrdId":"<id>","status":"PENDING_NEW"},"profitTarget":{"clOrdId":"<id>","status":"PENDING_NEW"},"stopLoss":{"clOrdId":"<id>","status":"PENDING_NEW"}}
+            type: simple
+    x-speakeasy-test-group: orders
+    x-speakeasy-test-rebuild: true
+  - workflowId: placeAdvancedOrder-otoco
+    steps:
+      - stepId: test
+        operationId: placeAdvancedOrder
+        requestBody:
+          contentType: application/json
+          payload:
+            payload:
+              children:
+                - price: "165.00"
+                  qty: "100"
+                  side: SELL
+                  symbol: AAPL
+                  timeInForce: GTC
+                  type: LIMIT
+                - qty: "100"
+                  side: SELL
+                  stopPrice: "140.00"
+                  symbol: AAPL
+                  timeInForce: GTC
+                  type: STOP
+              parent:
+                price: "150.00"
+                qty: "100"
+                side: BUY
+                symbol: AAPL
+                timeInForce: DAY
+                type: LIMIT
+              tradingAccountId: ACC123456
+            type: OTOCO
+        successCriteria:
+          - condition: $statusCode == 200
+          - condition: $response.header.Content-Type == application/json
+          - context: $response.body
+            condition: |
+              {"success":true,"listId":"<id>","orders":[{"clOrdId":"<id>","status":"PENDING_NEW"}],"parent":{"clOrdId":"<id>","status":"PENDING_NEW"},"children":[{"clOrdId":"<id>","status":"PENDING_NEW"}],"entry":{"clOrdId":"<id>","status":"PENDING_NEW"},"profitTarget":{"clOrdId":"<id>","status":"PENDING_NEW"},"stopLoss":{"clOrdId":"<id>","status":"PENDING_NEW"}}
+            type: simple
+    x-speakeasy-test-group: orders
+    x-speakeasy-test-rebuild: true
+  - workflowId: placeAdvancedOrder-bracket
+    steps:
+      - stepId: test
+        operationId: placeAdvancedOrder
+        requestBody:
+          contentType: application/json
+          payload:
+            payload:
+              entry:
+                price: "150.00"
+                qty: "100"
+                side: BUY
+                symbol: AAPL
+                timeInForce: DAY
+                type: LIMIT
+              profitTarget:
+                price: "165.00"
+                qty: "100"
+                side: SELL
+                symbol: AAPL
+                timeInForce: GTC
+                type: LIMIT
+              stopLoss:
+                qty: "100"
+                side: SELL
+                stopPrice: "140.00"
+                symbol: AAPL
+                timeInForce: GTC
+                type: STOP
+              tradingAccountId: ACC123456
+            type: BRACKET
+        successCriteria:
+          - condition: $statusCode == 200
+          - condition: $response.header.Content-Type == application/json
+          - context: $response.body
+            condition: |
+              {"success":true,"listId":"<id>","orders":[{"clOrdId":"<id>","status":"PENDING_NEW"}],"parent":{"clOrdId":"<id>","status":"PENDING_NEW"},"children":[{"clOrdId":"<id>","status":"PENDING_NEW"}],"entry":{"clOrdId":"<id>","status":"PENDING_NEW"},"profitTarget":{"clOrdId":"<id>","status":"PENDING_NEW"},"stopLoss":{"clOrdId":"<id>","status":"PENDING_NEW"}}
+            type: simple
+    x-speakeasy-test-group: orders
+    x-speakeasy-test-rebuild: true
+  - workflowId: placeAdvancedOrder
+    steps:
+      - stepId: test
+        operationId: placeAdvancedOrder
+        requestBody:
+          contentType: application/json
+          payload:
+            payload:
+              entry:
+                maturity: "2026-12-18"
+                price: "150.00"
+                qty: "100"
+                side: BUY_TO_COVER
+                stopPrice: "140.00"
+                strikePrice: "150.00"
+                symbol: AAPL
+                timeInForce: EXTENDED_HOURS
+                type: STOP
+              profitTarget:
+                maturity: "2026-12-18"
+                price: "150.00"
+                qty: "100"
+                side: BUY
+                stopPrice: "140.00"
+                strikePrice: "150.00"
+                symbol: AAPL
+                timeInForce: EXT
+                type: STOP_LIMIT
+              stopLoss:
+                maturity: "2026-12-18"
+                price: "150.00"
+                qty: "100"
+                side: SELL_SHORT
+                stopPrice: "140.00"
+                strikePrice: "150.00"
+                symbol: AAPL
+                timeInForce: AT_THE_CLOSE
+                type: STOP_LIMIT
+              tradingAccountId: ACC123456
+            type: BRACKET
+        successCriteria:
+          - condition: $statusCode == 200
+          - condition: $response.header.Content-Type == application/json
+          - context: $response.body
+            condition: |
+              {"success":true,"listId":"<id>","orders":[{"clOrdId":"<id>","status":"PENDING_NEW"}],"parent":{"clOrdId":"<id>","status":"PENDING_NEW"},"children":[{"clOrdId":"<id>","status":"PENDING_NEW"}],"entry":{"clOrdId":"<id>","status":"PENDING_NEW"},"profitTarget":{"clOrdId":"<id>","status":"PENDING_NEW"},"stopLoss":{"clOrdId":"<id>","status":"PENDING_NEW"}}
+            type: simple
+    x-speakeasy-test-group: orders
     x-speakeasy-test-rebuild: true

@@ -9,8 +9,8 @@ sources:
             - 1.0.0
     aries-prod-spec:
         sourceNamespace: aries-prod-spec
-        sourceRevisionDigest: sha256:f90f6ce2daf5c1a315348b4d3a332cf42fe17a2af71a7dc75cf8d8d8fd76da31
-        sourceBlobDigest: sha256:25b2e04f6c577c6f9daca6318dd59a36303a57df7808ebb8d415e31cf0417644
+        sourceRevisionDigest: sha256:d499eec52af86957cc2d0c263bf5ea0ea5ce31c339bb2e6c8fe87b8258b427bc
+        sourceBlobDigest: sha256:46e38e562f4ad4856d92fcc9e4726df608319eb781f9201b79c7e780414aad0a
         tags:
             - latest
             - 1.0.0
@@ -18,17 +18,17 @@ targets:
     finance-dev:
         source: aries-prod-spec
         sourceNamespace: aries-prod-spec
-        sourceRevisionDigest: sha256:f90f6ce2daf5c1a315348b4d3a332cf42fe17a2af71a7dc75cf8d8d8fd76da31
-        sourceBlobDigest: sha256:25b2e04f6c577c6f9daca6318dd59a36303a57df7808ebb8d415e31cf0417644
+        sourceRevisionDigest: sha256:d499eec52af86957cc2d0c263bf5ea0ea5ce31c339bb2e6c8fe87b8258b427bc
+        sourceBlobDigest: sha256:46e38e562f4ad4856d92fcc9e4726df608319eb781f9201b79c7e780414aad0a
         codeSamplesNamespace: aries-prod-spec-python-code-samples
-        codeSamplesRevisionDigest: sha256:e4944a651463e71b0b4a78ff74262ae9a80ccfc2c29c9545c07b119fe5a3f69f
+        codeSamplesRevisionDigest: sha256:5b956ecd8da87cf99bc977ce928102c61a995ef9c0e2bfc90026ebf4cee58c36
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: 1.802.0
     sources:
         aries-prod-spec:
             inputs:
-                - location: registry.speakeasyapi.dev/aries/aries/aries-prod-spec:latest
+                - location: registry.speakeasyapi.dev/aries/aries/aries-prod-spec@sha256:8baad635f03b5d64e51ed79955bbac6a24aba242237b84f367ebd94009008dcc
             overlays:
                 - location: .speakeasy/speakeasy-modifications-overlay.yaml
             transformations:
@@ -37,15 +37,13 @@ workflow:
                     exclude: true
                 - removeUnused: true
             output: .speakeasy/out.openapi.yaml
-            registry:
-                location: registry.speakeasyapi.dev/aries/aries/aries-prod-spec
     targets:
         finance-dev:
             target: python
             source: aries-prod-spec
             publish:
                 pypi:
-                    token: $pypi_token
+                    useTrustedPublishing: true
             codeSamples:
                 registry:
                     location: registry.speakeasyapi.dev/aries/aries/aries-prod-spec-python-code-samples

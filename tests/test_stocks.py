@@ -52,7 +52,7 @@ def test_stocks_get_daily_market_summary():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.stocks.get_daily_summary(
+        res = fd_client.stocks.get_market_summary(
             date_=date.fromisoformat("2024-01-15"), adjusted=True, include_otc=False
         )
         assert res.http_meta is not None
@@ -144,7 +144,7 @@ def test_stocks_get_stock_previous_day():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.stocks.get_prev_day(ticker="AAPL", adjusted=True)
+        res = fd_client.stocks.get_previous_day(ticker="AAPL", adjusted=True)
         assert res.http_meta is not None
         assert res.http_meta.response is not None
         assert res.http_meta.response.status_code == 200

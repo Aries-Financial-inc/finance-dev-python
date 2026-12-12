@@ -90,7 +90,7 @@ def test_indices_list_indices_by_group_success():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.indices.get_by_group(index_group="IND_CBOM")
+        res = fd_client.indices.list_by_group(index_group="IND_CBOM")
         assert res.http_meta is not None
         assert res.http_meta.response is not None
         assert res.http_meta.response.status_code == 200

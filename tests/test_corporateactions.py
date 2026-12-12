@@ -171,7 +171,7 @@ def test_corporateactions_get_stock_splits_default():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.corporate_actions.get_stock_split(
+        res = fd_client.corporate_actions.get_splits(
             ticker="AAPL",
             tickers_any_of="AAPL,TSLA,NVDA",
             ticker_from="A",

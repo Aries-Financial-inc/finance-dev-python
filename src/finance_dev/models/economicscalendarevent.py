@@ -2,7 +2,7 @@
 # @generated-id: cc90ede7b35c
 
 from __future__ import annotations
-from datetime import date, datetime
+from datetime import date
 from finance_dev.types import BaseModel, UNSET_SENTINEL
 import pydantic
 from pydantic import model_serializer
@@ -35,8 +35,8 @@ class EconomicsCalendarEventTypedDict(TypedDict):
     r"""Previous period value"""
     reference: NotRequired[str]
     r"""Reference period (e.g. Feb/21)"""
-    reference_date: NotRequired[datetime]
-    r"""Reference period date (ISO 8601)"""
+    reference_date: NotRequired[str]
+    r"""Reference period date (ISO 8601); timezone information is absent."""
     source: NotRequired[str]
     r"""Organization or agency that published the economic event."""
     source_url: NotRequired[str]
@@ -89,10 +89,10 @@ class EconomicsCalendarEvent(BaseModel):
     reference: Optional[str] = None
     r"""Reference period (e.g. Feb/21)"""
 
-    reference_date: Annotated[
-        Optional[datetime], pydantic.Field(alias="referenceDate")
-    ] = None
-    r"""Reference period date (ISO 8601)"""
+    reference_date: Annotated[Optional[str], pydantic.Field(alias="referenceDate")] = (
+        None
+    )
+    r"""Reference period date (ISO 8601); timezone information is absent."""
 
     source: Optional[str] = None
     r"""Organization or agency that published the economic event."""

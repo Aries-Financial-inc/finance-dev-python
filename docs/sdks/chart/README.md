@@ -7,8 +7,8 @@
 * [get_config](#get_config) - Get Chart Configuration
 * [get_history](#get_history) - Get Historical Chart Data
 * [get_quotes](#get_quotes) - Get Real-Time Quotes
-* [search_symbols](#search_symbols) - Search Symbols
-* [get_symbols](#get_symbols) - Get Symbol Information
+* [search](#search) - Search Symbols
+* [get_symbol_info](#get_symbol_info) - Get Symbol Information
 * [get_tick_based](#get_tick_based) - Get Tick-Based Chart Data
 * [get_time](#get_time) - Get Server Time
 
@@ -178,7 +178,7 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
 
-## search_symbols
+## search
 
 Searches for trading symbols (stocks, indices, options, futures) based on a query string. Returns a list of matching symbols with symbol, ticker, description, exchange, and type. Supports equities, options (prefix query with '.'), and futures (prefix with '/'). Useful for symbol search autocomplete in charting UIs.
 
@@ -196,7 +196,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.chart.search_symbols(query="Apple", limit=20)
+    res = fd_client.chart.search(query="Apple", limit=20)
 
     assert res.search_symbol_items is not None
 
@@ -233,7 +233,7 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
 
-## get_symbols
+## get_symbol_info
 
 Retrieves detailed symbol information for charting: exchange, timezone, session, supported resolutions, price scale, format. Required for TradingView-style chart setup. For **futures**, symbol must start with '/' (e.g., /ES, /NQ).
 
@@ -251,7 +251,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.chart.get_symbols(symbol="AAPL")
+    res = fd_client.chart.get_symbol_info(symbol="AAPL")
 
     assert res.symbol_info is not None
 

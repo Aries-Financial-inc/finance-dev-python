@@ -5,9 +5,9 @@
 ### Available Operations
 
 * [get_indicator](#get_indicator) - Get Technical Indicator Data
-* [get_pattern](#get_pattern) - Get Technical Patterns
+* [get_patterns](#get_patterns) - Get Technical Patterns
 * [get_support_resistance](#get_support_resistance) - Get Support & Resistance Levels
-* [get_technical_indicator](#get_technical_indicator) - Get Aggregate Technical Indicators
+* [get_aggregate_indicators](#get_aggregate_indicators) - Get Aggregate Technical Indicators
 
 ## get_indicator
 
@@ -73,7 +73,7 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
 
-## get_pattern
+## get_patterns
 
 Retrieve identified technical chart patterns including head and shoulders, double tops/bottoms, triangles, and other price formation signals.
 
@@ -91,7 +91,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.technical_analysis.get_pattern(symbol="AAPL", resolution=models.BarResolution.M)
+    res = fd_client.technical_analysis.get_patterns(symbol="AAPL", resolution=models.BarResolution.M)
 
     assert res.technical_patterns_response is not None
 
@@ -183,7 +183,7 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
 
-## get_technical_indicator
+## get_aggregate_indicators
 
 Retrieve aggregate technical indicator signals combining moving averages, oscillators, and momentum indicators for overall buy/sell recommendations.
 
@@ -201,7 +201,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.technical_analysis.get_technical_indicator(symbol="AAPL", resolution=models.BarResolution.D)
+    res = fd_client.technical_analysis.get_aggregate_indicators(symbol="AAPL", resolution=models.BarResolution.D)
 
     assert res.aggregate_technical_indicators_response is not None
 

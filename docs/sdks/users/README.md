@@ -2,13 +2,11 @@
 
 ## Overview
 
-Basic information about the authenticated user.
-
 ### Available Operations
 
-* [get_user_info](#get_user_info) - Get User Info
+* [get_info](#get_info) - Get User Info
 
-## get_user_info
+## get_info
 
 Return only the authenticated user's numeric ID and current email address from the user record. Accepts the same Bearer access tokens as GET /v1/users/me and does not load application or onboarding data. Responses are not cached.
 
@@ -26,7 +24,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.users.get_user_info()
+    res = fd_client.users.get_info()
 
     assert res.user_info_response is not None
 

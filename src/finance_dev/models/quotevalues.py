@@ -13,8 +13,12 @@ class QuoteValuesTypedDict(TypedDict):
 
     ask: NotRequired[float]
     r"""Lowest price sellers are currently willing to accept. Buyers usually compare their limit price to the ask."""
+    ask_size: NotRequired[int]
+    r"""Number of shares (contracts for options) offered at the ask. Omitted when the provider reports none, for example for indices."""
     bid: NotRequired[float]
     r"""Highest price buyers are currently offering. Sellers usually compare their limit price to the bid."""
+    bid_size: NotRequired[int]
+    r"""Number of shares (contracts for options) wanted at the bid. Omitted when the provider reports none, for example for indices."""
     ch: NotRequired[float]
     r"""Dollar price change from the previous close. Use this for quote tiles and daily move displays."""
     chp: NotRequired[float]
@@ -45,8 +49,14 @@ class QuoteValues(BaseModel):
     ask: Optional[float] = None
     r"""Lowest price sellers are currently willing to accept. Buyers usually compare their limit price to the ask."""
 
+    ask_size: Optional[int] = None
+    r"""Number of shares (contracts for options) offered at the ask. Omitted when the provider reports none, for example for indices."""
+
     bid: Optional[float] = None
     r"""Highest price buyers are currently offering. Sellers usually compare their limit price to the bid."""
+
+    bid_size: Optional[int] = None
+    r"""Number of shares (contracts for options) wanted at the bid. Omitted when the provider reports none, for example for indices."""
 
     ch: Optional[float] = None
     r"""Dollar price change from the previous close. Use this for quote tiles and daily move displays."""
@@ -86,7 +96,9 @@ class QuoteValues(BaseModel):
         optional_fields = set(
             [
                 "ask",
+                "ask_size",
                 "bid",
+                "bid_size",
                 "ch",
                 "chp",
                 "description",

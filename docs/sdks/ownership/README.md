@@ -4,13 +4,13 @@
 
 ### Available Operations
 
-* [get_institutional](#get_institutional) - Get Institutional Ownership
-* [get_portfolio](#get_portfolio) - Get Institutional Portfolio
+* [get](#get) - Get Institutional Ownership
+* [get_institutional_portfolio](#get_institutional_portfolio) - Get Institutional Portfolio
 * [get_data](#get_data) - Get Company Ownership Data
-* [get_fund_data](#get_fund_data) - Get Fund Ownership Data
+* [get_fund](#get_fund) - Get Fund Ownership Data
 * [get_insider_transactions](#get_insider_transactions) - Get Insider Transactions
 
-## get_institutional
+## get
 
 Retrieve institutional ownership data showing the percentage of shares held by institutional investors and changes over time.
 
@@ -29,7 +29,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.ownership.get_institutional(cusip="023135106", from_=date.fromisoformat("2024-01-01"), to=date.fromisoformat("2024-12-31"), symbol="TSLA")
+    res = fd_client.ownership.get(cusip="023135106", from_=date.fromisoformat("2024-01-01"), to=date.fromisoformat("2024-12-31"), symbol="TSLA")
 
     assert res.institutional_ownership_response is not None
 
@@ -68,7 +68,7 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
 
-## get_portfolio
+## get_institutional_portfolio
 
 Retrieve portfolio holdings for institutional investors including hedge funds, mutual funds, and pension funds based on SEC Form 13F filings.
 
@@ -87,7 +87,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.ownership.get_portfolio(cik="0001067983", from_=date.fromisoformat("2024-01-01"), to=date.fromisoformat("2024-12-31"))
+    res = fd_client.ownership.get_institutional_portfolio(cik="0001067983", from_=date.fromisoformat("2024-01-01"), to=date.fromisoformat("2024-12-31"))
 
     assert res.institutional_portfolio_response is not None
 
@@ -180,7 +180,7 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
 
-## get_fund_data
+## get_fund
 
 Retrieve mutual fund and ETF ownership data showing which funds hold positions in a specific security and their holding amounts.
 
@@ -198,7 +198,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.ownership.get_fund_data(symbol="<value>")
+    res = fd_client.ownership.get_fund(symbol="<value>")
 
     assert res.ownership_data_response is not None
 

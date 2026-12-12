@@ -10,7 +10,7 @@ from typing import Any, Mapping, Optional
 
 
 class NewsSDK(BaseSDK):
-    def list(
+    def get(
         self,
         *,
         symbols: Optional[str] = "SPY",
@@ -103,7 +103,7 @@ class NewsSDK(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.news.get_news(symbols="AAPL,GOOGL,MSFT", topics="earnings,guidance")\n\n    assert res.news_list_response is not None\n\n    # Handle response\n    print(res.news_list_response)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.news.list(symbols="AAPL,GOOGL,MSFT", topics="earnings,guidance")\n\n    assert res.news_list_response is not None\n\n    # Handle response\n    print(res.news_list_response)',
                         },
                         {
                             "label": "Typescript (SDK)",
@@ -167,7 +167,7 @@ class NewsSDK(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    async def list_async(
+    async def get_async(
         self,
         *,
         symbols: Optional[str] = "SPY",
@@ -260,7 +260,7 @@ class NewsSDK(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.news.get_news(symbols="AAPL,GOOGL,MSFT", topics="earnings,guidance")\n\n    assert res.news_list_response is not None\n\n    # Handle response\n    print(res.news_list_response)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.news.list(symbols="AAPL,GOOGL,MSFT", topics="earnings,guidance")\n\n    assert res.news_list_response is not None\n\n    # Handle response\n    print(res.news_list_response)',
                         },
                         {
                             "label": "Typescript (SDK)",

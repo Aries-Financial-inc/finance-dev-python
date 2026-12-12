@@ -6,7 +6,6 @@ package components
 import (
 	"mockserver/internal/sdk/types"
 	"mockserver/internal/sdk/utils"
-	"time"
 )
 
 // EconomicsCalendarEvent - Economic calendar event with its schedule, reported and forecast values.
@@ -33,8 +32,8 @@ type EconomicsCalendarEvent struct {
 	Previous *string `json:"previous,omitempty"`
 	// Reference period (e.g. Feb/21)
 	Reference *string `json:"reference,omitempty"`
-	// Reference period date (ISO 8601)
-	ReferenceDate *time.Time `json:"referenceDate,omitempty"`
+	// Reference period date (ISO 8601); timezone information is absent.
+	ReferenceDate *string `json:"referenceDate,omitempty"`
 	// Organization or agency that published the economic event.
 	Source *string `json:"source,omitempty"`
 	// URL to the data source
@@ -139,7 +138,7 @@ func (o *EconomicsCalendarEvent) GetReference() *string {
 	return o.Reference
 }
 
-func (o *EconomicsCalendarEvent) GetReferenceDate() *time.Time {
+func (o *EconomicsCalendarEvent) GetReferenceDate() *string {
 	if o == nil {
 		return nil
 	}

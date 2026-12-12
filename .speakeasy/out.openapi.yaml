@@ -321,6 +321,7 @@ components:
         accountId: "TEST-ACCOUNT-001"
         amountAvailableToWithdraw: "100000"
         balance: "248874.14377781"
+        cashBalance: "105000"
         costOfPositions: "180000"
         credit: "0"
         creditRemaining: "0"
@@ -329,12 +330,11 @@ components:
         dayTotalPnl: "549.64"
         dayTradeBuyingPower: "50000"
         dayTradeOvernightRegTBuyingPower: "48000"
-        freestockFrozenCash: "0"
+        fundsAvailableForWithdrawal: "98500"
         grossMargin: "120000"
         heldBackFunds: "0"
         intradayMarginBalance: "7000"
         maintReq: "75000"
-        marketValue: "180836.64377781"
         netBuyingPower: "125000.5"
         openPnl: "836.64377781"
         optionBuyingPower: "25000"
@@ -364,13 +364,13 @@ components:
           description: "Account these balances belong to. Match it to the account selected by the user."
           type: "string"
         amountAvailableToWithdraw:
-          description: "Cash available to withdraw from the account, returned as a decimal string. This is cash only: it does not include buying power or margin. Show this figure to a user asking how much they can take out. Any frozen free-stock sale proceeds (`freestockFrozenCash`) have already been deducted."
+          description: "Cash currently available to withdraw from the account, returned as a decimal string."
           type: "string"
         balance:
           description: "Total account balance (net account value), returned as a decimal string. Use this as the headline portfolio value."
           type: "string"
         cashBalance:
-          description: "Current cash balance in the account, returned as a decimal string. Returned only for cash accounts (`account_class` `CASH` on `GET /v2/users/me/accounts`). Omitted for margin accounts and for any account whose type is not `CASH` or `MARGIN` or cannot be determined."
+          description: "Current cash balance in the account, returned as a decimal string. Can be negative on a margin account."
           type: "string"
         costOfPositions:
           description: "Aggregate cost basis of all currently open positions, returned as a decimal string."
@@ -396,8 +396,8 @@ components:
         dayTradeOvernightRegTBuyingPower:
           description: "Reg T overnight buying power available for day-trade-related calculations, returned as a decimal string."
           type: "string"
-        freestockFrozenCash:
-          description: "Cash from free-stock sales that is currently frozen and cannot be withdrawn, returned as a decimal string. Already deducted from `amountAvailableToWithdraw`. Omitted when the frozen amount is not available."
+        fundsAvailableForWithdrawal:
+          description: "Cash available to withdraw right now, returned as a decimal string. The lower of `creditRemaining` and `smaCreditRemaining`, adjusted by the clearing firm's previous-close haircut (`sodNetFundsAvailable` minus `sodGrossFundsAvailable`) and floored at zero. Derived at read time. Until the start-of-day funds data has loaded (see `sodFundsAvailableDate`) the haircut is zero and this equals the lower of the two credit figures."
           type: "string"
         grossMargin:
           description: "Total amount currently borrowed from the broker on margin (before offsets). Use this in risk and account-health displays. Decimal string."
@@ -406,13 +406,10 @@ components:
           description: "Funds reserved or held back by the brokerage, returned as a decimal string. Subtract this from available cash displays when explaining restricted funds."
           type: "string"
         intradayMarginBalance:
-          description: "Margin loan currently outstanding, returned as a positive decimal string and rolled forward through today's trading: the start-of-day margin trade balance (sign-inverted) plus `valueSold` minus `valueBought`. Derived at read time, not stored. Returned only for margin accounts (`account_class` `MARGIN` on `GET /v2/users/me/accounts`). Omitted for cash accounts and for any account whose type is not `CASH` or `MARGIN` or cannot be determined."
+          description: "Margin loan currently outstanding, returned as a positive decimal string and rolled forward through today's trading: the start-of-day margin trade balance (sign-inverted) plus `valueSold` minus `valueBought`. Derived at read time, not stored."
           type: "string"
         maintReq:
           description: "**Maintenance requirement** — the minimum equity that must be held to support current positions. Drop below this and the account may receive a margin call. Decimal string."
-          type: "string"
-        marketValue:
-          description: "Current market value of all open positions, returned as a decimal string: `unrealizedPl` plus `costOfPositions`. Omitted while any open position has no price yet."
           type: "string"
         netBuyingPower:
           description: "Total purchasing power available right now across all instruments — the main number to show as 'Buying Power' in a trading UI. Decimal string."
@@ -458,7 +455,7 @@ components:
           description: "Start-of-day margin trade-date balance as reported by the clearing firm, returned as a decimal string. Negative while a margin loan is outstanding. `\"0\"` until the start-of-day load has run for the account."
           type: "string"
         sodNetFundsAvailable:
-          description: "Net funds available to withdraw at the previous close, as reported by the clearing firm, returned as a decimal string. Previous-close only; for the live figure use `amountAvailableToWithdraw`. `\"0\"` until the start-of-day load has run."
+          description: "Net funds available to withdraw at the previous close, as reported by the clearing firm, returned as a decimal string. Previous-close only; for the live figure use `fundsAvailableForWithdrawal`. `\"0\"` until the start-of-day load has run."
           type: "string"
         sodPositionsMarketValue:
           description: "Market value of positions at the start of the day, returned as a decimal string. Use this for daily performance comparisons."
@@ -2010,7 +2007,7 @@ components:
               type: "string"
           type: "object"
         marketCap:
-          description: "Market capitalization in millions. Calculated as: (1) cached value if available and > 0, or (2) lastPrice × sharesOutstanding. Only present if both inputs are available."
+          description: "Current market capitalization in millions of dollars, rounded to four decimal places. Uses the provided marketCap when available; otherwise falls back to sharesOutstanding × lastPrice. Omitted when neither source is available."
           nullable: true
           type: "number"
         name:
@@ -2270,9 +2267,8 @@ components:
           example: "Feb/21"
           type: "string"
         referenceDate:
-          description: "Reference period date (ISO 8601)"
-          example: "2026-02-21T00:00:00Z"
-          format: "date-time"
+          description: "Reference period date (ISO 8601); timezone information is absent."
+          example: "2026-02-21T00:00:00"
           type: "string"
         source:
           description: "Organization or agency that published the economic event."
@@ -3016,6 +3012,7 @@ components:
       properties:
         data:
           $ref: "#/components/schemas/FilingsSimilarityIndexDataWrapper"
+          description: "Wrapper containing similarity index data"
       type: "object"
     FinancialRatiosResponse:
       description: "Valuation, profitability, liquidity and leverage ratios for a company, sourced from Polygon."
@@ -3192,6 +3189,7 @@ components:
       properties:
         data:
           $ref: "#/components/schemas/FinancialsReportedDataWrapper"
+          description: "Wrapper containing company and filing data"
       type: "object"
     FinancialsRevenueBreakdownDataWrapper:
       description: "Company identifiers and revenue breakdown entries from SEC filings."
@@ -3231,6 +3229,7 @@ components:
       properties:
         data:
           $ref: "#/components/schemas/FinancialsStatementsDataWrapper"
+          description: "Wrapper containing financial statements data"
       type: "object"
     GetAccountsResponse:
       description: "Response for GET /v2/users/me/accounts"
@@ -3262,7 +3261,7 @@ components:
             lastUpdate: "2026-03-03T10:49:26.58"
             previous: "1833K"
             reference: "Feb/21"
-            referenceDate: "2026-02-21T00:00:00Z"
+            referenceDate: "2026-02-21T00:00:00"
             source: "U.S. Department of Labor"
             sourceUrl: "http://www.dol.gov"
             symbol: "UNITEDSTACONJOBCLA"
@@ -5964,11 +5963,6 @@ components:
           maxLength: 50
           minLength: 1
           type: "string"
-        clientId:
-          description: "Optional identifier from your app. Send this when you want to tag orders by app, user, strategy, or integration for your own reconciliation."
-          example: "CLIENT-001"
-          maxLength: 50
-          type: "string"
         currency:
           description: "Three-letter currency code for the order. Use USD for U.S. dollar orders unless your integration supports another currency."
           example: "USD"
@@ -7647,6 +7641,7 @@ components:
           type: "string"
         v:
           $ref: "#/components/schemas/QuoteValues"
+          description: "Quote values for this symbol, including bid, ask, last price, daily change, and volume."
       type: "object"
     QuoteValues:
       description: "Market quote values for a symbol. Use bid/ask for trading decisions and last price for display context."
@@ -7654,9 +7649,17 @@ components:
         ask:
           description: "Lowest price sellers are currently willing to accept. Buyers usually compare their limit price to the ask."
           type: "number"
+        ask_size:
+          description: "Number of shares (contracts for options) offered at the ask. Omitted when the provider reports none, for example for indices."
+          format: "int64"
+          type: "integer"
         bid:
           description: "Highest price buyers are currently offering. Sellers usually compare their limit price to the bid."
           type: "number"
+        bid_size:
+          description: "Number of shares (contracts for options) wanted at the bid. Omitted when the provider reports none, for example for indices."
+          format: "int64"
+          type: "integer"
         ch:
           description: "Dollar price change from the previous close. Use this for quote tiles and daily move displays."
           type: "number"
@@ -7906,10 +7909,6 @@ components:
           maxLength: 50
           minLength: 1
           type: "string"
-        clientId:
-          description: "Optional new client identifier from your app for the replacement order. Use this when you need to track replacement attempts separately."
-          maxLength: 50
-          type: "string"
         currency:
           description: "Three-letter currency code for the replacement order. Use USD for U.S. dollar orders unless your integration supports another currency."
           example: "USD"
@@ -8072,6 +8071,7 @@ components:
           type: "integer"
         report:
           $ref: "#/components/schemas/ReportedReport"
+          description: "Detailed financial report data"
         startDate:
           description: "Start date of the reporting period in YYYY-MM-DD format"
           type: "string"
@@ -8144,6 +8144,7 @@ components:
           type: "string"
         breakdown:
           $ref: "#/components/schemas/RevenueBreakdownInner"
+          description: "Detailed revenue breakdown data"
       type: "object"
     RevenueBreakdownInner:
       description: "Total revenue for a reporting period with its breakdown by axis."
@@ -10730,6 +10731,297 @@ components:
             $ref: "#/components/schemas/Watchlist"
           type: "array"
       type: "object"
+    AdvancedOrder:
+      type: "object"
+      description: "One fully specified order inside an advanced order. Nothing is inherited from the parent or entry: every order carries its own symbol, side, quantity and instrument."
+      required:
+        - "symbol"
+        - "side"
+        - "type"
+        - "qty"
+        - "timeInForce"
+      properties:
+        symbol:
+          type: "string"
+          minLength: 1
+          maxLength: 21
+          description: "Equity symbol, or an OSI option symbol. An OSI symbol fills in `securityType`, `putCall`, `strikePrice`, `maturity` and `positionEffect` (defaults to `OPEN`) when you leave them empty; values you send win."
+          example: "AAPL"
+        side:
+          type: "string"
+          enum:
+            - "BUY"
+            - "SELL"
+            - "SELL_SHORT"
+            - "BUY_TO_COVER"
+          x-speakeasy-unknown-values: allow
+        type:
+          type: "string"
+          enum:
+            - "MARKET"
+            - "LIMIT"
+            - "STOP"
+            - "STOP_LIMIT"
+          x-speakeasy-unknown-values: allow
+        qty:
+          type: "string"
+          description: "Quantity as a decimal string."
+          example: "100"
+        price:
+          type: "string"
+          description: "Limit price. Required for `LIMIT` and `STOP_LIMIT`."
+          example: "150.00"
+        stopPrice:
+          type: "string"
+          description: "Stop trigger price. Required for `STOP` and `STOP_LIMIT`."
+          example: "140.00"
+        timeInForce:
+          type: "string"
+          enum:
+            - "DAY"
+            - "GTC"
+            - "IOC"
+            - "FOK"
+            - "EXTENDED_HOURS"
+            - "AT_THE_OPENING"
+            - "AT_THE_CLOSE"
+            - "ATO"
+            - "ATC"
+            - "EXT"
+          description: "Option orders accept only `DAY` and `GTC`."
+          x-speakeasy-unknown-values: allow
+        securityType:
+          type: "string"
+          enum:
+            - "CS"
+            - "OPT"
+          description: "Defaults to `OPT` for an OSI symbol and `CS` otherwise."
+          x-speakeasy-unknown-values: allow
+        putCall:
+          type: "string"
+          enum:
+            - "PUT"
+            - "CALL"
+            - "P"
+            - "C"
+          x-speakeasy-unknown-values: allow
+        strikePrice:
+          type: "string"
+          example: "150.00"
+        maturity:
+          type: "string"
+          description: "Option expiration, `YYYY-MM-DD`."
+          example: "2026-12-18"
+        positionEffect:
+          type: "string"
+          enum:
+            - "O"
+            - "C"
+            - "OPEN"
+            - "CLOSE"
+          x-speakeasy-unknown-values: allow
+    OCOPayload:
+      type: "object"
+      required:
+        - "orders"
+      properties:
+        accountId:
+          type: "string"
+          maxLength: 50
+          deprecated: true
+          description: "Legacy alias for `tradingAccountId`."
+        tradingAccountId:
+          type: "string"
+          maxLength: 50
+          description: "Trading account to place the orders in. Required unless `accountId` is sent."
+          example: "ACC123456"
+        clientId:
+          type: "string"
+          maxLength: 50
+        orders:
+          type: "array"
+          minItems: 2
+          maxItems: 2
+          items:
+            $ref: "#/components/schemas/AdvancedOrder"
+          description: "Exactly two sibling orders. The first fill on either cancels the other."
+    BracketPayload:
+      type: "object"
+      required:
+        - "entry"
+        - "profitTarget"
+        - "stopLoss"
+      properties:
+        accountId:
+          type: "string"
+          maxLength: 50
+          deprecated: true
+          description: "Legacy alias for `tradingAccountId`."
+        tradingAccountId:
+          type: "string"
+          maxLength: 50
+          description: "Trading account to place the orders in. Required unless `accountId` is sent."
+          example: "ACC123456"
+        clientId:
+          type: "string"
+          maxLength: 50
+        entry:
+          $ref: "#/components/schemas/AdvancedOrder"
+          description: "Opens the position. The children are held until it fills."
+        profitTarget:
+          $ref: "#/components/schemas/AdvancedOrder"
+          description: "Released when the entry fills. A fill cancels `stopLoss`."
+        stopLoss:
+          $ref: "#/components/schemas/AdvancedOrder"
+          description: "Released when the entry fills. A fill cancels `profitTarget`."
+    OTOPayload:
+      type: "object"
+      required:
+        - "parent"
+        - "children"
+      properties:
+        accountId:
+          type: "string"
+          maxLength: 50
+          deprecated: true
+          description: "Legacy alias for `tradingAccountId`."
+        tradingAccountId:
+          type: "string"
+          maxLength: 50
+          description: "Trading account to place the orders in. Required unless `accountId` is sent."
+          example: "ACC123456"
+        clientId:
+          type: "string"
+          maxLength: 50
+        parent:
+          $ref: "#/components/schemas/AdvancedOrder"
+        children:
+          type: "array"
+          minItems: 1
+          maxItems: 1
+          items:
+            $ref: "#/components/schemas/AdvancedOrder"
+          description: "Exactly one child, released when the parent fills completely."
+    OTOCOPayload:
+      type: "object"
+      required:
+        - "parent"
+        - "children"
+      properties:
+        accountId:
+          type: "string"
+          maxLength: 50
+          deprecated: true
+          description: "Legacy alias for `tradingAccountId`."
+        tradingAccountId:
+          type: "string"
+          maxLength: 50
+          description: "Trading account to place the orders in. Required unless `accountId` is sent."
+          example: "ACC123456"
+        clientId:
+          type: "string"
+          maxLength: 50
+        parent:
+          $ref: "#/components/schemas/AdvancedOrder"
+        children:
+          type: "array"
+          minItems: 2
+          maxItems: 3
+          items:
+            $ref: "#/components/schemas/AdvancedOrder"
+          description: "Two or three children, released together as one OCO group when the parent fills. The first fill among them cancels the rest."
+    PlaceAdvancedOrdRequest:
+      type: "object"
+      required:
+        - "type"
+        - "payload"
+      description: "`type` selects the shape of `payload`."
+      properties:
+        type:
+          type: "string"
+          enum:
+            - "OCO"
+            - "OTO"
+            - "OTOCO"
+            - "BRACKET"
+          x-speakeasy-unknown-values: allow
+        payload:
+          oneOf:
+            - $ref: "#/components/schemas/OCOPayload"
+              title: "OCO"
+            - $ref: "#/components/schemas/OTOPayload"
+              title: "OTO"
+            - $ref: "#/components/schemas/OTOCOPayload"
+              title: "OTOCO"
+            - $ref: "#/components/schemas/BracketPayload"
+              title: "BRACKET"
+    AdvancedOrdResult:
+      type: "object"
+      required:
+        - "clOrdId"
+      description: "Placement result for one order. A held child usually has only `clOrdId` and zero quantities: it gets an execution report when it is released."
+      properties:
+        clOrdId:
+          type: "string"
+          description: "Use it to track the order on the Account WebSocket and to cancel or replace it."
+        status:
+          type: "string"
+          example: "PENDING_NEW"
+        symbol:
+          type: "string"
+        side:
+          type: "string"
+        qty:
+          type: "string"
+        cumQty:
+          type: "string"
+        leavesQty:
+          type: "string"
+        avgPrice:
+          type: "string"
+        text:
+          type: "string"
+        ordRejReason:
+          type: "string"
+        transactTime:
+          type: "string"
+          format: "date-time"
+    PlaceAdvancedOrdResponse:
+      type: "object"
+      required:
+        - "success"
+        - "listId"
+      description: "The fields present depend on `type`: `orders` for OCO, `parent` and `children` for OTO and OTOCO, `entry`, `profitTarget` and `stopLoss` for BRACKET. `success` reflects the parent or entry; for OCO it is `true` only when no sibling was rejected."
+      properties:
+        success:
+          type: "boolean"
+        listId:
+          type: "string"
+          description: "Broker list ID shared by every order in the advanced order."
+        text:
+          type: "string"
+        orders:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/AdvancedOrdResult"
+          description: "OCO only. One result per sibling, in request order."
+        parent:
+          $ref: "#/components/schemas/AdvancedOrdResult"
+          description: "OTO and OTOCO only."
+        children:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/AdvancedOrdResult"
+          description: "OTO and OTOCO only. One result per child, in request order."
+        entry:
+          $ref: "#/components/schemas/AdvancedOrdResult"
+          description: "BRACKET only."
+        profitTarget:
+          $ref: "#/components/schemas/AdvancedOrdResult"
+          description: "BRACKET only."
+        stopLoss:
+          $ref: "#/components/schemas/AdvancedOrdResult"
+          description: "BRACKET only."
   securitySchemes:
     OAuth2:
       description: "OAuth2 Bearer token: obtain an access token from the token endpoint and send it in the Authorization header."
@@ -10881,7 +11173,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.accounts.get_account_positions(id="TEST-ACCOUNT-001")
+                res = fd_client.accounts.get_positions(id="TEST-ACCOUNT-001")
 
                 assert res.get_positions_response is not None
 
@@ -11129,7 +11421,7 @@ paths:
         outputs:
           results: $.insights
       x-speakeasy-group: analytics
-      x-speakeasy-name-override: get_insights
+      x-speakeasy-name-override: getInsights
   /v1/analytics/market-breadth:
     get:
       description: "Retrieve market breadth data showing advancers vs decliners"
@@ -11311,7 +11603,6 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: analytics
-      x-speakeasy-name-override: get_net_inflow
   /v1/analytics/ratings:
     get:
       description: "Retrieve analyst ratings for stocks. All query parameters are optional."
@@ -11330,7 +11621,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.analytics.get(tickers="AAPL,GOOGL")
+                res = fd_client.analytics.get(tickers="AAPL,GOOGL", page=0, page_size=100)
 
                 while res is not None:
                     # Handle items
@@ -11521,7 +11812,6 @@ paths:
         outputs:
           results: $.ratings
       x-speakeasy-group: analytics
-      x-speakeasy-name-override: get
   /v1/calendars/conference-calls:
     get:
       description: "Retrieve upcoming and past earnings conference call schedules including dates, times, and dial-in information for management discussions."
@@ -11541,7 +11831,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.calendar.get_conference_calls(date_from=date.fromisoformat("2024-01-15"), date_to=date.fromisoformat("2024-01-19"), tickers="AAPL,MSFT,GOOGL", page=0, page_size=100)
+                res = fd_client.calendars.get_conference_calls(date_from=date.fromisoformat("2024-01-15"), date_to=date.fromisoformat("2024-01-19"), tickers="AAPL,MSFT,GOOGL", page=0, page_size=100)
 
                 while res is not None:
                     # Handle items
@@ -11560,12 +11850,10 @@ paths:
             });
 
             async function run() {
-              const result = await financeDev.calendar.getConferenceCalls({
+              const result = await financeDev.calendars.getConferenceCalls({
                 dateFrom: new Date("2024-01-15"),
                 dateTo: new Date("2024-01-19"),
                 tickers: "AAPL,MSFT,GOOGL",
-                page: 0,
-                pageSize: 100,
               });
 
               for await (const page of result) {
@@ -11679,8 +11967,7 @@ paths:
             type: limit
         outputs:
           results: $.conferenceCalls
-      x-speakeasy-group: calendars
-      x-speakeasy-name-override: getConferenceCalls
+      x-speakeasy-group: calendar
   /v1/calendars/earnings:
     get:
       description: "Retrieve upcoming earnings release dates and historical earnings announcement schedules for earnings season planning."
@@ -11700,7 +11987,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.calendar.get_earnings_calendar(from_=date.fromisoformat("2024-01-01"), to=date.fromisoformat("2024-01-31"), symbol="AAPL")
+                res = fd_client.calendars.get_earnings(from_=date.fromisoformat("2024-01-01"), to=date.fromisoformat("2024-01-31"), symbol="AAPL")
 
                 assert res.get_earnings_calendar_response is not None
 
@@ -11719,7 +12006,7 @@ paths:
             });
 
             async function run() {
-              const result = await financeDev.calendar.getEarnings({
+              const result = await financeDev.calendars.getEarnings({
                 from: new Date("2024-01-01"),
                 to: new Date("2024-01-31"),
                 symbol: "AAPL",
@@ -11816,7 +12103,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: calendars
+      x-speakeasy-group: calendar
       x-speakeasy-name-override: getEarnings
   /v1/calendars/economics:
     get:
@@ -11840,7 +12127,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.calendar.get_economics_calendar(date_=date.fromisoformat("2024-01-15"), from_=date.fromisoformat("2024-01-15"), to=date.fromisoformat("2024-03-15"))
+                res = fd_client.calendars.get_economics(date_=date.fromisoformat("2024-01-15"), from_=date.fromisoformat("2024-01-15"), to=date.fromisoformat("2024-03-15"))
 
                 assert res.get_economics_calendar_response is not None
 
@@ -11859,7 +12146,7 @@ paths:
             });
 
             async function run() {
-              const result = await financeDev.calendar.getEconomics({
+              const result = await financeDev.calendars.getEconomics({
                 date: new Date("2024-01-15"),
                 from: new Date("2024-01-15"),
                 to: new Date("2024-03-15"),
@@ -11907,7 +12194,7 @@ paths:
                     lastUpdate: "2026-03-03T10:49:26.58"
                     previous: "1833K"
                     reference: "Feb/21"
-                    referenceDate: "2026-02-21T00:00:00Z"
+                    referenceDate: "2026-02-21T00:00:00"
                     source: "U.S. Department of Labor"
                     sourceUrl: "http://www.dol.gov"
                     symbol: "UNITEDSTACONJOBCLA"
@@ -11948,7 +12235,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: calendars
+      x-speakeasy-group: calendar
       x-speakeasy-name-override: getEconomics
   /v1/calendars/historical/{symbol}:
     get:
@@ -11968,7 +12255,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.calendar.get_historical_data(symbol="USURTOT")
+                res = fd_client.calendars.get_historical_data(symbol="USURTOT")
 
                 assert res.get_historical_data_response is not None
 
@@ -11987,7 +12274,7 @@ paths:
             });
 
             async function run() {
-              const result = await financeDev.calendar.getHistoricalData({
+              const result = await financeDev.calendars.getHistoricalData({
                 symbol: "USURTOT",
               });
 
@@ -12052,8 +12339,8 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: calendars
-      x-speakeasy-name-override: get_historical_data
+      x-speakeasy-group: calendar
+      x-speakeasy-name-override: getHistorical
   /v1/calendars/mergers-acquisitions:
     get:
       description: "Retrieve M&A activity including announced deals, merger terms, acquisition prices, and transaction timelines."
@@ -12073,7 +12360,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.calendar.get_mergers_and_acquisitions(date_from=date.fromisoformat("2024-01-01"), date_to=date.fromisoformat("2024-12-31"), tickers="AAPL,MSFT", page=0, page_size=50)
+                res = fd_client.calendars.get_mergers_and_acquisitions(date_from=date.fromisoformat("2024-01-01"), date_to=date.fromisoformat("2024-12-31"), tickers="AAPL,MSFT", page=0, page_size=50)
 
                 while res is not None:
                     # Handle items
@@ -12092,7 +12379,7 @@ paths:
             });
 
             async function run() {
-              const result = await financeDev.calendar.getMergersAndAcquisitions({
+              const result = await financeDev.calendars.getMergersAndAcquisitions({
                 dateFrom: new Date("2024-01-01"),
                 dateTo: new Date("2024-12-31"),
                 tickers: "AAPL,MSFT",
@@ -12209,8 +12496,7 @@ paths:
             type: limit
         outputs:
           results: $.mergersAcquisitions
-      x-speakeasy-group: calendars
-      x-speakeasy-name-override: getMergersAndAcquisitions
+      x-speakeasy-group: calendar
   /v1/chart/config:
     get:
       description: "Returns the chart configuration including supported resolutions and charting capabilities. The response includes tick-based resolutions with a `T` suffix, minute-based resolutions, and daily, weekly, and monthly multipliers used by charting clients. It also indicates whether intraday, daily, weekly, and monthly data are available, plus search and time endpoint support."
@@ -12229,7 +12515,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.chart.get_chart_config()
+                res = fd_client.chart.get_config()
 
                 assert res.chart_config is not None
 
@@ -12359,7 +12645,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.chart.get_chart_history(symbol="AAPL", resolution=models.ChartResolution.SIXTY, from_=1672531200, to=1675209600, include_extended=False)
+                res = fd_client.chart.get_history(symbol="AAPL", resolution=models.ChartResolution.SIXTY, from_=1672531200, to=1675209600, include_extended=False)
 
                 assert res.chart_bars is not None
 
@@ -12562,7 +12848,9 @@ paths:
                     s: "AAPL"
                     v:
                       ask: 130.92
+                      ask_size: 200
                       bid: 130.88
+                      bid_size: 300
                       ch: 2.15
                       chp: 1.67
                       description: "Apple Inc. Common Stock"
@@ -12578,7 +12866,9 @@ paths:
                     s: "GOOGL"
                     v:
                       ask: 130.55
+                      ask_size: 400
                       bid: 130.48
+                      bid_size: 100
                       ch: -1.25
                       chp: -0.95
                       description: "Alphabet Inc. Class A Common Stock"
@@ -12625,7 +12915,6 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: chart
-      x-speakeasy-name-override: get_quotes
   /v1/chart/search:
     get:
       description: "Searches for trading symbols (stocks, indices, options, futures) based on a query string. Returns a list of matching symbols with symbol, ticker, description, exchange, and type. Supports equities, options (prefix query with '.'), and futures (prefix with '/'). Useful for symbol search autocomplete in charting UIs."
@@ -12739,7 +13028,7 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: chart
-      x-speakeasy-name-override: search_symbols
+      x-speakeasy-name-override: search
   /v1/chart/symbols:
     get:
       description: "Retrieves detailed symbol information for charting: exchange, timezone, session, supported resolutions, price scale, format. Required for TradingView-style chart setup. For **futures**, symbol must start with '/' (e.g., /ES, /NQ)."
@@ -12758,7 +13047,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.chart.get_symbol_info(symbol="AAPL")
+                res = fd_client.chart.get_symbols(symbol="AAPL")
 
                 assert res.symbol_info is not None
 
@@ -12891,7 +13180,6 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: chart
-      x-speakeasy-name-override: getSymbols
   /v1/chart/tick-history:
     get:
       description: "Retrieves tick-based chart bars for a specific symbol. Unlike time-based candles (which close every fixed number of minutes, hours, or days), a tick bar closes every time a fixed number of trades has occurred — for example, a `100T` bar closes after every 100 trades, whether that takes two seconds in a busy market or two minutes in a quiet one. This makes tick charts useful for visualizing market *activity* rather than the *passage of time*, which many traders use to spot momentum and unusual volume. Tick resolutions cannot be derived from time-based bars, so they are served from this dedicated endpoint rather than `/v1/chart/history`. Bar timestamps are returned in Unix milliseconds and are always strictly increasing, even for very actively traded symbols. Because tick bars are built from live trade activity rather than fixed calendar periods, older bars are loaded using the `cursor` pagination token instead of a date range — see the `cursor` and `nextTo` fields below."
@@ -12910,7 +13198,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.chart.get_tick_history(symbol="AAPL", resolution=models.TickResolution.ONE_HUNDRED_T, countback=300, cursor="1784677563966606471")
+                res = fd_client.chart.get_tick_based(symbol="AAPL", resolution=models.TickResolution.ONE_HUNDRED_T, countback=300, cursor="1784677563966606471")
 
                 assert res.tick_chart_bars is not None
 
@@ -12929,7 +13217,7 @@ paths:
             });
 
             async function run() {
-              const result = await financeDev.chart.getTickHistory({
+              const result = await financeDev.chart.getTickBased({
                 symbol: "AAPL",
                 resolution: "100T",
                 cursor: "1784677563966606471",
@@ -13054,7 +13342,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.chart.get_chart_time()
+                res = fd_client.chart.get_time()
 
                 assert res.res is not None
 
@@ -13225,7 +13513,7 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: company
-      x-speakeasy-name-override: getExecutive
+      x-speakeasy-name-override: getExecutives
   /v1/company/metrics:
     get:
       description: |-
@@ -13359,7 +13647,7 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: company
-      x-speakeasy-name-override: get_financial_metrics
+      x-speakeasy-name-override: getMetrics
   /v1/company/peers:
     get:
       description: |-
@@ -13381,7 +13669,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.company.get_peers(symbol="AAPL")
+                res = fd_client.companies.get_peers(symbol="AAPL")
 
                 assert res.company_peers_response is not None
 
@@ -13400,7 +13688,7 @@ paths:
             });
 
             async function run() {
-              const result = await financeDev.company.getPeers({
+              const result = await financeDev.companies.getPeers({
                 symbol: "AAPL",
               });
 
@@ -13469,7 +13757,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: companies
+      x-speakeasy-group: company
       x-speakeasy-name-override: getPeers
   /v1/company/profile:
     get:
@@ -13635,7 +13923,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.watchlist.list()
+                res = fd_client.watchlists.list()
 
                 assert res.watchlist_response is not None
 
@@ -13711,7 +13999,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: watchlists
+      x-speakeasy-group: watchlist
       x-speakeasy-name-override: list
     post:
       description: |-
@@ -13733,7 +14021,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.watchlist.create(name="Tech Stocks", symbols=[
+                res = fd_client.watchlists.create(name="Tech Stocks", symbols=[
                     "AAPL",
                     "GOOGL",
                     "MSFT",
@@ -13826,7 +14114,7 @@ paths:
       summary: "Create Watchlist"
       tags:
         - "Watchlist"
-      x-speakeasy-group: watchlists
+      x-speakeasy-group: watchlist
       x-speakeasy-name-override: create
     put:
       description: |-
@@ -13848,7 +14136,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.watchlist.replace_all(request=[
+                res = fd_client.watchlists.replace_all(request=[
                     {
                         "name": "Tech Stocks",
                         "symbols": [
@@ -13994,7 +14282,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: watchlists
+      x-speakeasy-group: watchlist
       x-speakeasy-name-override: replaceAll
   /v1/config/watchlist/{watchlist_id}:
     delete:
@@ -14019,7 +14307,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.watchlist.delete(watchlist_id=12345)
+                res = fd_client.watchlists.delete(watchlist_id=12345)
 
                 assert res.watchlist is not None
 
@@ -14038,7 +14326,7 @@ paths:
             });
 
             async function run() {
-              const result = await financeDev.watchlist.delete({
+              const result = await financeDev.watchlists.delete({
                 watchlistId: 12345,
               });
 
@@ -14108,7 +14396,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: watchlists
+      x-speakeasy-group: watchlist
       x-speakeasy-name-override: delete
     get:
       description: "Retrieve a single watchlist owned by the authenticated user, identified by its numeric `watchlist_id`."
@@ -14127,7 +14415,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.watchlist.get(watchlist_id=12345)
+                res = fd_client.watchlists.get(watchlist_id=12345)
 
                 assert res.watchlist is not None
 
@@ -14210,7 +14498,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: watchlists
+      x-speakeasy-group: watchlist
       x-speakeasy-name-override: get
     patch:
       description: |-
@@ -14232,7 +14520,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.watchlist.update(watchlist_id=12345, update_watchlist_request={
+                res = fd_client.watchlists.update(watchlist_id=12345, update_watchlist_request={
                     "add_symbols": [
                         "TSLA",
                     ],
@@ -14368,8 +14656,8 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: watchlists
-      x-speakeasy-name-override: update
+      x-speakeasy-group: watchlist
+      x-speakeasy-name-override: updateWatchlist
   /v1/corporate-actions/dividends:
     get:
       description: "Retrieve historical dividend payments including declaration dates, ex-dividend dates, payment dates, and dividend amounts per share. `ticker` accepts a single symbol only. Use `tickersAnyOf` for multiple symbols. If `ticker` contains multiple comma-separated values, the API returns 400: \"Multiple tickers are not supported. Please provide a single ticker.\" If both `ticker` and `tickersAnyOf` are set, the API returns 400: \"Cannot specify both ticker and tickersAnyOf. Use ticker for a single symbol or tickersAnyOf for multiple.\""
@@ -14631,7 +14919,6 @@ paths:
         outputs:
           nextUrl: $.nextUrl
       x-speakeasy-group: corporateActions
-      x-speakeasy-name-override: getDividends
   /v1/corporate-actions/ipo-calendar:
     get:
       description: "Retrieve upcoming and recent initial public offerings (IPOs) including offering dates, price ranges, share counts, and underwriters."
@@ -14746,7 +15033,6 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: corporateActions
-      x-speakeasy-name-override: getIpoCalendar
   /v1/corporate-actions/spinoffs:
     get:
       description: "Retrieve information about corporate spinoffs including separation dates, distribution ratios, and details of the newly independent entities."
@@ -14886,7 +15172,6 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: corporateActions
-      x-speakeasy-name-override: getSpinoffs
   /v1/corporate-actions/tender-offers:
     get:
       description: "Retrieve information about tender offers including offer prices, expiration dates, and terms for acquiring company shares."
@@ -15023,7 +15308,6 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: corporateActions
-      x-speakeasy-name-override: getTenderOffers
   /v1/economy/inflation:
     get:
       description: "Retrieve historical Consumer Price Index (CPI) and Personal Consumption Expenditures (PCE) inflation metrics including core inflation rates and spending data with flexible date filtering."
@@ -15198,7 +15482,6 @@ paths:
         outputs:
           nextUrl: $.nextUrl
       x-speakeasy-group: economy
-      x-speakeasy-name-override: getInflation
   /v1/economy/inflation-expectations:
     get:
       description: "Retrieve historical inflation expectations data from financial markets and surveys to gauge future inflation trends with flexible date filtering."
@@ -15368,7 +15651,6 @@ paths:
         outputs:
           nextUrl: $.nextUrl
       x-speakeasy-group: economy
-      x-speakeasy-name-override: get_inflation_expectations
   /v1/economy/treasury-yields:
     get:
       description: "Retrieve historical U.S. Treasury yields across different maturities including short-term bills and long-term bonds with flexible date filtering."
@@ -15538,7 +15820,6 @@ paths:
         outputs:
           nextUrl: $.nextUrl
       x-speakeasy-group: economy
-      x-speakeasy-name-override: getTreasuryYields
   /v1/equity/sector-tickers:
     get:
       description: "Retrieves all stock symbols within a specified sector, sorted by trading volume."
@@ -16005,7 +16286,6 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: analytics
-      x-speakeasy-name-override: get_top_losers
   /v1/equity/top-most-active:
     get:
       description: "Retrieves stocks sorted by trading volume in descending order."
@@ -16024,7 +16304,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.analytics.get_top_most_active(limit=10, size=10)
+                res = fd_client.analytics.top_most_active.list(limit=10, size=10)
 
                 assert res.symbol_details is not None
 
@@ -16118,8 +16398,8 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: analytics.topMostActive
-      x-speakeasy-name-override: list
+      x-speakeasy-group: analytics
+      x-speakeasy-name-override: getTopActive
   /v1/etb:
     get:
       description: "Returns every symbol on today's easy-to-borrow (ETB) list: the complete set of US equities that can be sold short without first locating shares. A symbol on the list is easy to borrow and can be shorted normally; a symbol absent from it is hard to borrow (HTB) and cannot be shorted without a locate. Absence is a positive answer, not missing data. The list is replaced once per trading day before the market opens and does not change intraday. It is not account-scoped — borrowability is a property of the symbol, so every caller gets the same answer. The response can reach a few hundred KB because the borrowable universe runs to thousands of symbols; fetch it once per trading day and check membership locally, or use POST /v1/etb/search when you only care about a handful of symbols."
@@ -16231,7 +16511,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.market.search_etb_symbols(symbols=[
+                res = fd_client.market_data.search_etb_symbols(symbols=[
                     "aapl",
                     " AAPL ",
                     "AAPL",
@@ -16254,7 +16534,7 @@ paths:
             });
 
             async function run() {
-              const result = await financeDev.market.searchEtbSymbols({
+              const result = await financeDev.marketData.searchEtbSymbols({
                 symbols: [
                   "aapl",
                   " AAPL ",
@@ -16338,7 +16618,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: marketData
+      x-speakeasy-group: market
   /v1/etf/country:
     get:
       description: "Retrieve ETF geographic allocation showing percentage exposure to different countries and regions for assessing international diversification."
@@ -16445,8 +16725,8 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: etfs
-      x-speakeasy-name-override: get_country_allocation
+      x-speakeasy-group: etf
+      x-speakeasy-name-override: getCountryAllocation
   /v1/etf/holdings:
     get:
       description: |-
@@ -16818,7 +17098,7 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: etf
-      x-speakeasy-name-override: getSector
+      x-speakeasy-name-override: getSectorAllocation
   /v1/filings/sec:
     get:
       description: "Retrieve Securities and Exchange Commission (SEC) filings including 10-K annual reports, 10-Q quarterly reports, 8-K current reports, and proxy statements."
@@ -17074,7 +17354,7 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: filings
-      x-speakeasy-name-override: get_similarity_index
+      x-speakeasy-name-override: getSimilarityIndex
   /v1/financials/cash-flow-statements:
     get:
       description: "Retrieve SEC cash flow statement rows per filing period. Filter by CIK, tickers, filing or period dates, fiscal year/quarter, timeframe, and pagination. Same query shape as income statements."
@@ -17093,7 +17373,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.financials.get_cash_flow_statements()
+                res = fd_client.financials.cash_flow_statements.get()
 
                 while res is not None:
                     # Handle items
@@ -17464,8 +17744,7 @@ paths:
         type: url
         outputs:
           nextUrl: $.nextUrl
-      x-speakeasy-group: financials.cashFlowStatements
-      x-speakeasy-name-override: get
+      x-speakeasy-group: financials
   /v1/financials/income-statements:
     get:
       description: "Retrieve SEC income statement rows per filing period. Filter by CIK, tickers, filing or period dates, fiscal year/quarter, timeframe, and pagination. Same query shape as cash flow statements."
@@ -18593,7 +18872,6 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: financials
-      x-speakeasy-name-override: getRevenueBreakdown
   /v1/financials/short-interest:
     get:
       description: "Retrieve short interest statistics including short volume, short ratio, and days to cover for assessing bearish sentiment. `ticker` accepts a single symbol only. Use `tickersAnyOf` for multiple symbols. If `ticker` contains multiple comma-separated values, the API returns 400: \"Multiple tickers are not supported. Please provide a single ticker.\" If both `ticker` and `tickersAnyOf` are set, the API returns 400: \"Cannot specify both ticker and tickersAnyOf. Use ticker for a single symbol or tickersAnyOf for multiple.\""
@@ -18850,7 +19128,6 @@ paths:
         outputs:
           nextUrl: $.nextUrl
       x-speakeasy-group: financials
-      x-speakeasy-name-override: getShortInterest
   /v1/financials/short-volume:
     get:
       description: "Retrieve daily short volume data showing the number of shares sold short and overall short selling activity. `ticker` accepts a single symbol only. Use `tickersAnyOf` for multiple symbols. If `ticker` contains multiple comma-separated values, the API returns 400: \"Multiple tickers are not supported. Please provide a single ticker.\" If both `ticker` and `tickersAnyOf` are set, the API returns 400: \"Cannot specify both ticker and tickersAnyOf. Use ticker for a single symbol or tickersAnyOf for multiple.\""
@@ -19117,7 +19394,6 @@ paths:
         outputs:
           nextUrl: $.nextUrl
       x-speakeasy-group: financials
-      x-speakeasy-name-override: get_short_volume
   /v1/financials/statements:
     get:
       description: "Retrieve standardized financial statements (income, balance sheet, cash flow). **symbol**, **statement**, and **freq** are required."
@@ -19273,7 +19549,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.technical_analysis.get_indicator(symbol="<value>", resolution=models.GetTechnicalIndicatorResolution.THIRTY, indicator=models.TechnicalIndicatorType.RSI, from_=714124, to=669868)
+                res = fd_client.technical_analysis.get_indicator(symbol="<value>", resolution=models.BarResolution.THIRTY, indicator=models.TechnicalIndicatorType.RSI, from_=714124, to=669868)
 
                 assert res.technical_indicator_response is not None
 
@@ -19439,7 +19715,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.indices.get_bar(identifier="SPX.IND_CBOM", end_time="12/22/2025 10:30 am", identifier_type=models.IndicesIdentifierType.SYMBOL, precision=models.GetIndexBarPrecision.MINUTES, period=1)
+                res = fd_client.indices.get_bar(identifier="SPX.IND_CBOM", end_time="12/22/2025 10:30 am", identifier_type=models.IndicesIdentifierType.SYMBOL, precision=models.BarPrecision.MINUTES, period=1)
 
                 assert res.index_bar_response is not None
 
@@ -19579,7 +19855,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.indices.get_bars(identifier="SPX.IND_CBOM", start_time="12/22/2025 9:30 am", end_time="12/22/2025 4:00 pm", identifier_type=models.IndicesIdentifierType.SYMBOL, precision=models.GetIndexBarsPrecision.MINUTES)
+                res = fd_client.indices.get_bars(identifier="SPX.IND_CBOM", start_time="12/22/2025 9:30 am", end_time="12/22/2025 4:00 pm", identifier_type=models.IndicesIdentifierType.SYMBOL, precision=models.BarPrecision.MINUTES)
 
                 assert res.index_bars_response is not None
 
@@ -19805,7 +20081,7 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: indices
-      x-speakeasy-name-override: getByGroup
+      x-speakeasy-name-override: listByGroup
   /v1/indices/chart-bars:
     get:
       description: "Retrieve intraday chart bars for indices."
@@ -19824,7 +20100,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.indices.get_chart_bars(identifier="SPX.IND_CBOM", start_time="12/15/2025 9:00 am", end_time="12/15/2025 9:30 am", identifier_type=models.IndicesIdentifierType.SYMBOL, precision=models.GetIndexChartBarsPrecision.MINUTE, period=15, include_extended=False)
+                res = fd_client.indices.get_chart_bars(identifier="SPX.IND_CBOM", start_time="12/15/2025 9:00 am", end_time="12/15/2025 9:30 am", identifier_type=models.IndicesIdentifierType.SYMBOL, precision=models.Precision.MINUTE, period=15, include_extended=False)
 
                 assert res.index_chart_bars_response is not None
 
@@ -21022,7 +21298,7 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: ownership
-      x-speakeasy-name-override: getInstitutional
+      x-speakeasy-name-override: get
   /v1/institutional/portfolio:
     get:
       description: "Retrieve portfolio holdings for institutional investors including hedge funds, mutual funds, and pension funds based on SEC Form 13F filings."
@@ -21144,7 +21420,6 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: ownership
-      x-speakeasy-name-override: getPortfolio
   /v1/logos/search:
     get:
       description: "Search for company logos and brand assets by ticker symbol or company name for use in financial applications and dashboards."
@@ -21625,7 +21900,7 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: market
-      x-speakeasy-name-override: get_holidays
+      x-speakeasy-name-override: getHolidays
   /v1/market/status:
     get:
       description: "Retrieve current market status indicating whether exchanges are open, closed, or in pre-market/after-hours trading sessions. Returns 400 when `exchange` is not a supported Finnhub exchange code; the error message lists the supported codes."
@@ -21741,7 +22016,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.market.get_equity_details(symbols="AAPL,MSFT")
+                res = fd_client.market.equities.get_details(symbols="AAPL,MSFT")
 
                 assert res.get_equity_details_response is not None
 
@@ -21862,8 +22137,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: market.equities
-      x-speakeasy-name-override: getDetails
+      x-speakeasy-group: market
   /v1/marketdata/options/details:
     get:
       description: "Batch option contract details for one or more OSI option symbols. Response includes `data` with per-symbol pricing fields (`lastPrice`, `bidPrice`, `askPrice`, `midPrice`, `closePrice`) and an `errors` array for symbols that cannot be returned. At least one symbol is required."
@@ -21882,7 +22156,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.market.get_option_details(symbols="GOOG270115C00285000")
+                res = fd_client.market_data.get_option_details(symbols="GOOG270115C00285000")
 
                 assert res.get_option_details_response is not None
 
@@ -21901,7 +22175,7 @@ paths:
             });
 
             async function run() {
-              const result = await financeDev.market.getOptionDetails({
+              const result = await financeDev.marketData.getOptionDetails({
                 symbols: "GOOG270115C00285000",
               });
 
@@ -21963,7 +22237,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: marketData
+      x-speakeasy-group: market
   /v1/marketdata/search:
     get:
       description: "Search for trading symbols including stocks, indices, options, and futures. **Prefixes:** '.' searches options (e.g. '.AAPL'); '/' searches futures (e.g. '/ES'). Without a prefix, searches stocks and indices together, merges matches, ranks them, and returns at most `limit` results. The '!' character is **not** a special prefix—only '.' and '/' are. Default limit is 20 if omitted (max 100)."
@@ -22082,8 +22356,8 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: marketData
-      x-speakeasy-name-override: searchSymbols
+      x-speakeasy-group: market
+      x-speakeasy-name-override: search
   /v1/news:
     get:
       description: "Retrieve real-time market news articles and press releases. Returns combined results from both news and press releases, sorted by timestamp (newest first). Default returns news for SPY if no symbols are specified."
@@ -22102,7 +22376,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.news.get_news(symbols="AAPL,GOOGL,MSFT", topics="earnings,guidance")
+                res = fd_client.news.list(symbols="AAPL,GOOGL,MSFT", topics="earnings,guidance")
 
                 assert res.news_list_response is not None
 
@@ -22216,7 +22490,7 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: news
-      x-speakeasy-name-override: list
+      x-speakeasy-name-override: get
   /v1/news-sentiment:
     get:
       description: "Retrieve news sentiment analysis including bullish/bearish indicators, sentiment scores, and media buzz metrics for assessing market mood."
@@ -22454,7 +22728,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.options.get_activity()
+                res = fd_client.options.get_activity(page=0, page_size=100)
 
                 while res is not None:
                     # Handle items
@@ -22473,7 +22747,7 @@ paths:
             });
 
             async function run() {
-              const result = await financeDev.options.getActivity();
+              const result = await financeDev.options.getActivity({});
 
               for await (const page of result) {
                 console.log(page);
@@ -22615,7 +22889,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.analytics.get_options_et_fs_top_volume(size=10)
+                res = fd_client.analytics.get_options_etfs_top_volume(size=10)
 
                 assert res.options_screener_items is not None
 
@@ -22922,7 +23196,7 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: options
-      x-speakeasy-name-override: getOpenCloseData
+      x-speakeasy-name-override: getOpenClose
   /v1/options/previous-day:
     get:
       description: "Retrieve the previous trading day's OHLC bar (open, high, low, close), volume, volume-weighted average price (VWAP), bar timestamp, and trade count for a single option contract. Useful for change-vs-yesterday comparisons, daily charts, and volatility/volume baselines."
@@ -23236,7 +23510,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.options.get_option_chain_snapshot(underlying_asset="AAPL", strike_price="190", expiration_date=date.fromisoformat("2024-01-19"), contract_type="call", order=models.GetOptionChainSnapshotOrder.ASC, limit=50)
+                res = fd_client.options.get_chain_snapshot(underlying_asset="AAPL", strike_price="190", expiration_date=date.fromisoformat("2024-01-19"), contract_type="call", order=models.GetOptionChainSnapshotOrder.ASC, limit=50)
 
                 while res is not None:
                     # Handle items
@@ -23480,7 +23754,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.options.get_option_contract_snapshot(underlying_asset="AAPL", option_contract="O:AAPL260410C00110000")
+                res = fd_client.options.get_snapshot(underlying_asset="AAPL", option_contract="O:AAPL260410C00110000")
 
                 assert res.option_contract_snapshot_response is not None
 
@@ -23617,7 +23891,7 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: options
-      x-speakeasy-name-override: getSnapshot
+      x-speakeasy-name-override: getContractSnapshot
   /v1/options/stocks/top-gainers:
     get:
       description: "Retrieve stock options with the largest percentage gains showing the best performing options contracts."
@@ -23743,7 +24017,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.analytics.get_options_stocks_top_volume(size=10)
+                res = fd_client.analytics.get_top_volume_options(size=10)
 
                 assert res.options_screener_items is not None
 
@@ -23762,7 +24036,7 @@ paths:
             });
 
             async function run() {
-              const result = await financeDev.analytics.getOptionsStocksTopVolume({});
+              const result = await financeDev.analytics.getTopVolumeOptions({});
 
               console.log(result);
             }
@@ -24237,7 +24511,7 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: options
-      x-speakeasy-name-override: getContracts
+      x-speakeasy-name-override: listContracts
   /v1/options/{symbol}/expiry-dates:
     get:
       description: "Retrieve all available expiration dates for options contracts of a specific underlying symbol. Returns a list of dates when options for the specified ticker expire."
@@ -24337,7 +24611,7 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: options
-      x-speakeasy-name-override: getExpiryDates
+      x-speakeasy-name-override: listExpiryDates
   /v1/orders:
     post:
       description: |-
@@ -24370,7 +24644,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.orders.place_order(request={
+                res = fd_client.orders.create(request={
                     "price": "150.00",
                     "qty": "10",
                     "side": models.OrderSideEnum.BUY,
@@ -24522,7 +24796,7 @@ paths:
       tags:
         - "Orders"
       x-speakeasy-group: orders
-      x-speakeasy-name-override: create
+      x-speakeasy-name-override: place
   /v1/orders/cancel:
     post:
       description: |-
@@ -24661,7 +24935,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.orders.preview_order(request={
+                res = fd_client.orders.preview(request={
                     "price": "150.00",
                     "qty": "10",
                     "side": models.OrderSideEnum.BUY,
@@ -25195,7 +25469,7 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: ownership
-      x-speakeasy-name-override: get_fund_data
+      x-speakeasy-name-override: getFund
   /v1/ownership/insider-transactions:
     get:
       description: "Retrieve insider trading activity including purchases, sales, and option exercises by company executives, directors, and major shareholders."
@@ -25310,7 +25584,6 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: ownership
-      x-speakeasy-name-override: getInsiderTransactions
   /v1/predictions/base-events/{baseEventId}:
     get:
       operationId: "getBaseEvent"
@@ -25323,7 +25596,7 @@ paths:
 
             with FinanceDev() as fd_client:
 
-                res = fd_client.predictions.markets.get_base_event(base_event_id="UNR")
+                res = fd_client.prediction_markets.get_base_event(base_event_id="UNR")
 
                 assert res.object is not None
 
@@ -25337,7 +25610,7 @@ paths:
             const financeDev = new FinanceDev();
 
             async function run() {
-              const result = await financeDev.predictions.markets.getBaseEvent({
+              const result = await financeDev.predictionMarkets.getBaseEvent({
                 baseEventId: "UNR",
               });
 
@@ -25388,7 +25661,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: predictionMarkets
+      x-speakeasy-group: predictions.markets
   /v1/predictions/categories:
     get:
       description: "The category tree of every category with at least one ACTIVE contract, so each one finds something when passed to search as category. Each level is ordered by name. Read from the search index, which trails the catalogue by seconds."
@@ -25402,7 +25675,7 @@ paths:
 
             with FinanceDev() as fd_client:
 
-                res = fd_client.predictions.markets.list_categories()
+                res = fd_client.prediction_market_categories.list()
 
                 assert res.object is not None
 
@@ -25473,12 +25746,45 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: predictionMarketCategories
-      x-speakeasy-name-override: list
+      x-speakeasy-group: predictions.markets
   /v1/predictions/elections/{cycle}/states:
     get:
       description: "Every Senate, House and governor race of the cycle in all 50 states, with each candidate's latest price and 24-hour change, plus the House-control, Senate-majority and balance-of-power markets, in one response. Built for an election map: poll it with `If-None-Match`."
       operationId: "getElectionMap"
+      x-codeSamples:
+        - lang: "python"
+          label: "Python (SDK)"
+          source: |-
+            from finance_dev import FinanceDev
+
+
+            with FinanceDev() as fd_client:
+
+                res = fd_client.predictions.markets.get_election_map(cycle=2026, state="TX", office="senate,house", race_type="general,special", include_resolved=True, include_non_front_runners=False)
+
+                assert res.object is not None
+
+                # Handle response
+                print(res.object)
+        - lang: "typescript"
+          label: "Typescript (SDK)"
+          source: |-
+            import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+            const financeDev = new FinanceDev();
+
+            async function run() {
+              const result = await financeDev.predictions.markets.getElectionMap({
+                cycle: 2026,
+                state: "TX",
+                office: "senate,house",
+                raceType: "general,special",
+              });
+
+              console.log(result);
+            }
+
+            run();
       parameters:
         - description: "Election year. `2026` is the only cycle served."
           in: "path"
@@ -25588,7 +25894,7 @@ paths:
 
             with FinanceDev() as fd_client:
 
-                res = fd_client.predictions.markets.get_event_contracts(event_id="HORC_1126")
+                res = fd_client.prediction_markets.get_event_contracts(event_id="HORC_1126")
 
                 assert res.object is not None
 
@@ -25602,7 +25908,7 @@ paths:
             const financeDev = new FinanceDev();
 
             async function run() {
-              const result = await financeDev.predictions.markets.getEventContracts({
+              const result = await financeDev.predictionMarkets.getEventContracts({
                 eventId: "HORC_1126",
               });
 
@@ -25653,7 +25959,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: predictionMarkets
+      x-speakeasy-group: predictions.markets
   /v1/predictions/historical-data:
     get:
       description: "Returns prediction-market YES/NO price history for a single symbol. Time range is optional; omit both `from` and `to` to use the service default. `from`/`to` accept RFC3339 strings (e.g. `2026-04-01T00:00:00Z`) or Unix seconds/milliseconds."
@@ -25667,7 +25973,7 @@ paths:
 
             with FinanceDev() as fd_client:
 
-                res = fd_client.predictions.history.get_history(symbol="HORC_1126_Republican", from_="2026-04-01T00:00:00Z", to="2026-04-20T00:00:00Z", limit=500)
+                res = fd_client.prediction_historical_data.get(symbol="HORC_1126_Republican", from_="2026-04-01T00:00:00Z", to="2026-04-20T00:00:00Z", limit=500)
 
                 assert res.object is not None
 
@@ -25681,7 +25987,7 @@ paths:
             const financeDev = new FinanceDev();
 
             async function run() {
-              const result = await financeDev.predictions.history.get({
+              const result = await financeDev.predictionHistoricalData.get({
                 symbol: "HORC_1126_Republican",
                 from: "2026-04-01T00:00:00Z",
                 to: "2026-04-20T00:00:00Z",
@@ -25756,7 +26062,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: predictionHistoricalData
+      x-speakeasy-group: predictions.history
       x-speakeasy-name-override: get
   /v1/predictions/historical-data/batch:
     post:
@@ -25772,7 +26078,7 @@ paths:
 
             with FinanceDev() as fd_client:
 
-                res = fd_client.predictions.history.get_history_batch(queries=[
+                res = fd_client.predictions.batch_get(queries=[
                     {
                         "from_": parse_datetime("2026-04-01T00:00:00Z"),
                         "limit": 500,
@@ -25793,7 +26099,7 @@ paths:
             const financeDev = new FinanceDev();
 
             async function run() {
-              const result = await financeDev.predictions.getHistoryBatch({
+              const result = await financeDev.predictions.batchGet({
                 queries: [
                   {
                     from: new Date("2026-04-01T00:00:00Z"),
@@ -25848,7 +26154,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: predictions
+      x-speakeasy-group: predictions.history
       x-speakeasy-name-override: batchGet
   /v1/predictions/orders:
     get:
@@ -25868,7 +26174,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.predictions.orders.list_prediction_orders(status="open", limit=50)
+                res = fd_client.predictions.list_orders(account_id="ACCOUNT-0001", status="open", limit=50)
 
                 assert res.object is not None
 
@@ -25889,6 +26195,7 @@ paths:
             async function run() {
               const result = await financeDev.predictions.listOrders({
                 status: "open",
+                accountId: "ACCOUNT-0001",
               });
 
               console.log(result);
@@ -25969,8 +26276,8 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: predictions
-      x-speakeasy-name-override: listOrders
+      x-speakeasy-group: predictions.orders
+      x-speakeasy-name-override: list
     post:
       description: "**Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Places a prediction-market order for the authenticated user. Returns `202` as soon as the order is on its way to the venue, normally in state `pending_new`. Read the venue's answer back with Get Prediction Order."
       operationId: "placePredictionOrder"
@@ -25988,7 +26295,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.predictions.orders.place_prediction_order(account_id="ACCOUNT-0001", order_type=models.OrderType.LIMIT, outcome=models.PredOrdersPlaceOrderRequestOutcome.YES, quantity="10", side=models.PredOrdersPlaceOrderRequestSide.BUY, symbol="HORC_1126_Republican", time_in_force=models.TimeInForce.DAY, idempotency_key="7d1c8e0a-4b8f-4e3a-9f43-2a6b1d0c9e11", client_order_ref="7d1c8e0a-4b8f-4e3a-9f43-2a6b1d0c9e11", price="0.54", stop_px="0.50")
+                res = fd_client.prediction_orders.create(account_id="ACCOUNT-0001", order_type=models.OrderType.LIMIT, outcome=models.PredOrdersPlaceOrderRequestOutcome.YES, quantity="10", side=models.PredOrdersPlaceOrderRequestSide.BUY, symbol="HORC_1126_Republican", time_in_force=models.PredOrdersPlaceOrderRequestTimeInForce.DAY, idempotency_key="7d1c8e0a-4b8f-4e3a-9f43-2a6b1d0c9e11", client_order_ref="7d1c8e0a-4b8f-4e3a-9f43-2a6b1d0c9e11", price="0.54", stop_px="0.50")
 
                 assert res.object is not None
 
@@ -26134,12 +26441,54 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: predictionOrders
-      x-speakeasy-name-override: create
+      x-speakeasy-group: predictions.orders
+      x-speakeasy-name-override: place
   /v1/predictions/orders/history:
     get:
       description: "**Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Returns every order on the account, newest first, one page at a time, optionally bounded by creation time."
       operationId: "listPredictionOrderHistory"
+      x-codeSamples:
+        - lang: "python"
+          label: "Python (SDK)"
+          source: |-
+            from finance_dev import FinanceDev, models
+
+
+            with FinanceDev(
+                security=models.Security(
+                    client_id="<YOUR_CLIENT_ID_HERE>",
+                    client_secret="<YOUR_CLIENT_SECRET_HERE>",
+                ),
+            ) as fd_client:
+
+                res = fd_client.predictions.orders.list_prediction_order_history(account_id="ACCOUNT-0001", status="open", limit=50)
+
+                assert res.object is not None
+
+                # Handle response
+                print(res.object)
+        - lang: "typescript"
+          label: "Typescript (SDK)"
+          source: |-
+            import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+            const financeDev = new FinanceDev({
+              security: {
+                clientID: "<YOUR_CLIENT_ID_HERE>",
+                clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+              },
+            });
+
+            async function run() {
+              const result = await financeDev.predictions.orders.listPredictionOrderHistory({
+                status: "open",
+                accountId: "ACCOUNT-0001",
+              });
+
+              console.log(result);
+            }
+
+            run();
       parameters:
         - description: "Comma-separated order states, or `open` for every state an order can still rest or execute in (`pending_new`, `new`, `partially_filled`, `unknown`). An unknown state returns `400`."
           example: "open"
@@ -26227,10 +26576,52 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: predictions.orders
+      x-speakeasy-name-override: listHistory
   /v1/predictions/orders/mass-cancels:
     get:
       description: "**Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Returns the account's mass cancels, newest first, one page at a time."
       operationId: "listPredictionMassCancels"
+      x-codeSamples:
+        - lang: "python"
+          label: "Python (SDK)"
+          source: |-
+            from finance_dev import FinanceDev, models
+
+
+            with FinanceDev(
+                security=models.Security(
+                    client_id="<YOUR_CLIENT_ID_HERE>",
+                    client_secret="<YOUR_CLIENT_SECRET_HERE>",
+                ),
+            ) as fd_client:
+
+                res = fd_client.predictions.orders.list_prediction_mass_cancels(account_id="ACCOUNT-0001", limit=50)
+
+                assert res.object is not None
+
+                # Handle response
+                print(res.object)
+        - lang: "typescript"
+          label: "Typescript (SDK)"
+          source: |-
+            import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+            const financeDev = new FinanceDev({
+              security: {
+                clientID: "<YOUR_CLIENT_ID_HERE>",
+                clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+              },
+            });
+
+            async function run() {
+              const result = await financeDev.predictions.orders.listPredictionMassCancels({
+                accountId: "ACCOUNT-0001",
+              });
+
+              console.log(result);
+            }
+
+            run();
       parameters:
         - description: "The account. Every order on it is covered, whoever placed it."
           example: "ACCOUNT-0001"
@@ -26290,9 +26681,52 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: predictions.orders
+      x-speakeasy-name-override: listMassCancels
     post:
       description: "**Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Cancels every working order on an account, or only those in one contract, in one request to the venue. Returns `202` with the request, normally `pending`. A `202` does not mean any order is canceled: each order the venue cancels arrives as an ordinary order update."
       operationId: "massCancelPredictionOrders"
+      x-codeSamples:
+        - lang: "python"
+          label: "Python (SDK)"
+          source: |-
+            from finance_dev import FinanceDev, models
+
+
+            with FinanceDev(
+                security=models.Security(
+                    client_id="<YOUR_CLIENT_ID_HERE>",
+                    client_secret="<YOUR_CLIENT_SECRET_HERE>",
+                ),
+            ) as fd_client:
+
+                res = fd_client.predictions.orders.mass_cancel_prediction_orders(account_id="ACCOUNT-0001", symbol="HORC_1126_Republican")
+
+                assert res.object is not None
+
+                # Handle response
+                print(res.object)
+        - lang: "typescript"
+          label: "Typescript (SDK)"
+          source: |-
+            import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+            const financeDev = new FinanceDev({
+              security: {
+                clientID: "<YOUR_CLIENT_ID_HERE>",
+                clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+              },
+            });
+
+            async function run() {
+              const result = await financeDev.predictions.orders.massCancelPredictionOrders({
+                accountId: "ACCOUNT-0001",
+                symbol: "HORC_1126_Republican",
+              });
+
+              console.log(result);
+            }
+
+            run();
       parameters: []
       requestBody:
         content:
@@ -26377,10 +26811,53 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: predictions.orders
+      x-speakeasy-name-override: massCancel
   /v1/predictions/orders/mass-cancels/{massCancelId}:
     get:
       description: "**Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Returns one mass cancel and the venue's answer to it. The orders it canceled carry its `massCancelId` in their events."
       operationId: "getPredictionMassCancel"
+      x-codeSamples:
+        - lang: "python"
+          label: "Python (SDK)"
+          source: |-
+            from finance_dev import FinanceDev, models
+
+
+            with FinanceDev(
+                security=models.Security(
+                    client_id="<YOUR_CLIENT_ID_HERE>",
+                    client_secret="<YOUR_CLIENT_SECRET_HERE>",
+                ),
+            ) as fd_client:
+
+                res = fd_client.predictions.orders.get_prediction_mass_cancel(mass_cancel_id="97599149-c654-4879-ab4b-aaac771b2949", account_id="ACCOUNT-0001")
+
+                assert res.object is not None
+
+                # Handle response
+                print(res.object)
+        - lang: "typescript"
+          label: "Typescript (SDK)"
+          source: |-
+            import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+            const financeDev = new FinanceDev({
+              security: {
+                clientID: "<YOUR_CLIENT_ID_HERE>",
+                clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+              },
+            });
+
+            async function run() {
+              const result = await financeDev.predictions.orders.getPredictionMassCancel({
+                massCancelId: "97599149-c654-4879-ab4b-aaac771b2949",
+                accountId: "ACCOUNT-0001",
+              });
+
+              console.log(result);
+            }
+
+            run();
       parameters:
         - in: "path"
           name: "massCancelId"
@@ -26445,6 +26922,7 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: predictions.orders
+      x-speakeasy-name-override: getMassCancel
   /v1/predictions/orders/{orderId}:
     get:
       description: "**Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Returns one order on the account together with every fill against it and every step of its history."
@@ -26463,7 +26941,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.predictions.orders.get_prediction_order(order_id="26cc5dad-e417-4e9f-acfd-09d65e80b551")
+                res = fd_client.prediction_orders.get(order_id="26cc5dad-e417-4e9f-acfd-09d65e80b551", account_id="ACCOUNT-0001")
 
                 assert res.object is not None
 
@@ -26482,8 +26960,9 @@ paths:
             });
 
             async function run() {
-              const result = await financeDev.predictions.orders.get({
+              const result = await financeDev.predictionOrders.get({
                 orderId: "26cc5dad-e417-4e9f-acfd-09d65e80b551",
+                accountId: "ACCOUNT-0001",
               });
 
               console.log(result);
@@ -26552,11 +27031,56 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: predictionOrders
-      x-speakeasy-name-override: get
+      x-speakeasy-group: predictions.orders
+      x-speakeasy-name-override: getOrder
     patch:
       description: "**Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Amends a working order's terms. Returns `202` with the order and its amend outstanding (`pendingAction` `replace`). The order keeps its working terms until the venue confirms; if the venue refuses, they stay as they were and the reason is on the order."
       operationId: "replacePredictionOrder"
+      x-codeSamples:
+        - lang: "python"
+          label: "Python (SDK)"
+          source: |-
+            from finance_dev import FinanceDev, models
+
+
+            with FinanceDev(
+                security=models.Security(
+                    client_id="<YOUR_CLIENT_ID_HERE>",
+                    client_secret="<YOUR_CLIENT_SECRET_HERE>",
+                ),
+            ) as fd_client:
+
+                res = fd_client.predictions.orders.replace_prediction_order(order_id="2a410d83-6352-4c2f-b168-8300471c5472", account_id="ACCOUNT-0001", price="0.45", quantity="20")
+
+                assert res.object is not None
+
+                # Handle response
+                print(res.object)
+        - lang: "typescript"
+          label: "Typescript (SDK)"
+          source: |-
+            import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+            const financeDev = new FinanceDev({
+              security: {
+                clientID: "<YOUR_CLIENT_ID_HERE>",
+                clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+              },
+            });
+
+            async function run() {
+              const result = await financeDev.predictions.orders.replacePredictionOrder({
+                orderId: "2a410d83-6352-4c2f-b168-8300471c5472",
+                body: {
+                  accountId: "ACCOUNT-0001",
+                  price: "0.45",
+                },
+              });
+
+              console.log(result);
+            }
+
+            run();
       parameters:
         - description: "`orderId` returned by Place Prediction Order or List Prediction Orders."
           in: "path"
@@ -26672,10 +27196,55 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: predictions.orders
+      x-speakeasy-name-override: replace
   /v1/predictions/orders/{orderId}/cancel:
     post:
       description: "**Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Cancels a working order in full; the venue has no partial cancel. Returns `202` with the order and its cancel outstanding (`pendingAction` `cancel`). Whether the venue canceled it arrives as an order update."
       operationId: "cancelPredictionOrder"
+      x-codeSamples:
+        - lang: "python"
+          label: "Python (SDK)"
+          source: |-
+            from finance_dev import FinanceDev, models
+
+
+            with FinanceDev(
+                security=models.Security(
+                    client_id="<YOUR_CLIENT_ID_HERE>",
+                    client_secret="<YOUR_CLIENT_SECRET_HERE>",
+                ),
+            ) as fd_client:
+
+                res = fd_client.predictions.orders.cancel_prediction_order(order_id="912e51a0-6057-4c55-8263-982a49f2808d", account_id="ACCOUNT-0001")
+
+                assert res.object is not None
+
+                # Handle response
+                print(res.object)
+        - lang: "typescript"
+          label: "Typescript (SDK)"
+          source: |-
+            import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+            const financeDev = new FinanceDev({
+              security: {
+                clientID: "<YOUR_CLIENT_ID_HERE>",
+                clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+              },
+            });
+
+            async function run() {
+              const result = await financeDev.predictions.orders.cancelPredictionOrder({
+                orderId: "912e51a0-6057-4c55-8263-982a49f2808d",
+                body: {
+                  accountId: "ACCOUNT-0001",
+                },
+              });
+
+              console.log(result);
+            }
+
+            run();
       parameters:
         - description: "`orderId` returned by Place Prediction Order or List Prediction Orders."
           in: "path"
@@ -26790,6 +27359,7 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: predictions.orders
+      x-speakeasy-name-override: cancel
   /v1/predictions/search:
     get:
       description: "Full-text search over one index of event contracts. Filters always apply to contracts, so with type=events or type=base-events an event or base event is found through its matching contracts: one with none (for example, only DELETED contracts under the default state) is not returned. Contracts under the venue's Conditional category are never returned. The index trails the catalogue by seconds. sortBy picks the order. With `none`, the default, a q match comes first, then symbol ascending, at every level. With `openInterest`, results are ordered by open interest, as of the venue's last daily prices file, each type by its own: type=contracts by the contract's, type=events by the event's total and type=base-events by the base event's total, then each hit's contracts by their own, ties broken by symbol. With q, relevance comes first and open interest breaks ties. Anything the file did not name comes last."
@@ -26803,7 +27373,7 @@ paths:
 
             with FinanceDev() as fd_client:
 
-                res = fd_client.predictions.markets.search(type_=models.SearchType.CONTRACTS, q="unemployment june", state="ACTIVE", base_event_id="UNR", event_id="UNR_0822", category="Elections > United States House", page=1, per_page=20)
+                res = fd_client.predictions_markets.search(type_=models.SearchType.CONTRACTS, q="unemployment june", state="ACTIVE", base_event_id="UNR", event_id="UNR_0822", category="Elections > United States House", sort_by=models.SortBy.NONE, page=1, per_page=20, contracts_per_hit=2)
 
                 while res is not None:
                     # Handle items
@@ -26817,7 +27387,7 @@ paths:
             const financeDev = new FinanceDev();
 
             async function run() {
-              const result = await financeDev.predictions.markets.search({
+              const result = await financeDev.predictionsMarkets.search({
                 q: "unemployment june",
                 state: "ACTIVE",
                 baseEventId: "UNR",
@@ -27124,7 +27694,7 @@ paths:
             type: limit
         outputs:
           results: $.data.hits
-      x-speakeasy-group: predictionsMarkets
+      x-speakeasy-group: predictions.markets
   /v1/scan/pattern:
     get:
       description: "Retrieve identified technical chart patterns including head and shoulders, double tops/bottoms, triangles, and other price formation signals."
@@ -27143,7 +27713,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.technical_analysis.get_pattern(symbol="AAPL", resolution=models.GetTechnicalPatternsResolution.M)
+                res = fd_client.technical_analysis.get_pattern(symbol="AAPL", resolution=models.BarResolution.M)
 
                 assert res.technical_patterns_response is not None
 
@@ -27253,7 +27823,7 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: technicalAnalysis
-      x-speakeasy-name-override: getPattern
+      x-speakeasy-name-override: getPatterns
   /v1/scan/support-resistance:
     get:
       description: "Retrieve calculated support and resistance price levels based on historical price action for identifying key trading zones."
@@ -27272,7 +27842,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.technical_analysis.get_support_resistance(symbol="AAPL", resolution=models.GetSupportResistanceLevelsResolution.FIFTEEN)
+                res = fd_client.technical_analysis.get_support_resistance(symbol="AAPL", resolution=models.BarResolution.FIFTEEN)
 
                 assert res.support_resistance_levels_response is not None
 
@@ -27381,7 +27951,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.technical_analysis.get_technical_indicator(symbol="AAPL", resolution=models.GetAggregateTechnicalIndicatorsResolution.D)
+                res = fd_client.technical_analysis.get_technical_indicator(symbol="AAPL", resolution=models.BarResolution.D)
 
                 assert res.aggregate_technical_indicators_response is not None
 
@@ -27474,7 +28044,7 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: technicalAnalysis
-      x-speakeasy-name-override: get_technical_indicator
+      x-speakeasy-name-override: getAggregateIndicators
   /v1/signals/bull-bear:
     get:
       description: "Retrieve bullish and bearish investment cases including fundamental arguments, technical signals, and analyst opinions for balanced perspective."
@@ -27710,8 +28280,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: stockAlternative
-      x-speakeasy-name-override: getBankBranch
+      x-speakeasy-group: alternativeData
   /v1/stock/congressional-trading:
     get:
       description: "Retrieve congressional trading data for a symbol within a date range."
@@ -27834,8 +28403,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: stockAlternative
-      x-speakeasy-name-override: getCongressionalTrading
+      x-speakeasy-group: alternativeData
   /v1/stock/covid19/us:
     get:
       description: "Retrieve COVID-19 US data."
@@ -27922,7 +28490,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: stockAlternative
+      x-speakeasy-group: alternativeData
       x-speakeasy-name-override: getCovid19US
   /v1/stock/earnings:
     get:
@@ -28035,8 +28603,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: stockEstimates
-      x-speakeasy-name-override: getEarnings
+      x-speakeasy-group: estimates
   /v1/stock/earnings-call-live:
     get:
       description: "Retrieve live or upcoming earnings call information."
@@ -28147,8 +28714,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: stockAlternative
-      x-speakeasy-name-override: getEarningsCallLive
+      x-speakeasy-group: alternativeData
   /v1/stock/earnings-quality-score:
     get:
       description: "Retrieve earnings quality score metrics for a company (annual or quarterly)."
@@ -28260,8 +28826,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: stockAlternative
-      x-speakeasy-name-override: getEarningsQualityScore
+      x-speakeasy-group: alternativeData
   /v1/stock/ebit-estimate:
     get:
       description: "Retrieve analyst EBIT (Earnings Before Interest and Taxes) estimates showing projected operating profitability."
@@ -28386,8 +28951,8 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: stockEstimates
-      x-speakeasy-name-override: getEBITEstimate
+      x-speakeasy-group: estimates
+      x-speakeasy-name-override: getEbit
   /v1/stock/ebitda-estimate:
     get:
       description: "Retrieve analyst EBITDA (Earnings Before Interest, Taxes, Depreciation, and Amortization) estimates for profitability forecasting."
@@ -28512,8 +29077,8 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: stockEstimates
-      x-speakeasy-name-override: get_ebitda_estimate
+      x-speakeasy-group: estimates
+      x-speakeasy-name-override: getEbitda
   /v1/stock/eps-estimate:
     get:
       description: "Retrieve analyst earnings per share (EPS) estimates including consensus forecasts, estimate ranges, and earnings growth projections."
@@ -28638,8 +29203,8 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: stockEstimates
-      x-speakeasy-name-override: getEpsEstimate
+      x-speakeasy-group: estimates
+      x-speakeasy-name-override: getEps
   /v1/stock/esg:
     get:
       description: "Retrieve environmental, social, and governance (ESG) data for a company."
@@ -28774,8 +29339,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: stockAlternative
-      x-speakeasy-name-override: getEsg
+      x-speakeasy-group: alternativeData
   /v1/stock/fda-advisory-committee-calendar:
     get:
       description: "Retrieve FDA advisory committee meeting calendar."
@@ -28862,8 +29426,8 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: stockAlternative
-      x-speakeasy-name-override: getFDAAdvisoryCommitteeCalendar
+      x-speakeasy-group: alternativeData
+      x-speakeasy-name-override: getFdaAdvisory
   /v1/stock/historical-esg:
     get:
       description: "Retrieve historical environmental, social, and governance (ESG) data for a company over time."
@@ -29000,8 +29564,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: stockAlternative
-      x-speakeasy-name-override: getHistoricalESG
+      x-speakeasy-group: alternativeData
   /v1/stock/investment-theme:
     get:
       description: "Retrieve investment theme data by theme name."
@@ -29095,8 +29658,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: stockAlternative
-      x-speakeasy-name-override: getInvestmentTheme
+      x-speakeasy-group: alternativeData
   /v1/stock/lobbying:
     get:
       description: "Retrieve lobbying data for a symbol within a date range."
@@ -29224,8 +29786,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: stockAlternatives
-      x-speakeasy-name-override: getLobbying
+      x-speakeasy-group: alternativeData
   /v1/stock/presentation:
     get:
       description: "Retrieve company presentation materials for a symbol."
@@ -29324,7 +29885,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: stockAlternative
+      x-speakeasy-group: alternativeData
       x-speakeasy-name-override: getPresentation
   /v1/stock/price-target:
     get:
@@ -29426,8 +29987,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: stockEstimates
-      x-speakeasy-name-override: getPriceTarget
+      x-speakeasy-group: estimates
   /v1/stock/revenue-estimate:
     get:
       description: "Retrieve analyst revenue estimates including quarterly and annual projections with consensus forecasts and estimate revisions."
@@ -29552,8 +30112,8 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: stockEstimates
-      x-speakeasy-name-override: getRevenueEstimate
+      x-speakeasy-group: estimates
+      x-speakeasy-name-override: getRevenue
   /v1/stock/screener:
     post:
       description: "Screen securities by sending a JSON body with operator and clauses (and optional groups). At least one clause or group is required. Query params: page_size, order_column, order_direction, primary_only. **Required scope:** analytics:information"
@@ -29769,7 +30329,7 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: analytics
-      x-speakeasy-name-override: stock_screener
+      x-speakeasy-name-override: screenStocks
   /v1/stock/social-sentiment:
     get:
       description: "Retrieve social media sentiment metrics for a symbol."
@@ -29882,8 +30442,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: stockAlternative
-      x-speakeasy-name-override: getSocialSentiment
+      x-speakeasy-group: alternativeData
   /v1/stock/split:
     get:
       description: "Retrieve historical stock split events including split ratios, execution dates, and pre/post-split price adjustments."
@@ -30107,7 +30666,7 @@ paths:
         outputs:
           nextUrl: $.nextUrl
       x-speakeasy-group: corporateActions
-      x-speakeasy-name-override: getStockSplit
+      x-speakeasy-name-override: getSplits
   /v1/stock/supply-chain:
     get:
       description: "Retrieve supply chain data for a symbol."
@@ -30213,8 +30772,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: stockAlternative
-      x-speakeasy-name-override: getSupplyChain
+      x-speakeasy-group: alternativeData
   /v1/stock/transcripts:
     get:
       description: "Retrieve a single earnings call transcript by ID."
@@ -30322,7 +30880,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: stockAlternatives
+      x-speakeasy-group: alternativeData
       x-speakeasy-name-override: getTranscripts
   /v1/stock/transcripts/list:
     get:
@@ -30422,8 +30980,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: stockAlternative
-      x-speakeasy-name-override: getTranscriptsList
+      x-speakeasy-group: alternativeData
   /v1/stock/upgrade-downgrade:
     get:
       description: "Retrieve analyst rating changes including upgrades, downgrades, and reiterations from investment banks and research firms."
@@ -30550,8 +31107,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: stockEstimates
-      x-speakeasy-name-override: getUpgradeDowngrade
+      x-speakeasy-group: estimates
   /v1/stock/usa-spending:
     get:
       description: "Retrieve USA spending data for a symbol within a date range."
@@ -30684,8 +31240,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: stockAlternative
-      x-speakeasy-name-override: getUsaSpending
+      x-speakeasy-group: alternativeData
   /v1/stock/uspto-patent:
     get:
       description: "Retrieve USPTO patent data for a symbol within a date range."
@@ -30808,8 +31363,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: stockAlternative
-      x-speakeasy-name-override: getUsptoPatent
+      x-speakeasy-group: alternativeData
   /v1/stock/visa-application:
     get:
       description: "Retrieve H1-B visa application data for a symbol within a date range."
@@ -30945,8 +31499,7 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: stockAlternative
-      x-speakeasy-name-override: getVisaApplication
+      x-speakeasy-group: alternativeData
   /v1/stocks/aggs:
     get:
       description: "Get aggregate bars for a stock over a time range with customizable time spans (second, minute, hour, day, week, month, quarter, year)."
@@ -30965,7 +31518,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.stocks.get_aggregates(ticker="AAPL", multiplier=1, timespan=models.Timespan.DAY, from_="2024-01-01", to="2024-01-31", adjusted=True, limit=1000)
+                res = fd_client.stocks.get_aggregates(ticker="AAPL", multiplier=1, timespan=models.Timespan.DAY, from_="2024-01-01", to="2024-01-31", adjusted=True, sort=models.SortOrderEnum.ASC, limit=1000)
 
                 assert res.stock_aggregates_response is not None
 
@@ -30991,6 +31544,7 @@ paths:
                 from: "2024-01-01",
                 to: "2024-01-31",
                 adjusted: true,
+                sort: "asc",
                 limit: 1000,
               });
 
@@ -31130,6 +31684,10 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
+      x-speakeasy-pagination:
+        type: url
+        outputs:
+          nextUrl: $.nextUrl
       x-speakeasy-group: stocks
       x-speakeasy-name-override: getAggregates
   /v1/stocks/grouped:
@@ -31255,7 +31813,7 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: stocks
-      x-speakeasy-name-override: getDailySummary
+      x-speakeasy-name-override: getMarketSummary
   /v1/stocks/last-quote:
     get:
       description: "Get the most recent NBBO (National Best Bid and Offer) quote for a stock."
@@ -31364,7 +31922,7 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: stocks
-      x-speakeasy-name-override: get_last_quote
+      x-speakeasy-name-override: getLastQuote
   /v1/stocks/last-trade:
     get:
       description: "Get the most recent trade for a stock."
@@ -31709,7 +32267,7 @@ paths:
           - 504
         retryConnectionErrors: true
       x-speakeasy-group: stocks
-      x-speakeasy-name-override: getPrevDay
+      x-speakeasy-name-override: getPreviousDay
   /v1/stocks/quotes:
     get:
       description: "Get NBBO (National Best Bid and Offer) quotes for a stock with historical quote data."
@@ -32433,11 +32991,49 @@ paths:
         outputs:
           nextUrl: $.nextUrl
       x-speakeasy-group: stocks
-      x-speakeasy-name-override: getUnifiedSnapshot
   /v1/users/info:
     get:
       description: "Return only the authenticated user's numeric ID and current email address from the user record. Accepts the same Bearer access tokens as GET /v1/users/me and does not load application or onboarding data. Responses are not cached."
       operationId: "getUserInfo"
+      x-codeSamples:
+        - lang: "python"
+          label: "Python (SDK)"
+          source: |-
+            from finance_dev import FinanceDev, models
+
+
+            with FinanceDev(
+                security=models.Security(
+                    client_id="<YOUR_CLIENT_ID_HERE>",
+                    client_secret="<YOUR_CLIENT_SECRET_HERE>",
+                ),
+            ) as fd_client:
+
+                res = fd_client.users.get_user_info()
+
+                assert res.user_info_response is not None
+
+                # Handle response
+                print(res.user_info_response)
+        - lang: "typescript"
+          label: "Typescript (SDK)"
+          source: |-
+            import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+            const financeDev = new FinanceDev({
+              security: {
+                clientID: "<YOUR_CLIENT_ID_HERE>",
+                clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+              },
+            });
+
+            async function run() {
+              const result = await financeDev.users.getUserInfo();
+
+              console.log(result);
+            }
+
+            run();
       responses:
         "200":
           content:
@@ -32481,12 +33077,11 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
+      x-speakeasy-group: users
+      x-speakeasy-name-override: getInfo
   /v2/accounts/{id}/balance:
     get:
-      description: |-
-        Retrieve account balance, cash, equity, and buying power for a specific account (v2). Use this before showing an order ticket or checking whether the account can support a trade. Sterling and the stored balance are read concurrently. The stored read uses Dragonfly, then PostgreSQL on a full cache miss. Sterling supplies the balance when available, enriched with stored Apex fields; otherwise the stored balance is used.
-
-        Two fields depend on the account type. `cashBalance` is returned only for cash accounts and `intradayMarginBalance` only for margin accounts; the other field is omitted from the response, not returned as `null` or `"0"`. Neither is returned for any other account type. Read `account_class` from `GET /v2/users/me/accounts` to know which applies.
+      description: "Retrieve account balance, cash, equity, and buying power for a specific account (v2). Use this before showing an order ticket or checking whether the account can support a trade. Sterling and the stored balance are read concurrently. The stored read uses Dragonfly, then PostgreSQL on a full cache miss. Sterling supplies the balance when available, enriched with stored Apex fields; otherwise the stored balance is used."
       operationId: "getAccountBalance"
       x-codeSamples:
         - lang: "python"
@@ -32502,7 +33097,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.accounts.get_account_balance(id="TEST-ACCOUNT-001")
+                res = fd_client.accounts.get_balance(id="TEST-ACCOUNT-001")
 
                 assert res.account_balance_v2 is not None
 
@@ -32541,97 +33136,48 @@ paths:
         "200":
           content:
             application/json:
-              examples:
-                cashAccount:
-                  summary: "Cash account"
-                  description: "`cashBalance` is returned; `intradayMarginBalance` is omitted."
-                  value:
-                    accountId: "TEST-ACCOUNT-001"
-                    amountAvailableToWithdraw: "266.06"
-                    balance: "298.5939"
-                    cashBalance: "266.96"
-                    costOfPositions: "37.885"
-                    credit: "267"
-                    creditRemaining: "265.9"
-                    dayOpenPnl: "-1.0061"
-                    dayRealizedPnl: "0"
-                    dayTotalPnl: "-1.0061"
-                    dayTradeBuyingPower: "1063.7"
-                    dayTradeOvernightRegTBuyingPower: "265.9"
-                    freestockFrozenCash: "0"
-                    grossMargin: "0"
-                    heldBackFunds: "0"
-                    maintReq: "0"
-                    marketValue: "32.537"
-                    netBuyingPower: "267"
-                    openPnl: "-5.348"
-                    optionBuyingPower: "265.9"
-                    pdt: "0"
-                    pdtCreditRemaining: "0"
-                    pendingOrdersCount: 1
-                    pendingOrdersMarginRequirements: "0"
-                    realizedPl: "0"
-                    settledFunds: "266.96"
-                    sma: "0"
-                    smaCreditRemaining: "0"
-                    sodFundsAvailableDate: "2026-10-29"
-                    sodGrossFundsAvailable: "266.06"
-                    sodMarginTradeBalance: "0.9"
-                    sodNetFundsAvailable: "266.06"
-                    sodPositionsMarketValue: "0"
-                    sodTtlEquity: "299.6"
-                    sodTtlEquityUpdatedAt: "2026-10-30T11:00:02.353449Z"
-                    startOfDayCash: "0"
-                    stockBuyingPower: "265.9"
-                    unrealizedPl: "-5.348"
-                    unsettledFunds: "0"
-                    valueBought: "0"
-                    valueSold: "0"
-                marginAccount:
-                  summary: "Margin account"
-                  description: "`intradayMarginBalance` is returned; `cashBalance` is omitted."
-                  value:
-                    accountId: "TEST-ACCOUNT-001"
-                    amountAvailableToWithdraw: "100000"
-                    balance: "248874.14377781"
-                    costOfPositions: "180000"
-                    credit: "0"
-                    creditRemaining: "0"
-                    dayOpenPnl: "512.14"
-                    dayRealizedPnl: "37.5"
-                    dayTotalPnl: "549.64"
-                    dayTradeBuyingPower: "50000"
-                    dayTradeOvernightRegTBuyingPower: "48000"
-                    freestockFrozenCash: "0"
-                    grossMargin: "120000"
-                    heldBackFunds: "0"
-                    intradayMarginBalance: "7000"
-                    maintReq: "75000"
-                    marketValue: "180836.64377781"
-                    netBuyingPower: "125000.5"
-                    openPnl: "836.64377781"
-                    optionBuyingPower: "25000"
-                    pdt: "0"
-                    pdtCreditRemaining: "0"
-                    pendingOrdersCount: 0
-                    pendingOrdersMarginRequirements: "0"
-                    realizedPl: "37.5"
-                    settledFunds: "100000"
-                    sma: "0"
-                    smaCreditRemaining: "0"
-                    sodFundsAvailableDate: "2026-01-14"
-                    sodGrossFundsAvailable: "100000"
-                    sodMarginTradeBalance: "-40000"
-                    sodNetFundsAvailable: "98500"
-                    sodPositionsMarketValue: "180000"
-                    sodTtlEquity: "248000"
-                    sodTtlEquityUpdatedAt: "2026-01-15T09:30:00Z"
-                    startOfDayCash: "95000"
-                    stockBuyingPower: "125000.5"
-                    unrealizedPl: "836.64377781"
-                    unsettledFunds: "5000"
-                    valueBought: "45000"
-                    valueSold: "12000"
+              example:
+                accountId: "TEST-ACCOUNT-001"
+                amountAvailableToWithdraw: "100000"
+                balance: "248874.14377781"
+                cashBalance: "105000"
+                costOfPositions: "180000"
+                credit: "0"
+                creditRemaining: "0"
+                dayOpenPnl: "512.14"
+                dayRealizedPnl: "37.5"
+                dayTotalPnl: "549.64"
+                dayTradeBuyingPower: "50000"
+                dayTradeOvernightRegTBuyingPower: "48000"
+                fundsAvailableForWithdrawal: "98500"
+                grossMargin: "120000"
+                heldBackFunds: "0"
+                intradayMarginBalance: "7000"
+                maintReq: "75000"
+                netBuyingPower: "125000.5"
+                openPnl: "836.64377781"
+                optionBuyingPower: "25000"
+                pdt: "0"
+                pdtCreditRemaining: "0"
+                pendingOrdersCount: 0
+                pendingOrdersMarginRequirements: "0"
+                realizedPl: "37.5"
+                settledFunds: "100000"
+                sma: "0"
+                smaCreditRemaining: "0"
+                sodFundsAvailableDate: "2026-01-14"
+                sodGrossFundsAvailable: "100000"
+                sodMarginTradeBalance: "-40000"
+                sodNetFundsAvailable: "98500"
+                sodPositionsMarketValue: "180000"
+                sodTtlEquity: "248000"
+                sodTtlEquityUpdatedAt: "2026-01-15T09:30:00Z"
+                startOfDayCash: "95000"
+                stockBuyingPower: "125000.5"
+                unrealizedPl: "836.64377781"
+                unsettledFunds: "5000"
+                valueBought: "45000"
+                valueSold: "12000"
               schema:
                 $ref: "#/components/schemas/AccountBalanceV2"
           description: "Account balance retrieved successfully"
@@ -32690,7 +33236,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.orders.list_active_orders(id="TEST-ACCOUNT-001", limit=50, cursor=0)
+                res = fd_client.accounts.orders.list_active(id="TEST-ACCOUNT-001", limit=50, cursor=0)
 
                 while res is not None:
                     # Handle items
@@ -32819,7 +33365,7 @@ paths:
         outputs:
           nextCursor: $.nextCursor
           results: $.orders
-      x-speakeasy-group: accounts.orders
+      x-speakeasy-group: orders
       x-speakeasy-name-override: listActive
   /v2/accounts/{id}/orders/history:
     get:
@@ -32847,7 +33393,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.orders.list_order_history(id="TEST-ACCOUNT-001", from_=parse_datetime("2026-01-01T00:00:00Z"), to=parse_datetime("2026-01-31T00:00:00Z"), order_by=models.OrderBy.DESC, exclude_today=False, limit=50, cursor=0)
+                res = fd_client.orders.get_history(id="TEST-ACCOUNT-001", from_=parse_datetime("2026-01-01T00:00:00Z"), to=parse_datetime("2026-01-31T00:00:00Z"), order_by=models.OrderBy.DESC, exclude_today=False, limit=50, cursor=0)
 
                 while res is not None:
                     # Handle items
@@ -33012,7 +33558,7 @@ paths:
           nextCursor: $.nextCursor
           results: $.orders
       x-speakeasy-group: orders
-      x-speakeasy-name-override: getHistory
+      x-speakeasy-name-override: listHistory
   /v2/users/me/accounts:
     get:
       description: "Retrieve all trading accounts for the currently authenticated user. Returns a list of accounts with trading account ID, broker account ID, status, simulation flag, and account type and class. Users may have multiple accounts (for example a live account and a simulation account). Requires bearer token authentication."
@@ -33031,7 +33577,7 @@ paths:
                 ),
             ) as fd_client:
 
-                res = fd_client.accounts.get_user_accounts()
+                res = fd_client.users.accounts.list()
 
                 assert res.get_accounts_response is not None
 
@@ -33103,8 +33649,201 @@ paths:
           - 503
           - 504
         retryConnectionErrors: true
-      x-speakeasy-group: users.accounts
-      x-speakeasy-name-override: list
+      x-speakeasy-group: accounts
+      x-speakeasy-name-override: get
+  /v1/orders/advanced:
+    post:
+      summary: "Place an advanced order"
+      operationId: "placeAdvancedOrder"
+      tags:
+        - "Orders"
+      security:
+        - OAuth2:
+            - "order:execution"
+      description: |-
+        Place an OCO, OTO, OTOCO or bracket order in one request. `type` selects the shape of `payload`.
+
+        - `OCO`: two sibling orders; the first fill on either cancels the other.
+        - `OTO`: a parent and one child; the child is released when the parent fills completely.
+        - `OTOCO`: a parent and two or three children, released together as an OCO group when the parent fills.
+        - `BRACKET`: an entry with a profit target and a stop loss, released when the entry fills; a fill on either cancels the other.
+
+        Every order is specified in full. Relationships between orders (opposite sides, matching symbols, child quantities against the parent's) are **not** validated: you are responsible for making the children close the position the parent opens.
+
+        Option orders accept only `DAY` and `GTC` for `timeInForce`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlaceAdvancedOrdRequest"
+            examples:
+              oco:
+                summary: "OCO: take profit or stop out an existing position"
+                value:
+                  type: "OCO"
+                  payload:
+                    tradingAccountId: "ACC123456"
+                    orders:
+                      - symbol: "AAPL"
+                        side: "SELL"
+                        type: "LIMIT"
+                        qty: "100"
+                        price: "165.00"
+                        timeInForce: "GTC"
+                      - symbol: "AAPL"
+                        side: "SELL"
+                        type: "STOP"
+                        qty: "100"
+                        stopPrice: "140.00"
+                        timeInForce: "GTC"
+              oto:
+                summary: "OTO: buy, then place a take-profit"
+                value:
+                  type: "OTO"
+                  payload:
+                    tradingAccountId: "ACC123456"
+                    parent:
+                      symbol: "AAPL"
+                      side: "BUY"
+                      type: "LIMIT"
+                      qty: "100"
+                      price: "150.00"
+                      timeInForce: "DAY"
+                    children:
+                      - symbol: "AAPL"
+                        side: "SELL"
+                        type: "LIMIT"
+                        qty: "100"
+                        price: "165.00"
+                        timeInForce: "GTC"
+              otoco:
+                summary: "OTOCO: buy, then take profit or stop out"
+                value:
+                  type: "OTOCO"
+                  payload:
+                    tradingAccountId: "ACC123456"
+                    parent:
+                      symbol: "AAPL"
+                      side: "BUY"
+                      type: "LIMIT"
+                      qty: "100"
+                      price: "150.00"
+                      timeInForce: "DAY"
+                    children:
+                      - symbol: "AAPL"
+                        side: "SELL"
+                        type: "LIMIT"
+                        qty: "100"
+                        price: "165.00"
+                        timeInForce: "GTC"
+                      - symbol: "AAPL"
+                        side: "SELL"
+                        type: "STOP"
+                        qty: "100"
+                        stopPrice: "140.00"
+                        timeInForce: "GTC"
+              bracket:
+                summary: "Bracket: entry with profit target and stop loss"
+                value:
+                  type: "BRACKET"
+                  payload:
+                    tradingAccountId: "ACC123456"
+                    entry:
+                      symbol: "AAPL"
+                      side: "BUY"
+                      type: "LIMIT"
+                      qty: "100"
+                      price: "150.00"
+                      timeInForce: "DAY"
+                    profitTarget:
+                      symbol: "AAPL"
+                      side: "SELL"
+                      type: "LIMIT"
+                      qty: "100"
+                      price: "165.00"
+                      timeInForce: "GTC"
+                    stopLoss:
+                      symbol: "AAPL"
+                      side: "SELL"
+                      type: "STOP"
+                      qty: "100"
+                      stopPrice: "140.00"
+                      timeInForce: "GTC"
+      responses:
+        "200":
+          description: "Advanced order submitted. Check `success` and each order's `status`: a broker rejection is returned here, not as an error status."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlaceAdvancedOrdResponse"
+              example:
+                success: true
+                listId: "O90405123411a2b3c4d"
+                entry:
+                  clOrdId: "ORE-1786540995441724000-c54a62bf"
+                  status: "PENDING_NEW"
+                  symbol: "AAPL"
+                  side: "BUY"
+                  qty: "100"
+                  cumQty: "0"
+                  leavesQty: "100"
+                  avgPrice: "0"
+                  transactTime: "2026-12-08T14:30:05Z"
+                profitTarget:
+                  clOrdId: "OSE-1786540995441725000-0bb9e04c"
+                  qty: "0"
+                  cumQty: "0"
+                  leavesQty: "0"
+                  avgPrice: "0"
+                stopLoss:
+                  clOrdId: "OSE-1786540995441726000-7c564fdd"
+                  qty: "0"
+                  cumQty: "0"
+                  leavesQty: "0"
+                  avgPrice: "0"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "408":
+          description: "The broker did not answer in time. The orders may still have been placed: check the Account WebSocket before you retry."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthenticationErrorEnvelope"
+              example:
+                error:
+                  code: "TIMEOUT"
+                  message: "Request timeout"
+                  type: "TIMEOUT"
+                  details:
+                    reason: "order response timeout"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+      x-speakeasy-retries:
+        strategy: backoff
+        backoff:
+          initialInterval: 500
+          maxInterval: 8000
+          maxElapsedTime: 60000
+          exponent: 1.5
+        statusCodes:
+          - 429
+          - 500
+          - 502
+          - 503
+          - 504
+        retryConnectionErrors: true
+      x-speakeasy-group: orders
 servers:
   - description: "Production server"
     url: "https://api.aries.com"

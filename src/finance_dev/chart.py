@@ -84,7 +84,7 @@ class Chart(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.chart.get_chart_config()\n\n    assert res.chart_config is not None\n\n    # Handle response\n    print(res.chart_config)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.chart.get_config()\n\n    assert res.chart_config is not None\n\n    # Handle response\n    print(res.chart_config)',
                         },
                         {
                             "label": "Typescript (SDK)",
@@ -222,7 +222,7 @@ class Chart(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.chart.get_chart_config()\n\n    assert res.chart_config is not None\n\n    # Handle response\n    print(res.chart_config)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.chart.get_config()\n\n    assert res.chart_config is not None\n\n    # Handle response\n    print(res.chart_config)',
                         },
                         {
                             "label": "Typescript (SDK)",
@@ -382,7 +382,7 @@ class Chart(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.chart.get_chart_history(symbol="AAPL", resolution=models.ChartResolution.SIXTY, from_=1672531200, to=1675209600, include_extended=False)\n\n    assert res.chart_bars is not None\n\n    # Handle response\n    print(res.chart_bars)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.chart.get_history(symbol="AAPL", resolution=models.ChartResolution.SIXTY, from_=1672531200, to=1675209600, include_extended=False)\n\n    assert res.chart_bars is not None\n\n    # Handle response\n    print(res.chart_bars)',
                         },
                         {
                             "label": "Typescript (SDK)",
@@ -542,7 +542,7 @@ class Chart(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.chart.get_chart_history(symbol="AAPL", resolution=models.ChartResolution.SIXTY, from_=1672531200, to=1675209600, include_extended=False)\n\n    assert res.chart_bars is not None\n\n    # Handle response\n    print(res.chart_bars)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.chart.get_history(symbol="AAPL", resolution=models.ChartResolution.SIXTY, from_=1672531200, to=1675209600, include_extended=False)\n\n    assert res.chart_bars is not None\n\n    # Handle response\n    print(res.chart_bars)',
                         },
                         {
                             "label": "Typescript (SDK)",
@@ -896,7 +896,7 @@ class Chart(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    def search_symbols(
+    def search(
         self,
         *,
         query: str,
@@ -1044,7 +1044,7 @@ class Chart(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    async def search_symbols_async(
+    async def search_async(
         self,
         *,
         query: str,
@@ -1192,7 +1192,7 @@ class Chart(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    def get_symbols(
+    def get_symbol_info(
         self,
         *,
         symbol: str,
@@ -1273,7 +1273,7 @@ class Chart(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.chart.get_symbol_info(symbol="AAPL")\n\n    assert res.symbol_info is not None\n\n    # Handle response\n    print(res.symbol_info)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.chart.get_symbols(symbol="AAPL")\n\n    assert res.symbol_info is not None\n\n    # Handle response\n    print(res.symbol_info)',
                         },
                         {
                             "label": "Typescript (SDK)",
@@ -1337,7 +1337,7 @@ class Chart(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    async def get_symbols_async(
+    async def get_symbol_info_async(
         self,
         *,
         symbol: str,
@@ -1418,7 +1418,7 @@ class Chart(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.chart.get_symbol_info(symbol="AAPL")\n\n    assert res.symbol_info is not None\n\n    # Handle response\n    print(res.symbol_info)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.chart.get_symbols(symbol="AAPL")\n\n    assert res.symbol_info is not None\n\n    # Handle response\n    print(res.symbol_info)',
                         },
                         {
                             "label": "Typescript (SDK)",
@@ -1572,12 +1572,12 @@ class Chart(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.chart.get_tick_history(symbol="AAPL", resolution=models.TickResolution.ONE_HUNDRED_T, countback=300, cursor="1784677563966606471")\n\n    assert res.tick_chart_bars is not None\n\n    # Handle response\n    print(res.tick_chart_bars)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.chart.get_tick_based(symbol="AAPL", resolution=models.TickResolution.ONE_HUNDRED_T, countback=300, cursor="1784677563966606471")\n\n    assert res.tick_chart_bars is not None\n\n    # Handle response\n    print(res.tick_chart_bars)',
                         },
                         {
                             "label": "Typescript (SDK)",
                             "lang": "typescript",
-                            "source": 'import { FinanceDev } from "@ariesdotcom/finance-dev";\n\nconst financeDev = new FinanceDev({\n  security: {\n    clientID: "<YOUR_CLIENT_ID_HERE>",\n    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",\n  },\n});\n\nasync function run() {\n  const result = await financeDev.chart.getTickHistory({\n    symbol: "AAPL",\n    resolution: "100T",\n    cursor: "1784677563966606471",\n  });\n\n  console.log(result);\n}\n\nrun();',
+                            "source": 'import { FinanceDev } from "@ariesdotcom/finance-dev";\n\nconst financeDev = new FinanceDev({\n  security: {\n    clientID: "<YOUR_CLIENT_ID_HERE>",\n    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",\n  },\n});\n\nasync function run() {\n  const result = await financeDev.chart.getTickBased({\n    symbol: "AAPL",\n    resolution: "100T",\n    cursor: "1784677563966606471",\n  });\n\n  console.log(result);\n}\n\nrun();',
                         },
                     ]
                 },
@@ -1726,12 +1726,12 @@ class Chart(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.chart.get_tick_history(symbol="AAPL", resolution=models.TickResolution.ONE_HUNDRED_T, countback=300, cursor="1784677563966606471")\n\n    assert res.tick_chart_bars is not None\n\n    # Handle response\n    print(res.tick_chart_bars)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.chart.get_tick_based(symbol="AAPL", resolution=models.TickResolution.ONE_HUNDRED_T, countback=300, cursor="1784677563966606471")\n\n    assert res.tick_chart_bars is not None\n\n    # Handle response\n    print(res.tick_chart_bars)',
                         },
                         {
                             "label": "Typescript (SDK)",
                             "lang": "typescript",
-                            "source": 'import { FinanceDev } from "@ariesdotcom/finance-dev";\n\nconst financeDev = new FinanceDev({\n  security: {\n    clientID: "<YOUR_CLIENT_ID_HERE>",\n    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",\n  },\n});\n\nasync function run() {\n  const result = await financeDev.chart.getTickHistory({\n    symbol: "AAPL",\n    resolution: "100T",\n    cursor: "1784677563966606471",\n  });\n\n  console.log(result);\n}\n\nrun();',
+                            "source": 'import { FinanceDev } from "@ariesdotcom/finance-dev";\n\nconst financeDev = new FinanceDev({\n  security: {\n    clientID: "<YOUR_CLIENT_ID_HERE>",\n    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",\n  },\n});\n\nasync function run() {\n  const result = await financeDev.chart.getTickBased({\n    symbol: "AAPL",\n    resolution: "100T",\n    cursor: "1784677563966606471",\n  });\n\n  console.log(result);\n}\n\nrun();',
                         },
                     ]
                 },
@@ -1864,7 +1864,7 @@ class Chart(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.chart.get_chart_time()\n\n    assert res.res is not None\n\n    # Handle response\n    print(res.res)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.chart.get_time()\n\n    assert res.res is not None\n\n    # Handle response\n    print(res.res)',
                         },
                         {
                             "label": "Typescript (SDK)",
@@ -2000,7 +2000,7 @@ class Chart(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.chart.get_chart_time()\n\n    assert res.res is not None\n\n    # Handle response\n    print(res.res)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.chart.get_time()\n\n    assert res.res is not None\n\n    # Handle response\n    print(res.res)',
                         },
                         {
                             "label": "Typescript (SDK)",

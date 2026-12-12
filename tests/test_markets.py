@@ -9,6 +9,167 @@ import os
 from tests.test_client import create_test_http_client
 
 
+def test_markets_get_base_event():
+    test_http_client = create_test_http_client("getBaseEvent")
+
+    with FinanceDev(
+        server_url=os.getenv("TEST_SERVER_URL", "http://localhost:18080"),
+        client=test_http_client,
+    ) as fd_client:
+        assert fd_client is not None
+
+        res = fd_client.predictions.markets.get_base_event(base_event_id="UNR")
+        assert res.http_meta is not None
+        assert res.http_meta.response is not None
+        assert res.http_meta.response.status_code == 200
+        assert res.object is not None
+        assert res.object == models.GetBaseEventResponseBody(
+            data=models.PredMdBaseEventWithEvents(
+                base_event=models.PredMdBaseEvent(
+                    base_event_id="<id>",
+                    category_levels=[
+                        "Economic Indicators",
+                        "Labor",
+                        "United States",
+                    ],
+                    display_name="US Unemployment Rate",
+                    first_seen_at=parse_datetime("2024-09-06T05:59:28.906Z"),
+                    last_synced_at=parse_datetime("2025-10-02T11:47:14.927Z"),
+                ),
+                events=[],
+            ),
+            success=True,
+        )
+
+
+def test_markets_list_categories():
+    test_http_client = create_test_http_client("listCategories")
+
+    with FinanceDev(
+        server_url=os.getenv("TEST_SERVER_URL", "http://localhost:18080"),
+        client=test_http_client,
+    ) as fd_client:
+        assert fd_client is not None
+
+        res = fd_client.predictions.markets.list_categories()
+        assert res.http_meta is not None
+        assert res.http_meta.response is not None
+        assert res.http_meta.response.status_code == 200
+        assert res.object is not None
+        assert res.object == models.ListCategoriesResponseBody(
+            data=models.ListCategoriesData(
+                categories=[
+                    models.PredMdCategory(
+                        children=[
+                            models.PredMdCategory(
+                                name="United States House",
+                                path="Elections > United States House",
+                            ),
+                        ],
+                        name="United States House",
+                        path="Elections > United States House",
+                    ),
+                ],
+            ),
+            success=True,
+        )
+
+
+def test_markets_get_event_contracts():
+    test_http_client = create_test_http_client("getEventContracts")
+
+    with FinanceDev(
+        server_url=os.getenv("TEST_SERVER_URL", "http://localhost:18080"),
+        client=test_http_client,
+    ) as fd_client:
+        assert fd_client is not None
+
+        res = fd_client.predictions.markets.get_event_contracts(event_id="HORC_1126")
+        assert res.http_meta is not None
+        assert res.http_meta.response is not None
+        assert res.http_meta.response.status_code == 200
+        assert res.object is not None
+        assert res.object == models.GetEventContractsResponseBody(
+            data=models.PredMdEventWithContracts(
+                contracts=[
+                    models.PredMdContract(
+                        base_event_id="<id>",
+                        candidate_status="C",
+                        event_id="<id>",
+                        front_runner=True,
+                        incumbent=False,
+                        last_synced_at=parse_datetime("2024-08-22T02:52:07.818Z"),
+                        non_tradable=True,
+                        party=models.PredMdContractParty.O,
+                        photo=models.PredMdContractPhoto(
+                            credit="Gage Skidmore",
+                            license="CC BY-SA 4.0",
+                            license_url="https://creativecommons.org/licenses/by-sa/4.0",
+                            source_url="https://commons.wikimedia.org/wiki/File:K_Paxton.jpg",
+                            url="https://grubby-fisherman.org",
+                        ),
+                        state="Pennsylvania",
+                        symbol="<value>",
+                        symbol_sub_types=[],
+                        tick_size=Decimal("0.01"),
+                        tradable=False,
+                    ),
+                ],
+                event=models.PredMdEvent(
+                    base_event_id="<id>",
+                    event_id="<id>",
+                    last_synced_at=parse_datetime("2025-09-06T06:35:19.053Z"),
+                    time_specifier="2026.06",
+                ),
+            ),
+            success=True,
+        )
+
+
+def test_markets_search():
+    test_http_client = create_test_http_client("search")
+
+    with FinanceDev(
+        server_url=os.getenv("TEST_SERVER_URL", "http://localhost:18080"),
+        client=test_http_client,
+    ) as fd_client:
+        assert fd_client is not None
+
+        res = fd_client.predictions.markets.search(
+            type_=models.SearchType.CONTRACTS,
+            q="unemployment june",
+            state="ACTIVE",
+            base_event_id="UNR",
+            event_id="UNR_0822",
+            category="Elections > United States House",
+            sort_by=models.SortBy.NONE,
+            page=1,
+            per_page=20,
+            contracts_per_hit=2,
+        )
+        assert res.http_meta is not None
+        assert res.http_meta.response is not None
+        assert res.http_meta.response.status_code == 200
+        assert res.object is not None
+        assert res.object == models.SearchResponseBody(
+            data=models.PredMdEventSearchResult(
+                found=161806,
+                hits=[
+                    models.PredMdEventHit(
+                        base_event_id="<id>",
+                        contracts=[],
+                        contracts_found=596463,
+                        event_id="<id>",
+                    ),
+                ],
+                page=337360,
+                per_page=440776,
+                type=models.PredMdEventSearchResultType.EVENTS,
+            ),
+            success=True,
+        )
+
+
 def test_markets_get_election_map():
     test_http_client = create_test_http_client("getElectionMap")
 
@@ -91,6 +252,304 @@ def test_markets_get_election_map():
                         ],
                     ),
                 ],
+            ),
+            success=True,
+        )
+
+
+def test_markets_search_base_events():
+    test_http_client = create_test_http_client("search-base-events")
+
+    with FinanceDev(
+        server_url=os.getenv("TEST_SERVER_URL", "http://localhost:18080"),
+        client=test_http_client,
+    ) as fd_client:
+        assert fd_client is not None
+
+        res = fd_client.predictions.markets.search(
+            type_=models.SearchType.CONTRACTS,
+            q="unemployment june",
+            state="ACTIVE",
+            base_event_id="UNR",
+            event_id="UNR_0822",
+            category="Elections > United States House",
+            sort_by=models.SortBy.NONE,
+            page=1,
+            per_page=20,
+            contracts_per_hit=2,
+        )
+        assert res.http_meta is not None
+        assert res.http_meta.response is not None
+        assert res.http_meta.response.status_code == 200
+        assert res.object is not None
+        assert res.object == models.SearchResponseBody(
+            data=models.PredMdBaseEventSearchResult(
+                found=1110,
+                hits=[
+                    models.PredMdBaseEventHit(
+                        base_event_id="HORC",
+                        contracts=[
+                            models.PredMdContractHit(
+                                base_event_id="HORC",
+                                candidate_status="C",
+                                evaluation_type="==",
+                                event_display_name="US House of Representatives Control November 2026",
+                                event_id="HORC_1126",
+                                event_question="Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?",
+                                expiration_date=parse_datetime("2027-01-04T00:00:00Z"),
+                                front_runner=True,
+                                incumbent=False,
+                                last_trade_date=parse_datetime("2027-01-04T00:00:00Z"),
+                                open_interest=1309471,
+                                party=models.PredMdContractHitParty.R,
+                                photo=models.PredMdContractHitPhoto(
+                                    credit="Gage Skidmore",
+                                    license="CC BY-SA 4.0",
+                                    license_url="https://creativecommons.org/licenses/by-sa/4.0",
+                                    source_url="https://commons.wikimedia.org/wiki/File:K_Paxton.jpg",
+                                    url="https://perfumed-godfather.net/",
+                                ),
+                                question="Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?",
+                                start_date=parse_datetime("2025-04-02T00:00:00Z"),
+                                state="ACTIVE",
+                                strike_value="Republican",
+                                symbol="HORC_1126_Republican",
+                                symbol_sub_types=[
+                                    "YES",
+                                    "NO",
+                                ],
+                                tick_size=Decimal("0.01"),
+                                time_specifier="2026.11",
+                                tradable=True,
+                                underlying_spec="The underlying is the political party whose members control at least 218 seats in the US House of Representatives on January 3rd of the year following a Congressional election. The list of US Representatives at the convening of each Congress is published January 4th on Congress.gov.",
+                            ),
+                            models.PredMdContractHit(
+                                base_event_id="HORC",
+                                candidate_status="C",
+                                evaluation_type="==",
+                                event_display_name="US House of Representatives Control November 2026",
+                                event_id="HORC_1126",
+                                event_question="Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?",
+                                expiration_date=parse_datetime("2027-01-04T00:00:00Z"),
+                                front_runner=False,
+                                incumbent=True,
+                                last_trade_date=parse_datetime("2027-01-04T00:00:00Z"),
+                                open_interest=1204730,
+                                party=models.PredMdContractHitParty.R,
+                                photo=models.PredMdContractHitPhoto(
+                                    credit="Gage Skidmore",
+                                    license="CC BY-SA 4.0",
+                                    license_url="https://creativecommons.org/licenses/by-sa/4.0",
+                                    source_url="https://commons.wikimedia.org/wiki/File:K_Paxton.jpg",
+                                    url="https://perfumed-godfather.net/",
+                                ),
+                                question="Will the Democratic Party win a majority in the United States House of Representatives in the 2026 general election?",
+                                start_date=parse_datetime("2024-11-27T00:00:00Z"),
+                                state="ACTIVE",
+                                strike_value="Democratic",
+                                symbol="HORC_1126_Democratic",
+                                symbol_sub_types=[
+                                    "YES",
+                                    "NO",
+                                ],
+                                tick_size=Decimal("0.01"),
+                                time_specifier="2026.11",
+                                tradable=True,
+                                underlying_spec="The underlying is the political party whose members control at least 218 seats in the US House of Representatives on January 3rd of the year following a Congressional election. The list of US Representatives at the convening of each Congress is published January 4th on Congress.gov.",
+                            ),
+                        ],
+                        contracts_found=3,
+                        open_interest=2514201,
+                        underlying_spec="The underlying is the political party whose members control at least 218 seats in the US House of Representatives on January 3rd of the year following a Congressional election. The list of US Representatives at the convening of each Congress is published January 4th on Congress.gov.",
+                    ),
+                ],
+                page=1,
+                per_page=1,
+                type=models.PredMdBaseEventSearchResultType.BASE_EVENTS,
+            ),
+            success=True,
+        )
+
+
+def test_markets_search_contracts():
+    test_http_client = create_test_http_client("search-contracts")
+
+    with FinanceDev(
+        server_url=os.getenv("TEST_SERVER_URL", "http://localhost:18080"),
+        client=test_http_client,
+    ) as fd_client:
+        assert fd_client is not None
+
+        res = fd_client.predictions.markets.search(
+            type_=models.SearchType.CONTRACTS,
+            q="unemployment june",
+            state="ACTIVE",
+            base_event_id="UNR",
+            event_id="UNR_0822",
+            category="Elections > United States House",
+            sort_by=models.SortBy.NONE,
+            page=1,
+            per_page=20,
+            contracts_per_hit=2,
+        )
+        assert res.http_meta is not None
+        assert res.http_meta.response is not None
+        assert res.http_meta.response.status_code == 200
+        assert res.object is not None
+        assert res.object == models.SearchResponseBody(
+            data=models.PredMdContractSearchResult(
+                found=35000,
+                hits=[
+                    models.PredMdContractHit(
+                        base_event_id="HORC",
+                        candidate_status="C",
+                        evaluation_type="==",
+                        event_display_name="US House of Representatives Control November 2026",
+                        event_id="HORC_1126",
+                        event_question="Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?",
+                        expiration_date=parse_datetime("2027-01-04T00:00:00Z"),
+                        front_runner=True,
+                        incumbent=True,
+                        last_trade_date=parse_datetime("2027-01-04T00:00:00Z"),
+                        open_interest=1309471,
+                        party=models.PredMdContractHitParty.R,
+                        photo=None,
+                        question="Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?",
+                        start_date=parse_datetime("2025-04-02T00:00:00Z"),
+                        state="ACTIVE",
+                        strike_value="Republican",
+                        symbol="HORC_1126_Republican",
+                        symbol_sub_types=[
+                            "YES",
+                            "NO",
+                        ],
+                        tick_size=Decimal("0.01"),
+                        time_specifier="2026.11",
+                        tradable=True,
+                        underlying_spec="The underlying is the political party whose members control at least 218 seats in the US House of Representatives on January 3rd of the year following a Congressional election. The list of US Representatives at the convening of each Congress is published January 4th on Congress.gov.",
+                    ),
+                ],
+                page=1,
+                per_page=1,
+                type=models.PredMdContractSearchResultType.CONTRACTS,
+            ),
+            success=True,
+        )
+
+
+def test_markets_search_events():
+    test_http_client = create_test_http_client("search-events")
+
+    with FinanceDev(
+        server_url=os.getenv("TEST_SERVER_URL", "http://localhost:18080"),
+        client=test_http_client,
+    ) as fd_client:
+        assert fd_client is not None
+
+        res = fd_client.predictions.markets.search(
+            type_=models.SearchType.CONTRACTS,
+            q="unemployment june",
+            state="ACTIVE",
+            base_event_id="UNR",
+            event_id="UNR_0822",
+            category="Elections > United States House",
+            sort_by=models.SortBy.NONE,
+            page=1,
+            per_page=20,
+            contracts_per_hit=2,
+        )
+        assert res.http_meta is not None
+        assert res.http_meta.response is not None
+        assert res.http_meta.response.status_code == 200
+        assert res.object is not None
+        assert res.object == models.SearchResponseBody(
+            data=models.PredMdEventSearchResult(
+                found=4005,
+                hits=[
+                    models.PredMdEventHit(
+                        base_event_id="HORC",
+                        contracts=[
+                            models.PredMdContractHit(
+                                base_event_id="HORC",
+                                candidate_status="C",
+                                evaluation_type="==",
+                                event_display_name="US House of Representatives Control November 2026",
+                                event_id="HORC_1126",
+                                event_question="Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?",
+                                expiration_date=parse_datetime("2027-01-04T00:00:00Z"),
+                                front_runner=True,
+                                incumbent=True,
+                                last_trade_date=parse_datetime("2027-01-04T00:00:00Z"),
+                                open_interest=1309471,
+                                party=models.PredMdContractHitParty.D,
+                                photo=models.PredMdContractHitPhoto(
+                                    credit="Gage Skidmore",
+                                    license="CC BY-SA 4.0",
+                                    license_url="https://creativecommons.org/licenses/by-sa/4.0",
+                                    source_url="https://commons.wikimedia.org/wiki/File:K_Paxton.jpg",
+                                    url="https://perfumed-godfather.net/",
+                                ),
+                                question="Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?",
+                                start_date=parse_datetime("2025-04-02T00:00:00Z"),
+                                state="ACTIVE",
+                                strike_value="Republican",
+                                symbol="HORC_1126_Republican",
+                                symbol_sub_types=[
+                                    "YES",
+                                    "NO",
+                                ],
+                                tick_size=Decimal("0.01"),
+                                time_specifier="2026.11",
+                                tradable=True,
+                                underlying_spec="The underlying is the political party whose members control at least 218 seats in the US House of Representatives on January 3rd of the year following a Congressional election. The list of US Representatives at the convening of each Congress is published January 4th on Congress.gov.",
+                            ),
+                            models.PredMdContractHit(
+                                base_event_id="HORC",
+                                candidate_status="C",
+                                evaluation_type="==",
+                                event_display_name="US House of Representatives Control November 2026",
+                                event_id="HORC_1126",
+                                event_question="Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?",
+                                expiration_date=parse_datetime("2027-01-04T00:00:00Z"),
+                                front_runner=True,
+                                incumbent=True,
+                                last_trade_date=parse_datetime("2027-01-04T00:00:00Z"),
+                                open_interest=1204730,
+                                party=models.PredMdContractHitParty.R,
+                                photo=models.PredMdContractHitPhoto(
+                                    credit="Gage Skidmore",
+                                    license="CC BY-SA 4.0",
+                                    license_url="https://creativecommons.org/licenses/by-sa/4.0",
+                                    source_url="https://commons.wikimedia.org/wiki/File:K_Paxton.jpg",
+                                    url="https://perfumed-godfather.net/",
+                                ),
+                                question="Will the Democratic Party win a majority in the United States House of Representatives in the 2026 general election?",
+                                start_date=parse_datetime("2024-11-27T00:00:00Z"),
+                                state="ACTIVE",
+                                strike_value="Democratic",
+                                symbol="HORC_1126_Democratic",
+                                symbol_sub_types=[
+                                    "YES",
+                                    "NO",
+                                ],
+                                tick_size=Decimal("0.01"),
+                                time_specifier="2026.11",
+                                tradable=True,
+                                underlying_spec="The underlying is the political party whose members control at least 218 seats in the US House of Representatives on January 3rd of the year following a Congressional election. The list of US Representatives at the convening of each Congress is published January 4th on Congress.gov.",
+                            ),
+                        ],
+                        contracts_found=2,
+                        event_display_name="US House of Representatives Control November 2026",
+                        event_id="HORC_1126",
+                        event_question="Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?",
+                        open_interest=2514201,
+                        time_specifier="2026.11",
+                        underlying_spec="The underlying is the political party whose members control at least 218 seats in the US House of Representatives on January 3rd of the year following a Congressional election. The list of US Representatives at the convening of each Congress is published January 4th on Congress.gov.",
+                    ),
+                ],
+                page=1,
+                per_page=1,
+                type=models.PredMdEventSearchResultType.EVENTS,
             ),
             success=True,
         )

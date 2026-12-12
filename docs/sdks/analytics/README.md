@@ -7,15 +7,16 @@
 * [get_insights](#get_insights) - Get Analyst Insights
 * [get_market_breadth](#get_market_breadth) - Get Market Breadth
 * [get_net_inflow](#get_net_inflow) - Get Net Inflow
-* [get](#get) - Get Analyst Ratings
+* [get_ratings](#get_ratings) - Get Analyst Ratings
 * [get_sector_tickers](#get_sector_tickers) - Get Sector Tickers
 * [get_sector_wise_change](#get_sector_wise_change) - Get Sector-wise Change
 * [get_top_gainers](#get_top_gainers) - Get Top Gaining Stocks
 * [get_top_losers](#get_top_losers) - Get Top Losing Stocks
+* [get_top_active](#get_top_active) - Get Most Active Stocks
 * [get_options_etfs_top_volume](#get_options_etfs_top_volume) - Get Top ETF Options by Volume
 * [get_options_stocks_top_gainers](#get_options_stocks_top_gainers) - Get Top Stock Options by Gains
 * [get_top_volume_options](#get_top_volume_options) - Get Top Stock Options by Volume
-* [stock_screener](#stock_screener) - Stock Screener
+* [screen_stocks](#screen_stocks) - Stock Screener
 
 ## get_insights
 
@@ -183,7 +184,7 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
 
-## get
+## get_ratings
 
 Retrieve analyst ratings for stocks. All query parameters are optional.
 
@@ -201,7 +202,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.analytics.get(tickers="AAPL,GOOGL", page=0, page_size=100)
+    res = fd_client.analytics.get_ratings(tickers="AAPL,GOOGL", page=0, page_size=100)
 
     while res is not None:
         # Handle items
@@ -465,6 +466,61 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
 
+## get_top_active
+
+Retrieves stocks sorted by trading volume in descending order.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="getTopMostActive" method="get" path="/v1/equity/top-most-active" -->
+```python
+from finance_dev import FinanceDev, models
+
+
+with FinanceDev(
+    security=models.Security(
+        client_id="<YOUR_CLIENT_ID_HERE>",
+        client_secret="<YOUR_CLIENT_SECRET_HERE>",
+    ),
+) as fd_client:
+
+    res = fd_client.analytics.get_top_active(limit=10, size=10)
+
+    assert res.symbol_details is not None
+
+    # Handle response
+    print(res.symbol_details)
+
+```
+
+### Parameters
+
+| Parameter                                                                                                                                    | Type                                                                                                                                         | Required                                                                                                                                     | Description                                                                                                                                  |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `limit`                                                                                                                                      | *Optional[int]*                                                                                                                              | :heavy_minus_sign:                                                                                                                           | Maximum number of results to return. Use smaller values for UI pages and larger values for exports within API limits. (optional, default 10) |
+| `size`                                                                                                                                       | *Optional[int]*                                                                                                                              | :heavy_minus_sign:                                                                                                                           | Alias for limit. Ignored when limit is supplied.                                                                                             |
+| `retries`                                                                                                                                    | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                             | :heavy_minus_sign:                                                                                                                           | Configuration to override the default retry behavior of the client.                                                                          |
+
+### Response
+
+**[models.GetTopMostActiveResponse](../../models/gettopmostactiveresponse.md)**
+
+### Errors
+
+| Error Type                         | Status Code                        | Content Type                       |
+| ---------------------------------- | ---------------------------------- | ---------------------------------- |
+| errors.AuthenticationErrorEnvelope | 400                                | application/json                   |
+| errors.ErrorResponse               | 400                                | application/json                   |
+| errors.ErrorResponse               | 401                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 401                                | application/json                   |
+| errors.ErrorResponse               | 403                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 403                                | application/json                   |
+| errors.ErrorResponse               | 404                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 404                                | application/json                   |
+| errors.ErrorResponse               | 500                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
+| errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
+
 ## get_options_etfs_top_volume
 
 Retrieve ETF options with the highest trading volume showing the most actively traded contracts across all ETFs.
@@ -627,7 +683,7 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
 
-## stock_screener
+## screen_stocks
 
 Screen securities by sending a JSON body with operator and clauses (and optional groups). At least one clause or group is required. Query params: page_size, order_column, order_direction, primary_only. **Required scope:** analytics:information
 
@@ -645,7 +701,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.analytics.stock_screener(stock_screener_request={
+    res = fd_client.analytics.screen_stocks(stock_screener_request={
         "clauses": [],
         "operator": models.StockScreenerRequestOperator1.AND,
     }, order_direction=models.SortOrderEnum.ASC)
@@ -670,7 +726,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.analytics.stock_screener(stock_screener_request={
+    res = fd_client.analytics.screen_stocks(stock_screener_request={
         "clauses": [],
         "operator": models.StockScreenerRequestOperator1.AND,
     }, order_direction=models.SortOrderEnum.ASC)
@@ -695,7 +751,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.analytics.stock_screener(stock_screener_request={
+    res = fd_client.analytics.screen_stocks(stock_screener_request={
         "clauses": [],
         "operator": models.StockScreenerRequestOperator1.AND,
     }, order_direction=models.SortOrderEnum.ASC)
@@ -720,7 +776,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.analytics.stock_screener(stock_screener_request={
+    res = fd_client.analytics.screen_stocks(stock_screener_request={
         "groups": [],
         "operator": models.StockScreenerRequestOperator2.NOT,
     }, order_direction=models.SortOrderEnum.ASC)
@@ -745,7 +801,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.analytics.stock_screener(stock_screener_request={
+    res = fd_client.analytics.screen_stocks(stock_screener_request={
         "clauses": [
             {
                 "field": "marketcap",
@@ -786,7 +842,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.analytics.stock_screener(stock_screener_request={
+    res = fd_client.analytics.screen_stocks(stock_screener_request={
         "groups": [],
         "operator": models.StockScreenerRequestOperator2.NOT,
     }, order_direction=models.SortOrderEnum.ASC)
@@ -811,7 +867,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.analytics.stock_screener(stock_screener_request={
+    res = fd_client.analytics.screen_stocks(stock_screener_request={
         "groups": [],
         "operator": models.StockScreenerRequestOperator2.NOT,
     }, order_direction=models.SortOrderEnum.ASC)
@@ -836,7 +892,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.analytics.stock_screener(stock_screener_request={
+    res = fd_client.analytics.screen_stocks(stock_screener_request={
         "groups": [],
         "operator": models.StockScreenerRequestOperator2.NOT,
     }, order_direction=models.SortOrderEnum.ASC)
@@ -861,7 +917,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.analytics.stock_screener(stock_screener_request={
+    res = fd_client.analytics.screen_stocks(stock_screener_request={
         "groups": [],
         "operator": models.StockScreenerRequestOperator2.NOT,
     }, order_direction=models.SortOrderEnum.ASC)
@@ -886,7 +942,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.analytics.stock_screener(stock_screener_request={
+    res = fd_client.analytics.screen_stocks(stock_screener_request={
         "clauses": [
             {
                 "field": "roe",
