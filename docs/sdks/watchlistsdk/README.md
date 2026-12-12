@@ -1,4 +1,4 @@
-# Watchlists
+# Watchlist
 
 ## Overview
 
@@ -29,7 +29,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.list()
+    res = fd_client.watchlist.list()
 
     assert res.watchlist_response is not None
 
@@ -80,7 +80,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.create(name="Tech Stocks", symbols=[
+    res = fd_client.watchlist.create(name="Tech Stocks", symbols=[
         "AAPL",
         "GOOGL",
         "MSFT",
@@ -106,7 +106,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.create(name="<value>", symbols=[
+    res = fd_client.watchlist.create(name="<value>", symbols=[
         "AAPL",
         "GOOGL",
         "MSFT",
@@ -132,7 +132,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.create(name="<value>", symbols=[
+    res = fd_client.watchlist.create(name="<value>", symbols=[
         "AAPL",
         "GOOGL",
         "MSFT",
@@ -158,7 +158,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.create(name="<value>", symbols=[
+    res = fd_client.watchlist.create(name="<value>", symbols=[
         "AAPL",
         "GOOGL",
         "MSFT",
@@ -184,7 +184,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.create(name="<value>", symbols=[
+    res = fd_client.watchlist.create(name="<value>", symbols=[
         "AAPL",
         "GOOGL",
         "MSFT",
@@ -210,7 +210,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.create(name="<value>", symbols=[
+    res = fd_client.watchlist.create(name="<value>", symbols=[
         "AAPL",
         "GOOGL",
         "MSFT",
@@ -236,7 +236,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.create(name="<value>", symbols=[
+    res = fd_client.watchlist.create(name="<value>", symbols=[
         "AAPL",
         "GOOGL",
         "MSFT",
@@ -262,7 +262,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.create(name="<value>", symbols=[
+    res = fd_client.watchlist.create(name="<value>", symbols=[
         "AAPL",
         "GOOGL",
         "MSFT",
@@ -288,7 +288,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.create(name="<value>", symbols=[
+    res = fd_client.watchlist.create(name="<value>", symbols=[
         "AAPL",
         "GOOGL",
         "MSFT",
@@ -314,7 +314,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.create(name="<value>", symbols=[
+    res = fd_client.watchlist.create(name="<value>", symbols=[
         "AAPL",
         "GOOGL",
         "MSFT",
@@ -340,7 +340,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.create(name="<value>", symbols=[
+    res = fd_client.watchlist.create(name="<value>", symbols=[
         "AAPL",
         "GOOGL",
         "MSFT",
@@ -399,7 +399,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.replace_all(request=[
+    res = fd_client.watchlist.replace_all(request=[
         {
             "name": "<value>",
             "symbols": [
@@ -430,7 +430,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.replace_all(request=[])
+    res = fd_client.watchlist.replace_all(request=[])
 
     assert res.watchlist_response is not None
 
@@ -452,7 +452,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.replace_all(request=[])
+    res = fd_client.watchlist.replace_all(request=[])
 
     assert res.watchlist_response is not None
 
@@ -474,7 +474,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.replace_all(request=[])
+    res = fd_client.watchlist.replace_all(request=[])
 
     assert res.watchlist_response is not None
 
@@ -496,7 +496,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.replace_all(request=[
+    res = fd_client.watchlist.replace_all(request=[
         {
             "name": "<value>",
             "symbols": [
@@ -527,7 +527,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.replace_all(request=[
+    res = fd_client.watchlist.replace_all(request=[
         {
             "name": "<value>",
             "symbols": [
@@ -558,7 +558,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.replace_all(request=[])
+    res = fd_client.watchlist.replace_all(request=[])
 
     assert res.watchlist_response is not None
 
@@ -580,7 +580,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.replace_all(request=[])
+    res = fd_client.watchlist.replace_all(request=[])
 
     assert res.watchlist_response is not None
 
@@ -602,7 +602,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.replace_all(request=[
+    res = fd_client.watchlist.replace_all(request=[
         {
             "name": "Tech Stocks",
             "symbols": [
@@ -641,7 +641,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.replace_all(request=[
+    res = fd_client.watchlist.replace_all(request=[
         {
             "name": "<value>",
             "symbols": [
@@ -672,7 +672,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.replace_all(request=[])
+    res = fd_client.watchlist.replace_all(request=[])
 
     assert res.watchlist_response is not None
 
@@ -694,7 +694,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.replace_all(request=[
+    res = fd_client.watchlist.replace_all(request=[
         {
             "name": "<value>",
             "symbols": [
@@ -757,7 +757,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.delete(watchlist_id=12345)
+    res = fd_client.watchlist.delete(watchlist_id=12345)
 
     assert res.watchlist is not None
 
@@ -779,7 +779,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.delete(watchlist_id=12345)
+    res = fd_client.watchlist.delete(watchlist_id=12345)
 
     assert res.watchlist is not None
 
@@ -833,7 +833,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.get(watchlist_id=12345)
+    res = fd_client.watchlist.get(watchlist_id=12345)
 
     assert res.watchlist is not None
 
@@ -889,7 +889,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.update_watchlist(watchlist_id=12345, update_watchlist_request={
+    res = fd_client.watchlist.update_watchlist(watchlist_id=12345, update_watchlist_request={
         "add_symbols": [
             "TSLA",
         ],
@@ -918,7 +918,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.update_watchlist(watchlist_id=12345, update_watchlist_request={
+    res = fd_client.watchlist.update_watchlist(watchlist_id=12345, update_watchlist_request={
         "add_symbols": [
             "TSLA",
         ],
@@ -948,7 +948,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.update_watchlist(watchlist_id=12345, update_watchlist_request={
+    res = fd_client.watchlist.update_watchlist(watchlist_id=12345, update_watchlist_request={
         "add_symbols": [
             "TSLA",
         ],
@@ -977,7 +977,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.update_watchlist(watchlist_id=12345, update_watchlist_request={
+    res = fd_client.watchlist.update_watchlist(watchlist_id=12345, update_watchlist_request={
         "add_symbols": [
             "TSLA",
         ],
@@ -1006,7 +1006,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.update_watchlist(watchlist_id=12345, update_watchlist_request={
+    res = fd_client.watchlist.update_watchlist(watchlist_id=12345, update_watchlist_request={
         "add_symbols": [
             "TSLA",
         ],
@@ -1035,7 +1035,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.update_watchlist(watchlist_id=12345, update_watchlist_request={
+    res = fd_client.watchlist.update_watchlist(watchlist_id=12345, update_watchlist_request={
         "add_symbols": [
             "TSLA",
         ],
@@ -1064,7 +1064,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.update_watchlist(watchlist_id=12345, update_watchlist_request={
+    res = fd_client.watchlist.update_watchlist(watchlist_id=12345, update_watchlist_request={
         "add_symbols": [
             "TSLA",
         ],
@@ -1094,7 +1094,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.update_watchlist(watchlist_id=12345, update_watchlist_request={
+    res = fd_client.watchlist.update_watchlist(watchlist_id=12345, update_watchlist_request={
         "add_symbols": [
             "TSLA",
         ],
@@ -1123,7 +1123,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.update_watchlist(watchlist_id=12345, update_watchlist_request={
+    res = fd_client.watchlist.update_watchlist(watchlist_id=12345, update_watchlist_request={
         "add_symbols": [
             "TSLA",
         ],
@@ -1153,7 +1153,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.update_watchlist(watchlist_id=12345, update_watchlist_request={
+    res = fd_client.watchlist.update_watchlist(watchlist_id=12345, update_watchlist_request={
         "name": "Growth Stocks",
     })
 
@@ -1177,7 +1177,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.update_watchlist(watchlist_id=12345, update_watchlist_request={
+    res = fd_client.watchlist.update_watchlist(watchlist_id=12345, update_watchlist_request={
         "add_symbols": [
             "TSLA",
         ],
@@ -1206,7 +1206,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.update_watchlist(watchlist_id=12345, update_watchlist_request={
+    res = fd_client.watchlist.update_watchlist(watchlist_id=12345, update_watchlist_request={
         "add_symbols": [
             "TSLA",
         ],
@@ -1235,7 +1235,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.watchlists.update_watchlist(watchlist_id=12345, update_watchlist_request={
+    res = fd_client.watchlist.update_watchlist(watchlist_id=12345, update_watchlist_request={
         "add_symbols": [
             "TSLA",
         ],

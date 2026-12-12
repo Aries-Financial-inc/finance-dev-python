@@ -4,12 +4,12 @@
 
 ### Available Operations
 
-* [get_executive](#get_executive) - Get Company Executives
-* [get_financial_metrics](#get_financial_metrics) - Get Company Financial Metrics
+* [get_executives](#get_executives) - Get Company Executives
+* [get_metrics](#get_metrics) - Get Company Financial Metrics
 * [get_peers](#get_peers) - Get Company Peers
 * [get_profile](#get_profile) - Get Company Profile
 
-## get_executive
+## get_executives
 
 Retrieve information about company executives and key management personnel including names, titles, compensation, and tenure.
 
@@ -29,7 +29,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.company.get_executive(symbol="AAPL")
+    res = fd_client.company.get_executives(symbol="AAPL")
 
     assert res.company_executive_response is not None
 
@@ -65,7 +65,7 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
 
-## get_financial_metrics
+## get_metrics
 
 Retrieve key financial metrics and ratios including market capitalization, P/E ratio, dividend yield, profit margins, and return on equity.
 
@@ -85,7 +85,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.company.get_financial_metrics(symbol="AAPL", metric=models.GetCompanyMetricsMetric.ALL)
+    res = fd_client.company.get_metrics(symbol="AAPL", metric=models.GetCompanyMetricsMetric.ALL)
 
     assert res.basic_financials is not None
 

@@ -418,7 +418,7 @@ class Stocks(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    def get_daily_summary(
+    def get_market_summary(
         self,
         *,
         date_: date,
@@ -569,7 +569,7 @@ class Stocks(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    async def get_daily_summary_async(
+    async def get_market_summary_async(
         self,
         *,
         date_: date,
@@ -1602,7 +1602,7 @@ class Stocks(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    def get_prev_day(
+    def get_previous_day(
         self,
         *,
         ticker: str,
@@ -1750,7 +1750,7 @@ class Stocks(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    async def get_prev_day_async(
+    async def get_previous_day_async(
         self,
         *,
         ticker: str,

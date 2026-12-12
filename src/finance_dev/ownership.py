@@ -11,7 +11,7 @@ from typing import Any, Mapping, Optional
 
 
 class Ownership(BaseSDK):
-    def get_institutional(
+    def get(
         self,
         *,
         cusip: str,
@@ -165,7 +165,7 @@ class Ownership(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    async def get_institutional_async(
+    async def get_async(
         self,
         *,
         cusip: str,
@@ -319,7 +319,7 @@ class Ownership(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    def get_portfolio(
+    def get_institutional_portfolio(
         self,
         *,
         cik: str,
@@ -470,7 +470,7 @@ class Ownership(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    async def get_portfolio_async(
+    async def get_institutional_portfolio_async(
         self,
         *,
         cik: str,
@@ -917,7 +917,7 @@ class Ownership(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    def get_fund_data(
+    def get_fund(
         self,
         *,
         symbol: str,
@@ -1065,7 +1065,7 @@ class Ownership(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    async def get_fund_data_async(
+    async def get_fund_async(
         self,
         *,
         symbol: str,

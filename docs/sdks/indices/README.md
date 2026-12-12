@@ -6,7 +6,7 @@
 
 * [get_bar](#get_bar) - Get Index Bar Data
 * [get_bars](#get_bars) - Get Index Bars Data
-* [get_by_group](#get_by_group) - Get Indices By Group
+* [list_by_group](#list_by_group) - Get Indices By Group
 * [get_chart_bars](#get_chart_bars) - Get Index Chart Data
 * [get_groups](#get_groups) - Get Index Groups
 * [list](#list) - Get Index List
@@ -130,7 +130,7 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
 
-## get_by_group
+## list_by_group
 
 Retrieve all market indices belonging to a specific group category. Returns detailed information about indices within groups like Technology, Healthcare, International, or Custom portfolios.
 
@@ -148,7 +148,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.indices.get_by_group(index_group="IND_CBOM")
+    res = fd_client.indices.list_by_group(index_group="IND_CBOM")
 
     assert res.indices_by_group_response is not None
 

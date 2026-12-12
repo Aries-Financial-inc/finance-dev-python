@@ -10,7 +10,7 @@ from typing import Any, Mapping, Optional
 
 
 class Company(BaseSDK):
-    def get_executive(
+    def get_executives(
         self,
         *,
         symbol: str,
@@ -157,7 +157,7 @@ class Company(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    async def get_executive_async(
+    async def get_executives_async(
         self,
         *,
         symbol: str,
@@ -304,7 +304,7 @@ class Company(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    def get_financial_metrics(
+    def get_metrics(
         self,
         *,
         symbol: str,
@@ -454,7 +454,7 @@ class Company(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    async def get_financial_metrics_async(
+    async def get_metrics_async(
         self,
         *,
         symbol: str,

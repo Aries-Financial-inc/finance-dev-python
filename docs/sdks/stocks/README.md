@@ -5,11 +5,11 @@
 ### Available Operations
 
 * [get_aggregates](#get_aggregates) - Get Aggregate Bars
-* [get_daily_summary](#get_daily_summary) - Get Daily Market Summary
+* [get_market_summary](#get_market_summary) - Get Daily Market Summary
 * [get_last_quote](#get_last_quote) - Get Last Quote (NBBO)
 * [get_last_trade](#get_last_trade) - Get Last Trade
 * [get_open_close](#get_open_close) - Get Daily Ticker Summary
-* [get_prev_day](#get_prev_day) - Get Previous Day Bar
+* [get_previous_day](#get_previous_day) - Get Previous Day Bar
 * [get_quotes](#get_quotes) - Get Stock Quotes (NBBO)
 * [get_snapshot](#get_snapshot) - Get Full Market Snapshot
 * [get_trades](#get_trades) - Get Stock Trades
@@ -77,7 +77,7 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
 
-## get_daily_summary
+## get_market_summary
 
 Get the daily open, high, low, and close (OHLC) for the entire market on a specific date.
 
@@ -96,7 +96,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.stocks.get_daily_summary(date_=date.fromisoformat("2024-01-15"), adjusted=True, include_otc=False)
+    res = fd_client.stocks.get_market_summary(date_=date.fromisoformat("2024-01-15"), adjusted=True, include_otc=False)
 
     assert res.daily_market_summary_response is not None
 
@@ -299,7 +299,7 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
 
-## get_prev_day
+## get_previous_day
 
 Get the previous day's OHLCV (Open, High, Low, Close, Volume) data for a stock.
 
@@ -317,7 +317,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.stocks.get_prev_day(ticker="AAPL", adjusted=True)
+    res = fd_client.stocks.get_previous_day(ticker="AAPL", adjusted=True)
 
     assert res.stock_previous_day_response is not None
 

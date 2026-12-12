@@ -204,7 +204,7 @@ def test_calendar_get_historical_data():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.calendar.get_historical_data(symbol="USURTOT")
+        res = fd_client.calendar.get_historical(symbol="USURTOT")
         assert res.http_meta is not None
         assert res.http_meta.response is not None
         assert res.http_meta.response.status_code == 200

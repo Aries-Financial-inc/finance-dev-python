@@ -7,6 +7,49 @@ import os
 from tests.test_client import create_test_http_client
 
 
+def test_etf_get_etf_country_allocation_default():
+    test_http_client = create_test_http_client("getEtfCountryAllocation-default")
+
+    with FinanceDev(
+        server_url=os.getenv("TEST_SERVER_URL", "http://localhost:18080"),
+        client=test_http_client,
+        security=models.Security(
+            client_id="<YOUR_CLIENT_ID_HERE>",
+            client_secret="<YOUR_CLIENT_SECRET_HERE>",
+            token_url="/_mockserver/oauth2/token",
+        ),
+    ) as fd_client:
+        assert fd_client is not None
+
+        res = fd_client.etf.get_country_allocation(symbol="<value>")
+        assert res.http_meta is not None
+        assert res.http_meta.response is not None
+        assert res.http_meta.response.status_code == 200
+        assert res.etf_country_allocation_response is not None
+        assert (
+            res.etf_country_allocation_response
+            == models.EtfCountryAllocationResponse(
+                data=models.EtfCountryAllocationResponseData(
+                    country_exposure=[
+                        models.CountryExposure(
+                            country="United States",
+                            exposure=99.40734100341797,
+                        ),
+                        models.CountryExposure(
+                            country="Switzerland",
+                            exposure=0.2782300114631653,
+                        ),
+                        models.CountryExposure(
+                            country="Netherlands",
+                            exposure=0.12555000185966492,
+                        ),
+                    ],
+                    symbol="SPY",
+                ),
+            )
+        )
+
+
 def test_etf_get_etf_holdings_default():
     test_http_client = create_test_http_client("getEtfHoldings-default")
 
@@ -127,7 +170,7 @@ def test_etf_get_etf_sector_allocation_default():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.etf.get_sector(symbol="<value>")
+        res = fd_client.etf.get_sector_allocation(symbol="<value>")
         assert res.http_meta is not None
         assert res.http_meta.response is not None
         assert res.http_meta.response.status_code == 200

@@ -10,7 +10,7 @@ from typing import Any, Mapping, Optional
 
 
 class NewsSDK(BaseSDK):
-    def list(
+    def get(
         self,
         *,
         symbols: Optional[str] = "SPY",
@@ -167,7 +167,7 @@ class NewsSDK(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    async def list_async(
+    async def get_async(
         self,
         *,
         symbols: Optional[str] = "SPY",

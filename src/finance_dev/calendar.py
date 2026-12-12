@@ -988,7 +988,7 @@ class Calendar(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    def get_historical_data(
+    def get_historical(
         self,
         *,
         symbol: str,
@@ -1136,7 +1136,7 @@ class Calendar(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    async def get_historical_data_async(
+    async def get_historical_async(
         self,
         *,
         symbol: str,

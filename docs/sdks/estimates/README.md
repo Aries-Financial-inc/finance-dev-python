@@ -1,18 +1,18 @@
-# StockEstimates
+# Estimates
 
 ## Overview
 
 ### Available Operations
 
-* [get_earnings](#get_earnings) - Get Earnings Surprises
-* [get_ebit_estimate](#get_ebit_estimate) - Get EBIT Estimates
-* [get_ebitda_estimate](#get_ebitda_estimate) - Get EBITDA Estimates
-* [get_eps_estimate](#get_eps_estimate) - Get EPS Estimates
+* [get_earnings_surprises](#get_earnings_surprises) - Get Earnings Surprises
+* [get_ebit](#get_ebit) - Get EBIT Estimates
+* [get_ebitda](#get_ebitda) - Get EBITDA Estimates
+* [get_eps](#get_eps) - Get EPS Estimates
 * [get_price_target](#get_price_target) - Get Analyst Price Targets
-* [get_revenue_estimate](#get_revenue_estimate) - Get Revenue Estimates
-* [get_upgrade_downgrade](#get_upgrade_downgrade) - Get Analyst Upgrades & Downgrades
+* [get_revenue](#get_revenue) - Get Revenue Estimates
+* [get_upgrades_downgrades](#get_upgrades_downgrades) - Get Analyst Upgrades & Downgrades
 
-## get_earnings
+## get_earnings_surprises
 
 Retrieve historical earnings surprises comparing actual reported earnings to analyst estimates with surprise percentages.
 
@@ -32,7 +32,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.stock_estimates.get_earnings(symbol="AAPL")
+    res = fd_client.estimates.get_earnings_surprises(symbol="AAPL")
 
     assert res.earnings_surprises_response is not None
 
@@ -69,7 +69,7 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
 
-## get_ebit_estimate
+## get_ebit
 
 Retrieve analyst EBIT (Earnings Before Interest and Taxes) estimates showing projected operating profitability.
 
@@ -87,7 +87,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.stock_estimates.get_ebit_estimate(symbol="AAPL", freq=models.ReportingFrequency.QUARTERLY)
+    res = fd_client.estimates.get_ebit(symbol="AAPL", freq=models.ReportingFrequency.QUARTERLY)
 
     assert res.ebit_estimates_response is not None
 
@@ -124,7 +124,7 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
 
-## get_ebitda_estimate
+## get_ebitda
 
 Retrieve analyst EBITDA (Earnings Before Interest, Taxes, Depreciation, and Amortization) estimates for profitability forecasting.
 
@@ -142,7 +142,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.stock_estimates.get_ebitda_estimate(symbol="AAPL", freq=models.ReportingFrequency.QUARTERLY)
+    res = fd_client.estimates.get_ebitda(symbol="AAPL", freq=models.ReportingFrequency.QUARTERLY)
 
     assert res.ebitda_estimates_response is not None
 
@@ -179,7 +179,7 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
 
-## get_eps_estimate
+## get_eps
 
 Retrieve analyst earnings per share (EPS) estimates including consensus forecasts, estimate ranges, and earnings growth projections.
 
@@ -197,7 +197,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.stock_estimates.get_eps_estimate(symbol="AAPL", freq=models.ReportingFrequency.QUARTERLY)
+    res = fd_client.estimates.get_eps(symbol="AAPL", freq=models.ReportingFrequency.QUARTERLY)
 
     assert res.eps_estimates_response is not None
 
@@ -252,7 +252,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.stock_estimates.get_price_target(symbol="AAPL")
+    res = fd_client.estimates.get_price_target(symbol="AAPL")
 
     assert res.price_target_response is not None
 
@@ -288,7 +288,7 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
 
-## get_revenue_estimate
+## get_revenue
 
 Retrieve analyst revenue estimates including quarterly and annual projections with consensus forecasts and estimate revisions.
 
@@ -306,7 +306,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.stock_estimates.get_revenue_estimate(symbol="AAPL", freq=models.ReportingFrequency.QUARTERLY)
+    res = fd_client.estimates.get_revenue(symbol="AAPL", freq=models.ReportingFrequency.QUARTERLY)
 
     assert res.revenue_estimates_response is not None
 
@@ -343,7 +343,7 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
 
-## get_upgrade_downgrade
+## get_upgrades_downgrades
 
 Retrieve analyst rating changes including upgrades, downgrades, and reiterations from investment banks and research firms.
 
@@ -362,7 +362,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.stock_estimates.get_upgrade_downgrade(from_=date.fromisoformat("2024-01-01"), to=date.fromisoformat("2024-12-31"))
+    res = fd_client.estimates.get_upgrades_downgrades(from_=date.fromisoformat("2024-01-01"), to=date.fromisoformat("2024-12-31"))
 
     assert res.upgrades_downgrades_response is not None
 

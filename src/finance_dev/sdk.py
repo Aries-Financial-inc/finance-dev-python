@@ -17,35 +17,30 @@ import weakref
 
 if TYPE_CHECKING:
     from finance_dev.accounts import Accounts
+    from finance_dev.alternativedata import AlternativeData
     from finance_dev.analytics import Analytics
     from finance_dev.calendar import Calendar
     from finance_dev.chart import Chart
     from finance_dev.company import Company
     from finance_dev.corporateactions import CorporateActions
     from finance_dev.economy import Economy
+    from finance_dev.estimates import Estimates
     from finance_dev.etf import Etf
-    from finance_dev.etfs import Etfs
     from finance_dev.filings import Filings
     from finance_dev.financials import Financials
     from finance_dev.indices import Indices
     from finance_dev.logos import Logos
     from finance_dev.market import Market
-    from finance_dev.marketdata import MarketData
     from finance_dev.news_sdk import NewsSDK
     from finance_dev.options import Options
     from finance_dev.orders import Orders
     from finance_dev.ownership import Ownership
-    from finance_dev.predictionmarketcategories import PredictionMarketCategories
-    from finance_dev.predictionorders import PredictionOrders
     from finance_dev.predictions import Predictions
     from finance_dev.signals import Signals
-    from finance_dev.stockalternative import StockAlternative
-    from finance_dev.stockalternatives import StockAlternatives
-    from finance_dev.stockestimates import StockEstimates
     from finance_dev.stocks import Stocks
     from finance_dev.technicalanalysis_sdk import TechnicalAnalysisSDK
     from finance_dev.users import Users
-    from finance_dev.watchlists import Watchlists
+    from finance_dev.watchlist_sdk import WatchlistSDK
 
 
 class FinanceDev(BaseSDK):
@@ -158,11 +153,10 @@ class FinanceDev(BaseSDK):
     calendar: "Calendar"
     chart: "Chart"
     company: "Company"
-    watchlists: "Watchlists"
+    watchlist: "WatchlistSDK"
     corporate_actions: "CorporateActions"
     economy: "Economy"
     market: "Market"
-    etfs: "Etfs"
     etf: "Etf"
     filings: "Filings"
     financials: "Financials"
@@ -170,17 +164,13 @@ class FinanceDev(BaseSDK):
     indices: "Indices"
     ownership: "Ownership"
     logos: "Logos"
-    market_data: "MarketData"
     news: "NewsSDK"
     options: "Options"
     orders: "Orders"
     predictions: "Predictions"
-    prediction_market_categories: "PredictionMarketCategories"
-    prediction_orders: "PredictionOrders"
     signals: "Signals"
-    stock_alternative: "StockAlternative"
-    stock_estimates: "StockEstimates"
-    stock_alternatives: "StockAlternatives"
+    alternative_data: "AlternativeData"
+    estimates: "Estimates"
     stocks: "Stocks"
     users: "Users"
     _sub_sdk_map = {
@@ -189,11 +179,10 @@ class FinanceDev(BaseSDK):
         "calendar": ("finance_dev.calendar", "Calendar"),
         "chart": ("finance_dev.chart", "Chart"),
         "company": ("finance_dev.company", "Company"),
-        "watchlists": ("finance_dev.watchlists", "Watchlists"),
+        "watchlist": ("finance_dev.watchlist_sdk", "WatchlistSDK"),
         "corporate_actions": ("finance_dev.corporateactions", "CorporateActions"),
         "economy": ("finance_dev.economy", "Economy"),
         "market": ("finance_dev.market", "Market"),
-        "etfs": ("finance_dev.etfs", "Etfs"),
         "etf": ("finance_dev.etf", "Etf"),
         "filings": ("finance_dev.filings", "Filings"),
         "financials": ("finance_dev.financials", "Financials"),
@@ -204,20 +193,13 @@ class FinanceDev(BaseSDK):
         "indices": ("finance_dev.indices", "Indices"),
         "ownership": ("finance_dev.ownership", "Ownership"),
         "logos": ("finance_dev.logos", "Logos"),
-        "market_data": ("finance_dev.marketdata", "MarketData"),
         "news": ("finance_dev.news_sdk", "NewsSDK"),
         "options": ("finance_dev.options", "Options"),
         "orders": ("finance_dev.orders", "Orders"),
         "predictions": ("finance_dev.predictions", "Predictions"),
-        "prediction_market_categories": (
-            "finance_dev.predictionmarketcategories",
-            "PredictionMarketCategories",
-        ),
-        "prediction_orders": ("finance_dev.predictionorders", "PredictionOrders"),
         "signals": ("finance_dev.signals", "Signals"),
-        "stock_alternative": ("finance_dev.stockalternative", "StockAlternative"),
-        "stock_estimates": ("finance_dev.stockestimates", "StockEstimates"),
-        "stock_alternatives": ("finance_dev.stockalternatives", "StockAlternatives"),
+        "alternative_data": ("finance_dev.alternativedata", "AlternativeData"),
+        "estimates": ("finance_dev.estimates", "Estimates"),
         "stocks": ("finance_dev.stocks", "Stocks"),
         "users": ("finance_dev.users", "Users"),
     }

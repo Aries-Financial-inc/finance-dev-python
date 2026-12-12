@@ -7,7 +7,7 @@
 * [get_conference_calls](#get_conference_calls) - Get Conference Calls
 * [get_earnings](#get_earnings) - Get Earnings Calendar
 * [get_economics](#get_economics) - Get Economics Calendar
-* [get_historical_data](#get_historical_data) - Get Historical Economic Data
+* [get_historical](#get_historical) - Get Historical Economic Data
 * [get_mergers_and_acquisitions](#get_mergers_and_acquisitions) - Get Mergers & Acquisitions
 
 ## get_conference_calls
@@ -185,7 +185,7 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
 
-## get_historical_data
+## get_historical
 
 Retrieve historical time series data for an economic indicator. Returns a direct array of data points (no wrapper). Path parameter **symbol** is the economic indicator symbol (e.g. USURTOT, UNITEDSTACONJOBCLA, UNITEDSTACONCRE). No query parameters.
 
@@ -203,7 +203,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.calendar.get_historical_data(symbol="USURTOT")
+    res = fd_client.calendar.get_historical(symbol="USURTOT")
 
     assert res.get_historical_data_response is not None
 

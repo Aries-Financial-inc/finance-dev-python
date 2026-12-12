@@ -97,7 +97,7 @@ def test_options_get_option_open_close_success():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.options.get_open_close_data(
+        res = fd_client.options.get_open_close(
             ticker="<value>", date_=date.fromisoformat("2024-10-03")
         )
         assert res.http_meta is not None
@@ -254,7 +254,7 @@ def test_options_get_option_contract_snapshot():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.options.get_snapshot(
+        res = fd_client.options.get_contract_snapshot(
             underlying_asset="AAPL", option_contract="O:AAPL260410C00110000"
         )
         assert res.http_meta is not None
@@ -345,7 +345,7 @@ def test_options_list_option_contracts_success():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.options.get_contracts(
+        res = fd_client.options.list_contracts(
             symbol="<value>", expiry_date=date.fromisoformat("2024-11-10")
         )
         assert res.http_meta is not None
@@ -384,7 +384,7 @@ def test_options_list_option_expiry_dates_success():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.options.get_expiry_dates(symbol="<value>")
+        res = fd_client.options.list_expiry_dates(symbol="<value>")
         assert res.http_meta is not None
         assert res.http_meta.response is not None
         assert res.http_meta.response.status_code == 200

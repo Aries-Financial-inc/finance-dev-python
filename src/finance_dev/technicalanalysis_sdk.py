@@ -352,7 +352,7 @@ class TechnicalAnalysisSDK(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    def get_pattern(
+    def get_patterns(
         self,
         *,
         symbol: str,
@@ -500,7 +500,7 @@ class TechnicalAnalysisSDK(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    async def get_pattern_async(
+    async def get_patterns_async(
         self,
         *,
         symbol: str,
@@ -944,7 +944,7 @@ class TechnicalAnalysisSDK(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    def get_technical_indicator(
+    def get_aggregate_indicators(
         self,
         *,
         symbol: str,
@@ -1092,7 +1092,7 @@ class TechnicalAnalysisSDK(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    async def get_technical_indicator_async(
+    async def get_aggregate_indicators_async(
         self,
         *,
         symbol: str,

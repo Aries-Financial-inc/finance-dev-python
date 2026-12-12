@@ -270,7 +270,7 @@ def test_chart_search_symbols_stock():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.chart.search_symbols(query="AAPL", limit=20)
+        res = fd_client.chart.search(query="AAPL", limit=20)
         assert res.http_meta is not None
         assert res.http_meta.response is not None
         assert res.http_meta.response.status_code == 200
@@ -294,7 +294,7 @@ def test_chart_search_symbols_option():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.chart.search_symbols(query=".AAPL", limit=20)
+        res = fd_client.chart.search(query=".AAPL", limit=20)
         assert res.http_meta is not None
         assert res.http_meta.response is not None
         assert res.http_meta.response.status_code == 200
@@ -318,7 +318,7 @@ def test_chart_search_symbols_stock_results():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.chart.search_symbols(query="<value>", limit=20)
+        res = fd_client.chart.search(query="<value>", limit=20)
         assert res.http_meta is not None
         assert res.http_meta.response is not None
         assert res.http_meta.response.status_code == 200
@@ -350,7 +350,7 @@ def test_chart_search_symbols_option_results():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.chart.search_symbols(query="<value>", limit=20)
+        res = fd_client.chart.search(query="<value>", limit=20)
         assert res.http_meta is not None
         assert res.http_meta.response is not None
         assert res.http_meta.response.status_code == 200
@@ -383,7 +383,7 @@ def test_chart_search_symbols():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.chart.search_symbols(query="Apple", limit=20)
+        res = fd_client.chart.search(query="Apple", limit=20)
         assert res.http_meta is not None
         assert res.http_meta.response is not None
         assert res.http_meta.response.status_code == 200
@@ -409,7 +409,7 @@ def test_chart_get_symbol_info():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.chart.get_symbols(symbol="AAPL")
+        res = fd_client.chart.get_symbol_info(symbol="AAPL")
         assert res.http_meta is not None
         assert res.http_meta.response is not None
         assert res.http_meta.response.status_code == 200

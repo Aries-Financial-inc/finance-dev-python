@@ -896,7 +896,7 @@ class Chart(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    def search_symbols(
+    def search(
         self,
         *,
         query: str,
@@ -1044,7 +1044,7 @@ class Chart(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    async def search_symbols_async(
+    async def search_async(
         self,
         *,
         query: str,
@@ -1192,7 +1192,7 @@ class Chart(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    def get_symbols(
+    def get_symbol_info(
         self,
         *,
         symbol: str,
@@ -1337,7 +1337,7 @@ class Chart(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    async def get_symbols_async(
+    async def get_symbol_info_async(
         self,
         *,
         symbol: str,

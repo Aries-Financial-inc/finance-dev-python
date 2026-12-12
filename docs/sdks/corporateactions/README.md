@@ -8,7 +8,7 @@
 * [get_ipo_calendar](#get_ipo_calendar) - Get IPO Calendar
 * [get_spinoffs](#get_spinoffs) - Get Corporate Spinoffs
 * [get_tender_offers](#get_tender_offers) - Get Tender Offers
-* [get_stock_split](#get_stock_split) - Get Stock Split History
+* [get_splits](#get_splits) - Get Stock Split History
 
 ## get_dividends
 
@@ -257,7 +257,7 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
 
-## get_stock_split
+## get_splits
 
 Retrieve historical stock split events including split ratios, execution dates, and pre/post-split price adjustments.
 
@@ -276,7 +276,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.corporate_actions.get_stock_split(ticker="AAPL", tickers_any_of="AAPL,TSLA,NVDA", ticker_from="A", ticker_after="A", ticker_to="Z", ticker_before="Z", execution_date=date.fromisoformat("2020-08-31"), execution_date_from=date.fromisoformat("2020-01-01"), execution_date_after=date.fromisoformat("2020-01-01"), execution_date_to=date.fromisoformat("2024-12-31"), execution_date_before=date.fromisoformat("2024-12-31"), adjustment_type=models.GetStockSplitsAdjustmentType.FORWARD_SPLIT, adjustment_types="forward_split,reverse_split", limit=100)
+    res = fd_client.corporate_actions.get_splits(ticker="AAPL", tickers_any_of="AAPL,TSLA,NVDA", ticker_from="A", ticker_after="A", ticker_to="Z", ticker_before="Z", execution_date=date.fromisoformat("2020-08-31"), execution_date_from=date.fromisoformat("2020-01-01"), execution_date_after=date.fromisoformat("2020-01-01"), execution_date_to=date.fromisoformat("2024-12-31"), execution_date_before=date.fromisoformat("2024-12-31"), adjustment_type=models.GetStockSplitsAdjustmentType.FORWARD_SPLIT, adjustment_types="forward_split,reverse_split", limit=100)
 
     while res is not None:
         # Handle items

@@ -20,7 +20,7 @@ def test_company_get_company_executives_default():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.company.get_executive(symbol="AAPL")
+        res = fd_client.company.get_executives(symbol="AAPL")
         assert res.http_meta is not None
         assert res.http_meta.response is not None
         assert res.http_meta.response.status_code == 200
@@ -54,7 +54,7 @@ def test_company_get_company_metrics_default():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.company.get_financial_metrics(
+        res = fd_client.company.get_metrics(
             symbol="AAPL", metric=models.GetCompanyMetricsMetric.ALL
         )
         assert res.http_meta is not None

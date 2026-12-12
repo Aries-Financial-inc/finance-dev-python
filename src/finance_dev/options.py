@@ -670,7 +670,7 @@ class Options(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    def get_open_close_data(
+    def get_open_close(
         self,
         *,
         ticker: str,
@@ -818,7 +818,7 @@ class Options(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    async def get_open_close_data_async(
+    async def get_open_close_async(
         self,
         *,
         ticker: str,
@@ -2136,7 +2136,7 @@ class Options(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    def get_snapshot(
+    def get_contract_snapshot(
         self,
         *,
         underlying_asset: str,
@@ -2284,7 +2284,7 @@ class Options(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    async def get_snapshot_async(
+    async def get_contract_snapshot_async(
         self,
         *,
         underlying_asset: str,
@@ -3142,7 +3142,7 @@ class Options(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    def get_contracts(
+    def list_contracts(
         self,
         *,
         symbol: str,
@@ -3290,7 +3290,7 @@ class Options(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    async def get_contracts_async(
+    async def list_contracts_async(
         self,
         *,
         symbol: str,
@@ -3438,7 +3438,7 @@ class Options(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    def get_expiry_dates(
+    def list_expiry_dates(
         self,
         *,
         symbol: str,
@@ -3583,7 +3583,7 @@ class Options(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    async def get_expiry_dates_async(
+    async def list_expiry_dates_async(
         self,
         *,
         symbol: str,

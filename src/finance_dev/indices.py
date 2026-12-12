@@ -661,7 +661,7 @@ class Indices(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    def get_by_group(
+    def list_by_group(
         self,
         *,
         index_group: str,
@@ -806,7 +806,7 @@ class Indices(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    async def get_by_group_async(
+    async def list_by_group_async(
         self,
         *,
         index_group: str,
