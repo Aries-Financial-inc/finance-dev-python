@@ -108,7 +108,7 @@ class Indices(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.indices.get_bar(identifier="SPX.IND_CBOM", end_time="12/22/2025 10:30 am", identifier_type=models.IndicesIdentifierType.SYMBOL, precision=models.GetIndexBarPrecision.MINUTES, period=1)\n\n    assert res.index_bar_response is not None\n\n    # Handle response\n    print(res.index_bar_response)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.indices.get_bar(identifier="SPX.IND_CBOM", end_time="12/22/2025 10:30 am", identifier_type=models.IndicesIdentifierType.SYMBOL, precision=models.BarPrecision.MINUTES, period=1)\n\n    assert res.index_bar_response is not None\n\n    # Handle response\n    print(res.index_bar_response)',
                         },
                         {
                             "label": "Typescript (SDK)",
@@ -269,7 +269,7 @@ class Indices(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.indices.get_bar(identifier="SPX.IND_CBOM", end_time="12/22/2025 10:30 am", identifier_type=models.IndicesIdentifierType.SYMBOL, precision=models.GetIndexBarPrecision.MINUTES, period=1)\n\n    assert res.index_bar_response is not None\n\n    # Handle response\n    print(res.index_bar_response)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.indices.get_bar(identifier="SPX.IND_CBOM", end_time="12/22/2025 10:30 am", identifier_type=models.IndicesIdentifierType.SYMBOL, precision=models.BarPrecision.MINUTES, period=1)\n\n    assert res.index_bar_response is not None\n\n    # Handle response\n    print(res.index_bar_response)',
                         },
                         {
                             "label": "Typescript (SDK)",
@@ -433,7 +433,7 @@ class Indices(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.indices.get_bars(identifier="SPX.IND_CBOM", start_time="12/22/2025 9:30 am", end_time="12/22/2025 4:00 pm", identifier_type=models.IndicesIdentifierType.SYMBOL, precision=models.GetIndexBarsPrecision.MINUTES)\n\n    assert res.index_bars_response is not None\n\n    # Handle response\n    print(res.index_bars_response)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.indices.get_bars(identifier="SPX.IND_CBOM", start_time="12/22/2025 9:30 am", end_time="12/22/2025 4:00 pm", identifier_type=models.IndicesIdentifierType.SYMBOL, precision=models.BarPrecision.MINUTES)\n\n    assert res.index_bars_response is not None\n\n    # Handle response\n    print(res.index_bars_response)',
                         },
                         {
                             "label": "Typescript (SDK)",
@@ -597,7 +597,7 @@ class Indices(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.indices.get_bars(identifier="SPX.IND_CBOM", start_time="12/22/2025 9:30 am", end_time="12/22/2025 4:00 pm", identifier_type=models.IndicesIdentifierType.SYMBOL, precision=models.GetIndexBarsPrecision.MINUTES)\n\n    assert res.index_bars_response is not None\n\n    # Handle response\n    print(res.index_bars_response)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.indices.get_bars(identifier="SPX.IND_CBOM", start_time="12/22/2025 9:30 am", end_time="12/22/2025 4:00 pm", identifier_type=models.IndicesIdentifierType.SYMBOL, precision=models.BarPrecision.MINUTES)\n\n    assert res.index_bars_response is not None\n\n    # Handle response\n    print(res.index_bars_response)',
                         },
                         {
                             "label": "Typescript (SDK)",
@@ -1055,7 +1055,7 @@ class Indices(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.indices.get_chart_bars(identifier="SPX.IND_CBOM", start_time="12/15/2025 9:00 am", end_time="12/15/2025 9:30 am", identifier_type=models.IndicesIdentifierType.SYMBOL, precision=models.GetIndexChartBarsPrecision.MINUTE, period=15, include_extended=False)\n\n    assert res.index_chart_bars_response is not None\n\n    # Handle response\n    print(res.index_chart_bars_response)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.indices.get_chart_bars(identifier="SPX.IND_CBOM", start_time="12/15/2025 9:00 am", end_time="12/15/2025 9:30 am", identifier_type=models.IndicesIdentifierType.SYMBOL, precision=models.Precision.MINUTE, period=15, include_extended=False)\n\n    assert res.index_chart_bars_response is not None\n\n    # Handle response\n    print(res.index_chart_bars_response)',
                         },
                         {
                             "label": "Typescript (SDK)",
@@ -1223,7 +1223,7 @@ class Indices(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.indices.get_chart_bars(identifier="SPX.IND_CBOM", start_time="12/15/2025 9:00 am", end_time="12/15/2025 9:30 am", identifier_type=models.IndicesIdentifierType.SYMBOL, precision=models.GetIndexChartBarsPrecision.MINUTE, period=15, include_extended=False)\n\n    assert res.index_chart_bars_response is not None\n\n    # Handle response\n    print(res.index_chart_bars_response)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.indices.get_chart_bars(identifier="SPX.IND_CBOM", start_time="12/15/2025 9:00 am", end_time="12/15/2025 9:30 am", identifier_type=models.IndicesIdentifierType.SYMBOL, precision=models.Precision.MINUTE, period=15, include_extended=False)\n\n    assert res.index_chart_bars_response is not None\n\n    # Handle response\n    print(res.index_chart_bars_response)',
                         },
                         {
                             "label": "Typescript (SDK)",

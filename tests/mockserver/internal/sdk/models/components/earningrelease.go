@@ -96,7 +96,7 @@ type EarningRelease struct {
 	Importance *int64 `json:"importance,omitempty"`
 	// Company logos for UI display
 	Logo *Logo `json:"logo,omitempty"`
-	// Market capitalization in millions. Calculated as: (1) cached value if available and > 0, or (2) lastPrice × sharesOutstanding. Only present if both inputs are available.
+	// Current market capitalization in millions of dollars, rounded to four decimal places. Uses the provided marketCap when available; otherwise falls back to sharesOutstanding × lastPrice. Omitted when neither source is available.
 	MarketCap optionalnullable.OptionalNullable[float64] `json:"marketCap,omitempty"`
 	// Company name
 	Name *string `json:"name,omitempty"`

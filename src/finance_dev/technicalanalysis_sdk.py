@@ -117,7 +117,7 @@ class TechnicalAnalysisSDK(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.technical_analysis.get_indicator(symbol="<value>", resolution=models.GetTechnicalIndicatorResolution.THIRTY, indicator=models.TechnicalIndicatorType.RSI, from_=714124, to=669868)\n\n    assert res.technical_indicator_response is not None\n\n    # Handle response\n    print(res.technical_indicator_response)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.technical_analysis.get_indicator(symbol="<value>", resolution=models.BarResolution.THIRTY, indicator=models.TechnicalIndicatorType.RSI, from_=714124, to=669868)\n\n    assert res.technical_indicator_response is not None\n\n    # Handle response\n    print(res.technical_indicator_response)',
                         },
                         {
                             "label": "Typescript (SDK)",
@@ -288,7 +288,7 @@ class TechnicalAnalysisSDK(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.technical_analysis.get_indicator(symbol="<value>", resolution=models.GetTechnicalIndicatorResolution.THIRTY, indicator=models.TechnicalIndicatorType.RSI, from_=714124, to=669868)\n\n    assert res.technical_indicator_response is not None\n\n    # Handle response\n    print(res.technical_indicator_response)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.technical_analysis.get_indicator(symbol="<value>", resolution=models.BarResolution.THIRTY, indicator=models.TechnicalIndicatorType.RSI, from_=714124, to=669868)\n\n    assert res.technical_indicator_response is not None\n\n    # Handle response\n    print(res.technical_indicator_response)',
                         },
                         {
                             "label": "Typescript (SDK)",
@@ -436,7 +436,7 @@ class TechnicalAnalysisSDK(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.technical_analysis.get_pattern(symbol="AAPL", resolution=models.GetTechnicalPatternsResolution.M)\n\n    assert res.technical_patterns_response is not None\n\n    # Handle response\n    print(res.technical_patterns_response)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.technical_analysis.get_pattern(symbol="AAPL", resolution=models.BarResolution.M)\n\n    assert res.technical_patterns_response is not None\n\n    # Handle response\n    print(res.technical_patterns_response)',
                         },
                         {
                             "label": "Typescript (SDK)",
@@ -584,7 +584,7 @@ class TechnicalAnalysisSDK(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.technical_analysis.get_pattern(symbol="AAPL", resolution=models.GetTechnicalPatternsResolution.M)\n\n    assert res.technical_patterns_response is not None\n\n    # Handle response\n    print(res.technical_patterns_response)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.technical_analysis.get_pattern(symbol="AAPL", resolution=models.BarResolution.M)\n\n    assert res.technical_patterns_response is not None\n\n    # Handle response\n    print(res.technical_patterns_response)',
                         },
                         {
                             "label": "Typescript (SDK)",
@@ -732,7 +732,7 @@ class TechnicalAnalysisSDK(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.technical_analysis.get_support_resistance(symbol="AAPL", resolution=models.GetSupportResistanceLevelsResolution.FIFTEEN)\n\n    assert res.support_resistance_levels_response is not None\n\n    # Handle response\n    print(res.support_resistance_levels_response)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.technical_analysis.get_support_resistance(symbol="AAPL", resolution=models.BarResolution.FIFTEEN)\n\n    assert res.support_resistance_levels_response is not None\n\n    # Handle response\n    print(res.support_resistance_levels_response)',
                         },
                         {
                             "label": "Typescript (SDK)",
@@ -880,7 +880,7 @@ class TechnicalAnalysisSDK(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.technical_analysis.get_support_resistance(symbol="AAPL", resolution=models.GetSupportResistanceLevelsResolution.FIFTEEN)\n\n    assert res.support_resistance_levels_response is not None\n\n    # Handle response\n    print(res.support_resistance_levels_response)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.technical_analysis.get_support_resistance(symbol="AAPL", resolution=models.BarResolution.FIFTEEN)\n\n    assert res.support_resistance_levels_response is not None\n\n    # Handle response\n    print(res.support_resistance_levels_response)',
                         },
                         {
                             "label": "Typescript (SDK)",
@@ -1028,7 +1028,7 @@ class TechnicalAnalysisSDK(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.technical_analysis.get_technical_indicator(symbol="AAPL", resolution=models.GetAggregateTechnicalIndicatorsResolution.D)\n\n    assert res.aggregate_technical_indicators_response is not None\n\n    # Handle response\n    print(res.aggregate_technical_indicators_response)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.technical_analysis.get_technical_indicator(symbol="AAPL", resolution=models.BarResolution.D)\n\n    assert res.aggregate_technical_indicators_response is not None\n\n    # Handle response\n    print(res.aggregate_technical_indicators_response)',
                         },
                         {
                             "label": "Typescript (SDK)",
@@ -1176,7 +1176,7 @@ class TechnicalAnalysisSDK(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.technical_analysis.get_technical_indicator(symbol="AAPL", resolution=models.GetAggregateTechnicalIndicatorsResolution.D)\n\n    assert res.aggregate_technical_indicators_response is not None\n\n    # Handle response\n    print(res.aggregate_technical_indicators_response)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.technical_analysis.get_technical_indicator(symbol="AAPL", resolution=models.BarResolution.D)\n\n    assert res.aggregate_technical_indicators_response is not None\n\n    # Handle response\n    print(res.aggregate_technical_indicators_response)',
                         },
                         {
                             "label": "Typescript (SDK)",

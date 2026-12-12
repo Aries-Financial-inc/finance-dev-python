@@ -33,7 +33,7 @@ class AdvancedOrderRole(str, Enum, metaclass=utils.OpenEnumMeta):
     CHILD = "CHILD"
 
 
-class AdvancedOrderType(str, Enum, metaclass=utils.OpenEnumMeta):
+class TradeOrderV2AdvancedOrderType(str, Enum, metaclass=utils.OpenEnumMeta):
     r"""Kind of advanced-order list the order was placed in.
     - `OCO` — One-cancels-other siblings.
     - `BRACKET` — Entry with a profit target and/or stop loss.
@@ -133,7 +133,7 @@ class TradeOrderV2TypedDict(TypedDict):
 
     Omitted for ordinary orders.
     """
-    advanced_order_type: NotRequired[AdvancedOrderType]
+    advanced_order_type: NotRequired[TradeOrderV2AdvancedOrderType]
     r"""Kind of advanced-order list the order was placed in.
     - `OCO` — One-cancels-other siblings.
     - `BRACKET` — Entry with a profit target and/or stop loss.
@@ -260,7 +260,8 @@ class TradeOrderV2(BaseModel):
     """
 
     advanced_order_type: Annotated[
-        Optional[AdvancedOrderType], pydantic.Field(alias="advancedOrderType")
+        Optional[TradeOrderV2AdvancedOrderType],
+        pydantic.Field(alias="advancedOrderType"),
     ] = None
     r"""Kind of advanced-order list the order was placed in.
     - `OCO` — One-cancels-other siblings.
@@ -418,7 +419,7 @@ class TradeOrderV2(BaseModel):
     def serialize_advanced_order_type(self, value):
         if isinstance(value, str):
             try:
-                return models.AdvancedOrderType(value)
+                return models.TradeOrderV2AdvancedOrderType(value)
             except ValueError:
                 return value
         return value

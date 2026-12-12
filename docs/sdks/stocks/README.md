@@ -35,10 +35,10 @@ with FinanceDev(
 
     res = fd_client.stocks.get_aggregates(ticker="AAPL", multiplier=1, timespan=models.Timespan.DAY, from_="2024-01-01", to="2024-01-31", adjusted=True, sort=models.SortOrderEnum.ASC, limit=1000)
 
-    assert res.stock_aggregates_response is not None
+    while res is not None:
+        # Handle items
 
-    # Handle response
-    print(res.stock_aggregates_response)
+        res = res.next()
 
 ```
 

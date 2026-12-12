@@ -163,6 +163,7 @@ func GeneratedHandlers(ctx context.Context, dir *logging.HTTPFileDirectory, rt *
 		NewGeneratedHandler(ctx, http.MethodPost, "/v1/config/watchlist", pathPostV1ConfigWatchlist(dir, rt)),
 		NewGeneratedHandler(ctx, http.MethodPost, "/v1/etb/search", pathPostV1EtbSearch(dir, rt)),
 		NewGeneratedHandler(ctx, http.MethodPost, "/v1/orders", pathPostV1Orders(dir, rt)),
+		NewGeneratedHandler(ctx, http.MethodPost, "/v1/orders/advanced", pathPostV1OrdersAdvanced(dir, rt)),
 		NewGeneratedHandler(ctx, http.MethodPost, "/v1/orders/cancel", pathPostV1OrdersCancel(dir, rt)),
 		NewGeneratedHandler(ctx, http.MethodPost, "/v1/orders/preview", pathPostV1OrdersPreview(dir, rt)),
 		NewGeneratedHandler(ctx, http.MethodPost, "/v1/orders/replace", pathPostV1OrdersReplace(dir, rt)),

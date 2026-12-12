@@ -26,9 +26,10 @@ class Stocks(BaseSDK):
         next: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
+        url_override: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.GetStockAggregatesResponse:
+    ) -> Optional[models.GetStockAggregatesResponse]:
         r"""Get Aggregate Bars
 
         Get aggregate bars for a stock over a time range with customizable time spans (second, minute, hour, day, week, month, quarter, year).
@@ -79,6 +80,7 @@ class Stocks(BaseSDK):
             path="/v1/stocks/aggs",
             base_url=base_url,
             url_variables=url_variables,
+            url_override=url_override,
             request=request,
             request_body_required=False,
             request_has_path_params=False,
@@ -117,12 +119,12 @@ class Stocks(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.stocks.get_aggregates(ticker="AAPL", multiplier=1, timespan=models.Timespan.DAY, from_="2024-01-01", to="2024-01-31", adjusted=True, limit=1000)\n\n    assert res.stock_aggregates_response is not None\n\n    # Handle response\n    print(res.stock_aggregates_response)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.stocks.get_aggregates(ticker="AAPL", multiplier=1, timespan=models.Timespan.DAY, from_="2024-01-01", to="2024-01-31", adjusted=True, sort=models.SortOrderEnum.ASC, limit=1000)\n\n    assert res.stock_aggregates_response is not None\n\n    # Handle response\n    print(res.stock_aggregates_response)',
                         },
                         {
                             "label": "Typescript (SDK)",
                             "lang": "typescript",
-                            "source": 'import { FinanceDev } from "@ariesdotcom/finance-dev";\n\nconst financeDev = new FinanceDev({\n  security: {\n    clientID: "<YOUR_CLIENT_ID_HERE>",\n    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",\n  },\n});\n\nasync function run() {\n  const result = await financeDev.stocks.getAggregates({\n    ticker: "AAPL",\n    multiplier: 1,\n    timespan: "day",\n    from: "2024-01-01",\n    to: "2024-01-31",\n    adjusted: true,\n    limit: 1000,\n  });\n\n  console.log(result);\n}\n\nrun();',
+                            "source": 'import { FinanceDev } from "@ariesdotcom/finance-dev";\n\nconst financeDev = new FinanceDev({\n  security: {\n    clientID: "<YOUR_CLIENT_ID_HERE>",\n    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",\n  },\n});\n\nasync function run() {\n  const result = await financeDev.stocks.getAggregates({\n    ticker: "AAPL",\n    multiplier: 1,\n    timespan: "day",\n    from: "2024-01-01",\n    to: "2024-01-31",\n    adjusted: true,\n    sort: "asc",\n    limit: 1000,\n  });\n\n  console.log(result);\n}\n\nrun();',
                         },
                     ]
                 },
@@ -132,6 +134,37 @@ class Stocks(BaseSDK):
             retry_config=retry_config,
         )
 
+        def next_func() -> Optional[models.GetStockAggregatesResponse]:
+            body = utils.unmarshal_json(http_res.text, Union[Dict[Any, Any], List[Any]])
+            next_url_match = JSONPath("$.nextUrl").parse(body)
+            if len(next_url_match) == 0:
+                return None
+
+            next_url = next_url_match[0]
+            if not next_url:
+                return None
+
+            if next_url[0] == "/":
+                url = self._get_url(base_url, url_variables)
+                next_url = url + next_url
+
+            return self.get_aggregates(
+                ticker=ticker,
+                multiplier=multiplier,
+                timespan=timespan,
+                from_=from_,
+                to=to,
+                adjusted=adjusted,
+                sort=sort,
+                limit=limit,
+                next=next,
+                retries=retries,
+                server_url=server_url,
+                timeout_ms=timeout_ms,
+                http_headers=http_headers,
+                url_override=next_url,
+            )
+
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return models.GetStockAggregatesResponse(
@@ -139,6 +172,7 @@ class Stocks(BaseSDK):
                     Optional[models.StockAggregatesResponse], http_res
                 ),
                 http_meta=models.HTTPMetadata(request=req, response=http_res),
+                next=next_func,
             )
         if utils.match_response(http_res, "400", "application/json"):
             response_data = unmarshal_json_response(errors.BadRequestUnion, http_res)
@@ -195,9 +229,10 @@ class Stocks(BaseSDK):
         next: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
+        url_override: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.GetStockAggregatesResponse:
+    ) -> Optional[models.GetStockAggregatesResponse]:
         r"""Get Aggregate Bars
 
         Get aggregate bars for a stock over a time range with customizable time spans (second, minute, hour, day, week, month, quarter, year).
@@ -248,6 +283,7 @@ class Stocks(BaseSDK):
             path="/v1/stocks/aggs",
             base_url=base_url,
             url_variables=url_variables,
+            url_override=url_override,
             request=request,
             request_body_required=False,
             request_has_path_params=False,
@@ -286,12 +322,12 @@ class Stocks(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.stocks.get_aggregates(ticker="AAPL", multiplier=1, timespan=models.Timespan.DAY, from_="2024-01-01", to="2024-01-31", adjusted=True, limit=1000)\n\n    assert res.stock_aggregates_response is not None\n\n    # Handle response\n    print(res.stock_aggregates_response)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.stocks.get_aggregates(ticker="AAPL", multiplier=1, timespan=models.Timespan.DAY, from_="2024-01-01", to="2024-01-31", adjusted=True, sort=models.SortOrderEnum.ASC, limit=1000)\n\n    assert res.stock_aggregates_response is not None\n\n    # Handle response\n    print(res.stock_aggregates_response)',
                         },
                         {
                             "label": "Typescript (SDK)",
                             "lang": "typescript",
-                            "source": 'import { FinanceDev } from "@ariesdotcom/finance-dev";\n\nconst financeDev = new FinanceDev({\n  security: {\n    clientID: "<YOUR_CLIENT_ID_HERE>",\n    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",\n  },\n});\n\nasync function run() {\n  const result = await financeDev.stocks.getAggregates({\n    ticker: "AAPL",\n    multiplier: 1,\n    timespan: "day",\n    from: "2024-01-01",\n    to: "2024-01-31",\n    adjusted: true,\n    limit: 1000,\n  });\n\n  console.log(result);\n}\n\nrun();',
+                            "source": 'import { FinanceDev } from "@ariesdotcom/finance-dev";\n\nconst financeDev = new FinanceDev({\n  security: {\n    clientID: "<YOUR_CLIENT_ID_HERE>",\n    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",\n  },\n});\n\nasync function run() {\n  const result = await financeDev.stocks.getAggregates({\n    ticker: "AAPL",\n    multiplier: 1,\n    timespan: "day",\n    from: "2024-01-01",\n    to: "2024-01-31",\n    adjusted: true,\n    sort: "asc",\n    limit: 1000,\n  });\n\n  console.log(result);\n}\n\nrun();',
                         },
                     ]
                 },
@@ -301,6 +337,37 @@ class Stocks(BaseSDK):
             retry_config=retry_config,
         )
 
+        def next_func() -> Optional[models.GetStockAggregatesResponse]:
+            body = utils.unmarshal_json(http_res.text, Union[Dict[Any, Any], List[Any]])
+            next_url_match = JSONPath("$.nextUrl").parse(body)
+            if len(next_url_match) == 0:
+                return None
+
+            next_url = next_url_match[0]
+            if not next_url:
+                return None
+
+            if next_url[0] == "/":
+                url = self._get_url(base_url, url_variables)
+                next_url = url + next_url
+
+            return self.get_aggregates(
+                ticker=ticker,
+                multiplier=multiplier,
+                timespan=timespan,
+                from_=from_,
+                to=to,
+                adjusted=adjusted,
+                sort=sort,
+                limit=limit,
+                next=next,
+                retries=retries,
+                server_url=server_url,
+                timeout_ms=timeout_ms,
+                http_headers=http_headers,
+                url_override=next_url,
+            )
+
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return models.GetStockAggregatesResponse(
@@ -308,6 +375,7 @@ class Stocks(BaseSDK):
                     Optional[models.StockAggregatesResponse], http_res
                 ),
                 http_meta=models.HTTPMetadata(request=req, response=http_res),
+                next=next_func,
             )
         if utils.match_response(http_res, "400", "application/json"):
             response_data = unmarshal_json_response(errors.BadRequestUnion, http_res)

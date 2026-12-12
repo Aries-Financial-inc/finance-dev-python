@@ -105,12 +105,12 @@ class Options(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.options.get_activity()\n\n    while res is not None:\n        # Handle items\n\n        res = res.next()',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.options.get_activity(page=0, page_size=100)\n\n    while res is not None:\n        # Handle items\n\n        res = res.next()',
                         },
                         {
                             "label": "Typescript (SDK)",
                             "lang": "typescript",
-                            "source": 'import { FinanceDev } from "@ariesdotcom/finance-dev";\n\nconst financeDev = new FinanceDev({\n  security: {\n    clientID: "<YOUR_CLIENT_ID_HERE>",\n    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",\n  },\n});\n\nasync function run() {\n  const result = await financeDev.options.getActivity();\n\n  for await (const page of result) {\n    console.log(page);\n  }\n}\n\nrun();',
+                            "source": 'import { FinanceDev } from "@ariesdotcom/finance-dev";\n\nconst financeDev = new FinanceDev({\n  security: {\n    clientID: "<YOUR_CLIENT_ID_HERE>",\n    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",\n  },\n});\n\nasync function run() {\n  const result = await financeDev.options.getActivity({});\n\n  for await (const page of result) {\n    console.log(page);\n  }\n}\n\nrun();',
                         },
                     ]
                 },
@@ -289,12 +289,12 @@ class Options(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.options.get_activity()\n\n    while res is not None:\n        # Handle items\n\n        res = res.next()',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.options.get_activity(page=0, page_size=100)\n\n    while res is not None:\n        # Handle items\n\n        res = res.next()',
                         },
                         {
                             "label": "Typescript (SDK)",
                             "lang": "typescript",
-                            "source": 'import { FinanceDev } from "@ariesdotcom/finance-dev";\n\nconst financeDev = new FinanceDev({\n  security: {\n    clientID: "<YOUR_CLIENT_ID_HERE>",\n    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",\n  },\n});\n\nasync function run() {\n  const result = await financeDev.options.getActivity();\n\n  for await (const page of result) {\n    console.log(page);\n  }\n}\n\nrun();',
+                            "source": 'import { FinanceDev } from "@ariesdotcom/finance-dev";\n\nconst financeDev = new FinanceDev({\n  security: {\n    clientID: "<YOUR_CLIENT_ID_HERE>",\n    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",\n  },\n});\n\nasync function run() {\n  const result = await financeDev.options.getActivity({});\n\n  for await (const page of result) {\n    console.log(page);\n  }\n}\n\nrun();',
                         },
                     ]
                 },
@@ -1800,7 +1800,7 @@ class Options(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from datetime import date\nfrom finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.options.get_option_chain_snapshot(underlying_asset="AAPL", strike_price="190", expiration_date=date.fromisoformat("2024-01-19"), contract_type="call", order=models.GetOptionChainSnapshotOrder.ASC, limit=50)\n\n    while res is not None:\n        # Handle items\n\n        res = res.next()',
+                            "source": 'from datetime import date\nfrom finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.options.get_chain_snapshot(underlying_asset="AAPL", strike_price="190", expiration_date=date.fromisoformat("2024-01-19"), contract_type="call", order=models.GetOptionChainSnapshotOrder.ASC, limit=50)\n\n    while res is not None:\n        # Handle items\n\n        res = res.next()',
                         },
                         {
                             "label": "Typescript (SDK)",
@@ -2033,7 +2033,7 @@ class Options(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from datetime import date\nfrom finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.options.get_option_chain_snapshot(underlying_asset="AAPL", strike_price="190", expiration_date=date.fromisoformat("2024-01-19"), contract_type="call", order=models.GetOptionChainSnapshotOrder.ASC, limit=50)\n\n    while res is not None:\n        # Handle items\n\n        res = res.next()',
+                            "source": 'from datetime import date\nfrom finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.options.get_chain_snapshot(underlying_asset="AAPL", strike_price="190", expiration_date=date.fromisoformat("2024-01-19"), contract_type="call", order=models.GetOptionChainSnapshotOrder.ASC, limit=50)\n\n    while res is not None:\n        # Handle items\n\n        res = res.next()',
                         },
                         {
                             "label": "Typescript (SDK)",
@@ -2136,7 +2136,7 @@ class Options(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    def get_snapshot(
+    def get_contract_snapshot(
         self,
         *,
         underlying_asset: str,
@@ -2220,7 +2220,7 @@ class Options(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.options.get_option_contract_snapshot(underlying_asset="AAPL", option_contract="O:AAPL260410C00110000")\n\n    assert res.option_contract_snapshot_response is not None\n\n    # Handle response\n    print(res.option_contract_snapshot_response)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.options.get_snapshot(underlying_asset="AAPL", option_contract="O:AAPL260410C00110000")\n\n    assert res.option_contract_snapshot_response is not None\n\n    # Handle response\n    print(res.option_contract_snapshot_response)',
                         },
                         {
                             "label": "Typescript (SDK)",
@@ -2284,7 +2284,7 @@ class Options(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    async def get_snapshot_async(
+    async def get_contract_snapshot_async(
         self,
         *,
         underlying_asset: str,
@@ -2368,7 +2368,7 @@ class Options(BaseSDK):
                         {
                             "label": "Python (SDK)",
                             "lang": "python",
-                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.options.get_option_contract_snapshot(underlying_asset="AAPL", option_contract="O:AAPL260410C00110000")\n\n    assert res.option_contract_snapshot_response is not None\n\n    # Handle response\n    print(res.option_contract_snapshot_response)',
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.options.get_snapshot(underlying_asset="AAPL", option_contract="O:AAPL260410C00110000")\n\n    assert res.option_contract_snapshot_response is not None\n\n    # Handle response\n    print(res.option_contract_snapshot_response)',
                         },
                         {
                             "label": "Typescript (SDK)",

@@ -7,8 +7,12 @@ package components
 type QuoteValues struct {
 	// Lowest price sellers are currently willing to accept. Buyers usually compare their limit price to the ask.
 	Ask *float64 `json:"ask,omitempty"`
+	// Number of shares (contracts for options) offered at the ask. Omitted when the provider reports none, for example for indices.
+	AskSize *int64 `json:"ask_size,omitempty"`
 	// Highest price buyers are currently offering. Sellers usually compare their limit price to the bid.
 	Bid *float64 `json:"bid,omitempty"`
+	// Number of shares (contracts for options) wanted at the bid. Omitted when the provider reports none, for example for indices.
+	BidSize *int64 `json:"bid_size,omitempty"`
 	// Dollar price change from the previous close. Use this for quote tiles and daily move displays.
 	Ch *float64 `json:"ch,omitempty"`
 	// Percent change from the previous close. Use this to show the daily move as a percentage.
@@ -40,11 +44,25 @@ func (o *QuoteValues) GetAsk() *float64 {
 	return o.Ask
 }
 
+func (o *QuoteValues) GetAskSize() *int64 {
+	if o == nil {
+		return nil
+	}
+	return o.AskSize
+}
+
 func (o *QuoteValues) GetBid() *float64 {
 	if o == nil {
 		return nil
 	}
 	return o.Bid
+}
+
+func (o *QuoteValues) GetBidSize() *int64 {
+	if o == nil {
+		return nil
+	}
+	return o.BidSize
 }
 
 func (o *QuoteValues) GetCh() *float64 {

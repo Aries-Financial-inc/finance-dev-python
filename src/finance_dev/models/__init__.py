@@ -13,6 +13,17 @@ if TYPE_CHECKING:
         AccountPositionSecurityType,
         AccountPositionTypedDict,
     )
+    from .advancedorder import (
+        AdvancedOrder,
+        AdvancedOrderPositionEffect,
+        AdvancedOrderPutCall,
+        AdvancedOrderSecurityType,
+        AdvancedOrderSide,
+        AdvancedOrderTimeInForce,
+        AdvancedOrderType,
+        AdvancedOrderTypedDict,
+    )
+    from .advancedordresult import AdvancedOrdResult, AdvancedOrdResultTypedDict
     from .aggregatetechnicalindicatorsresponse import (
         AggregateTechnicalIndicatorsResponse,
         AggregateTechnicalIndicatorsResponseData,
@@ -60,6 +71,7 @@ if TYPE_CHECKING:
         Series,
         SeriesTypedDict,
     )
+    from .bracketpayload import BracketPayload, BracketPayloadTypedDict
     from .bullbearanalysisresponse import (
         BullBearAnalysisResponse,
         BullBearAnalysisResponseSecurity,
@@ -1342,6 +1354,7 @@ if TYPE_CHECKING:
         SentimentTypedDict,
     )
     from .newstypeenum import NewsTypeEnum
+    from .ocopayload import OCOPayload, OCOPayloadTypedDict
     from .optionchainsnapshotresponse import (
         OptionChainSnapshotResponse,
         OptionChainSnapshotResponseTypedDict,
@@ -1448,11 +1461,28 @@ if TYPE_CHECKING:
         OrdLegTypedDict,
     )
     from .ordresponse import OrdResponse, OrdResponseStatus, OrdResponseTypedDict
+    from .otocopayload import OTOCOPayload, OTOCOPayloadTypedDict
+    from .otopayload import OTOPayload, OTOPayloadTypedDict
     from .ownershipdataresponse import (
         OwnershipDataResponse,
         OwnershipDataResponseTypedDict,
     )
     from .ownershiprecord import OwnershipRecord, OwnershipRecordTypedDict
+    from .placeadvancedorderop import (
+        PlaceAdvancedOrderResponse,
+        PlaceAdvancedOrderResponseTypedDict,
+    )
+    from .placeadvancedordrequest import (
+        Payload,
+        PayloadTypedDict,
+        PlaceAdvancedOrdRequest,
+        PlaceAdvancedOrdRequestType,
+        PlaceAdvancedOrdRequestTypedDict,
+    )
+    from .placeadvancedordresponse import (
+        PlaceAdvancedOrdResponse,
+        PlaceAdvancedOrdResponseTypedDict,
+    )
     from .placeorderop import PlaceOrderResponse, PlaceOrderResponseTypedDict
     from .placeordrequest_union import (
         PlaceOrdRequest1,
@@ -1923,11 +1953,11 @@ if TYPE_CHECKING:
     )
     from .tradeorderv2 import (
         AdvancedOrderRole,
-        AdvancedOrderType,
         Category,
         ExDestination,
         OrdStatus,
         TradeOrderV2,
+        TradeOrderV2AdvancedOrderType,
         TradeOrderV2SecurityType,
         TradeOrderV2TypedDict,
     )
@@ -2016,8 +2046,17 @@ __all__ = [
     "Activity",
     "ActivityTypedDict",
     "AdjustmentType",
+    "AdvancedOrdResult",
+    "AdvancedOrdResultTypedDict",
+    "AdvancedOrder",
+    "AdvancedOrderPositionEffect",
+    "AdvancedOrderPutCall",
     "AdvancedOrderRole",
+    "AdvancedOrderSecurityType",
+    "AdvancedOrderSide",
+    "AdvancedOrderTimeInForce",
     "AdvancedOrderType",
+    "AdvancedOrderTypedDict",
     "AggregateTechnicalIndicatorsResponse",
     "AggregateTechnicalIndicatorsResponseData",
     "AggregateTechnicalIndicatorsResponseDataTypedDict",
@@ -2047,6 +2086,8 @@ __all__ = [
     "BarResolution",
     "BasicFinancials",
     "BasicFinancialsTypedDict",
+    "BracketPayload",
+    "BracketPayloadTypedDict",
     "BullBearAnalysisResponse",
     "BullBearAnalysisResponseSecurity",
     "BullBearAnalysisResponseSecurityTypedDict",
@@ -2962,6 +3003,12 @@ __all__ = [
     "NewsSentimentResponseTypedDict",
     "NewsTypeEnum",
     "NewsTypedDict",
+    "OCOPayload",
+    "OCOPayloadTypedDict",
+    "OTOCOPayload",
+    "OTOCOPayloadTypedDict",
+    "OTOPayload",
+    "OTOPayloadTypedDict",
     "OptionChainSnapshotResponse",
     "OptionChainSnapshotResponseTypedDict",
     "OptionContractSnapshotResponse",
@@ -3036,7 +3083,16 @@ __all__ = [
     "ParticipantTypedDict",
     "PartyMarket",
     "PartyMarketTypedDict",
+    "Payload",
+    "PayloadTypedDict",
     "PendingAction",
+    "PlaceAdvancedOrdRequest",
+    "PlaceAdvancedOrdRequestType",
+    "PlaceAdvancedOrdRequestTypedDict",
+    "PlaceAdvancedOrdResponse",
+    "PlaceAdvancedOrdResponseTypedDict",
+    "PlaceAdvancedOrderResponse",
+    "PlaceAdvancedOrderResponseTypedDict",
     "PlaceOrdRequest1",
     "PlaceOrdRequest1TypedDict",
     "PlaceOrdRequest2",
@@ -3392,6 +3448,7 @@ __all__ = [
     "TradeOrderLegV2Side",
     "TradeOrderLegV2TypedDict",
     "TradeOrderV2",
+    "TradeOrderV2AdvancedOrderType",
     "TradeOrderV2SecurityType",
     "TradeOrderV2TypedDict",
     "TranscriptResponse",
@@ -3459,6 +3516,16 @@ _dynamic_imports: dict[str, str] = {
     "AccountPosition": ".accountposition",
     "AccountPositionSecurityType": ".accountposition",
     "AccountPositionTypedDict": ".accountposition",
+    "AdvancedOrder": ".advancedorder",
+    "AdvancedOrderPositionEffect": ".advancedorder",
+    "AdvancedOrderPutCall": ".advancedorder",
+    "AdvancedOrderSecurityType": ".advancedorder",
+    "AdvancedOrderSide": ".advancedorder",
+    "AdvancedOrderTimeInForce": ".advancedorder",
+    "AdvancedOrderType": ".advancedorder",
+    "AdvancedOrderTypedDict": ".advancedorder",
+    "AdvancedOrdResult": ".advancedordresult",
+    "AdvancedOrdResultTypedDict": ".advancedordresult",
     "AggregateTechnicalIndicatorsResponse": ".aggregatetechnicalindicatorsresponse",
     "AggregateTechnicalIndicatorsResponseData": ".aggregatetechnicalindicatorsresponse",
     "AggregateTechnicalIndicatorsResponseDataTypedDict": ".aggregatetechnicalindicatorsresponse",
@@ -3496,6 +3563,8 @@ _dynamic_imports: dict[str, str] = {
     "Metric2TypedDict": ".basicfinancials",
     "Series": ".basicfinancials",
     "SeriesTypedDict": ".basicfinancials",
+    "BracketPayload": ".bracketpayload",
+    "BracketPayloadTypedDict": ".bracketpayload",
     "BullBearAnalysisResponse": ".bullbearanalysisresponse",
     "BullBearAnalysisResponseSecurity": ".bullbearanalysisresponse",
     "BullBearAnalysisResponseSecurityTypedDict": ".bullbearanalysisresponse",
@@ -4396,6 +4465,8 @@ _dynamic_imports: dict[str, str] = {
     "Sentiment": ".newssentimentresponse",
     "SentimentTypedDict": ".newssentimentresponse",
     "NewsTypeEnum": ".newstypeenum",
+    "OCOPayload": ".ocopayload",
+    "OCOPayloadTypedDict": ".ocopayload",
     "OptionChainSnapshotResponse": ".optionchainsnapshotresponse",
     "OptionChainSnapshotResponseTypedDict": ".optionchainsnapshotresponse",
     "OptionContractSnapshotResponse": ".optioncontractsnapshotresponse",
@@ -4463,10 +4534,23 @@ _dynamic_imports: dict[str, str] = {
     "OrdResponse": ".ordresponse",
     "OrdResponseStatus": ".ordresponse",
     "OrdResponseTypedDict": ".ordresponse",
+    "OTOCOPayload": ".otocopayload",
+    "OTOCOPayloadTypedDict": ".otocopayload",
+    "OTOPayload": ".otopayload",
+    "OTOPayloadTypedDict": ".otopayload",
     "OwnershipDataResponse": ".ownershipdataresponse",
     "OwnershipDataResponseTypedDict": ".ownershipdataresponse",
     "OwnershipRecord": ".ownershiprecord",
     "OwnershipRecordTypedDict": ".ownershiprecord",
+    "PlaceAdvancedOrderResponse": ".placeadvancedorderop",
+    "PlaceAdvancedOrderResponseTypedDict": ".placeadvancedorderop",
+    "Payload": ".placeadvancedordrequest",
+    "PayloadTypedDict": ".placeadvancedordrequest",
+    "PlaceAdvancedOrdRequest": ".placeadvancedordrequest",
+    "PlaceAdvancedOrdRequestType": ".placeadvancedordrequest",
+    "PlaceAdvancedOrdRequestTypedDict": ".placeadvancedordrequest",
+    "PlaceAdvancedOrdResponse": ".placeadvancedordresponse",
+    "PlaceAdvancedOrdResponseTypedDict": ".placeadvancedordresponse",
     "PlaceOrderResponse": ".placeorderop",
     "PlaceOrderResponseTypedDict": ".placeorderop",
     "PlaceOrdRequest1": ".placeordrequest_union",
@@ -4831,11 +4915,11 @@ _dynamic_imports: dict[str, str] = {
     "TradeOrderLegV2Side": ".tradeorderlegv2",
     "TradeOrderLegV2TypedDict": ".tradeorderlegv2",
     "AdvancedOrderRole": ".tradeorderv2",
-    "AdvancedOrderType": ".tradeorderv2",
     "Category": ".tradeorderv2",
     "ExDestination": ".tradeorderv2",
     "OrdStatus": ".tradeorderv2",
     "TradeOrderV2": ".tradeorderv2",
+    "TradeOrderV2AdvancedOrderType": ".tradeorderv2",
     "TradeOrderV2SecurityType": ".tradeorderv2",
     "TradeOrderV2TypedDict": ".tradeorderv2",
     "Participant": ".transcriptresponse",

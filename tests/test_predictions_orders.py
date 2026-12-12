@@ -7,6 +7,205 @@ import os
 from tests.test_client import create_test_http_client
 
 
+def test_predictions_orders_list_prediction_orders():
+    test_http_client = create_test_http_client("listPredictionOrders")
+
+    with FinanceDev(
+        server_url=os.getenv("TEST_SERVER_URL", "http://localhost:18080"),
+        client=test_http_client,
+        security=models.Security(
+            client_id="<YOUR_CLIENT_ID_HERE>",
+            client_secret="<YOUR_CLIENT_SECRET_HERE>",
+            token_url="/_mockserver/oauth2/token",
+        ),
+    ) as fd_client:
+        assert fd_client is not None
+
+        res = fd_client.predictions.orders.list(
+            account_id="ACCOUNT-0001", status="open", limit=50
+        )
+        assert res.http_meta is not None
+        assert res.http_meta.response is not None
+        assert res.http_meta.response.status_code == 200
+        assert res.object is not None
+        assert res.object == models.ListPredictionOrdersResponseBody(
+            data=models.PredOrdersOrderPage(
+                orders=[
+                    models.PredOrdersOrder(
+                        account_id="ACCOUNT-0001",
+                        avg_px="0",
+                        client_order_ref="7d1c8e0a-4b8f-4e3a-9f43-2a6b1d0c9e11",
+                        contract=models.Contract(
+                            description="Shelley Moore Capito",
+                            event_display_name="West Virginia Senate General Election November 3 2026",
+                            event_id="AXXWV_110326",
+                            question="Will Shelley Moore Capito win the West Virginia general election for US Senate in 2026?",
+                            settlement_value="1",
+                            state=models.ContractState.SETTLED,
+                        ),
+                        created_at=parse_datetime("2026-02-03T23:48:41.308Z"),
+                        cum_qty="0",
+                        leaves_qty="10",
+                        order_id="0b9f3c2e-5d6a-4f1b-8e7c-9a0d1e2f3a4b",
+                        order_type="limit",
+                        outcome=models.PredOrdersOrderOutcome.YES,
+                        price="0.54",
+                        quantity="10",
+                        side="buy",
+                        state=models.State.PENDING_NEW,
+                        stop_px="0.50",
+                        symbol="HORC_1126_Republican",
+                        time_in_force="day",
+                        updated_at=parse_datetime("2026-12-06T13:43:49.554Z"),
+                        working_price="0.54",
+                        working_quantity="10",
+                    ),
+                ],
+            ),
+            success=True,
+        )
+
+
+def test_predictions_orders_place_prediction_order():
+    test_http_client = create_test_http_client("placePredictionOrder")
+
+    with FinanceDev(
+        server_url=os.getenv("TEST_SERVER_URL", "http://localhost:18080"),
+        client=test_http_client,
+        security=models.Security(
+            client_id="<YOUR_CLIENT_ID_HERE>",
+            client_secret="<YOUR_CLIENT_SECRET_HERE>",
+            token_url="/_mockserver/oauth2/token",
+        ),
+    ) as fd_client:
+        assert fd_client is not None
+
+        res = fd_client.predictions.orders.place(
+            account_id="ACCOUNT-0001",
+            order_type=models.OrderType.LIMIT,
+            outcome=models.PredOrdersPlaceOrderRequestOutcome.YES,
+            quantity="10",
+            side=models.PredOrdersPlaceOrderRequestSide.BUY,
+            symbol="HORC_1126_Republican",
+            time_in_force=models.PredOrdersPlaceOrderRequestTimeInForce.DAY,
+            idempotency_key="7d1c8e0a-4b8f-4e3a-9f43-2a6b1d0c9e11",
+            client_order_ref="7d1c8e0a-4b8f-4e3a-9f43-2a6b1d0c9e11",
+            price="0.54",
+            stop_px="0.50",
+        )
+        assert res.http_meta is not None
+        assert res.http_meta.response is not None
+        assert res.http_meta.response.status_code == 202
+        assert res.object is not None
+        assert res.object == models.PlacePredictionOrderResponseBody(
+            data=models.PredOrdersOrder(
+                account_id="ACCOUNT-0001",
+                avg_px="0",
+                client_order_ref="7d1c8e0a-4b8f-4e3a-9f43-2a6b1d0c9e11",
+                contract=models.Contract(
+                    description="Shelley Moore Capito",
+                    event_display_name="West Virginia Senate General Election November 3 2026",
+                    event_id="AXXWV_110326",
+                    question="Will Shelley Moore Capito win the West Virginia general election for US Senate in 2026?",
+                    settlement_value="1",
+                    state=models.ContractState.DELETED,
+                ),
+                created_at=parse_datetime("2024-06-25T22:58:46.837Z"),
+                cum_qty="0",
+                leaves_qty="10",
+                order_id="0b9f3c2e-5d6a-4f1b-8e7c-9a0d1e2f3a4b",
+                order_type="limit",
+                outcome=models.PredOrdersOrderOutcome.YES,
+                price="0.54",
+                quantity="10",
+                side="buy",
+                state=models.State.PENDING_NEW,
+                stop_px="0.50",
+                symbol="HORC_1126_Republican",
+                time_in_force="day",
+                updated_at=parse_datetime("2026-12-13T22:29:12.787Z"),
+                working_price="0.54",
+                working_quantity="10",
+            ),
+            success=True,
+        )
+
+
+def test_predictions_orders_get_prediction_order():
+    test_http_client = create_test_http_client("getPredictionOrder")
+
+    with FinanceDev(
+        server_url=os.getenv("TEST_SERVER_URL", "http://localhost:18080"),
+        client=test_http_client,
+        security=models.Security(
+            client_id="<YOUR_CLIENT_ID_HERE>",
+            client_secret="<YOUR_CLIENT_SECRET_HERE>",
+            token_url="/_mockserver/oauth2/token",
+        ),
+    ) as fd_client:
+        assert fd_client is not None
+
+        res = fd_client.predictions.orders.get_order(
+            order_id="3e3ab03f-d246-4072-b29f-8558498115de", account_id="ACCOUNT-0001"
+        )
+        assert res.http_meta is not None
+        assert res.http_meta.response is not None
+        assert res.http_meta.response.status_code == 200
+        assert res.object is not None
+        assert res.object == models.GetPredictionOrderResponseBody(
+            data=models.PredOrdersOrderDetail(
+                events=[
+                    models.PredOrdersOrderEvent(
+                        kind="cancel_requested",
+                    ),
+                ],
+                order=models.PredOrdersOrder(
+                    account_id="ACCOUNT-0001",
+                    avg_px="0",
+                    client_order_ref="7d1c8e0a-4b8f-4e3a-9f43-2a6b1d0c9e11",
+                    contract=models.Contract(
+                        description="Shelley Moore Capito",
+                        event_display_name="West Virginia Senate General Election November 3 2026",
+                        event_id="AXXWV_110326",
+                        question="Will Shelley Moore Capito win the West Virginia general election for US Senate in 2026?",
+                        settlement_value="1",
+                        state=models.ContractState.CLOSED,
+                    ),
+                    created_at=parse_datetime("2024-05-18T17:00:40.400Z"),
+                    cum_qty="0",
+                    leaves_qty="10",
+                    order_id="0b9f3c2e-5d6a-4f1b-8e7c-9a0d1e2f3a4b",
+                    order_type="limit",
+                    outcome=models.PredOrdersOrderOutcome.YES,
+                    price="0.54",
+                    quantity="10",
+                    side="buy",
+                    state=models.State.PENDING_NEW,
+                    stop_px="0.50",
+                    symbol="HORC_1126_Republican",
+                    time_in_force="day",
+                    updated_at=parse_datetime("2026-06-01T14:19:20.151Z"),
+                    working_price="0.54",
+                    working_quantity="10",
+                ),
+                reports=[
+                    models.PredOrdersOrderReport(
+                        avg_px="0.54",
+                        cum_qty="10",
+                        exec_id="<id>",
+                        exec_type="trade",
+                        last_px="0.54",
+                        last_qty="10",
+                        leaves_qty="0",
+                        status="filled",
+                        transact_time=parse_datetime("2025-08-27T21:08:04.489Z"),
+                    ),
+                ],
+            ),
+            success=True,
+        )
+
+
 def test_predictions_orders_list_prediction_order_history():
     test_http_client = create_test_http_client("listPredictionOrderHistory")
 
@@ -21,7 +220,7 @@ def test_predictions_orders_list_prediction_order_history():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.predictions.orders.list_prediction_order_history(
+        res = fd_client.predictions.orders.list_history(
             account_id="ACCOUNT-0001", status="open", limit=50
         )
         assert res.http_meta is not None
@@ -73,7 +272,7 @@ def test_predictions_orders_list_prediction_mass_cancels():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.predictions.orders.list_prediction_mass_cancels(
+        res = fd_client.predictions.orders.list_mass_cancels(
             account_id="ACCOUNT-0001", limit=50
         )
         assert res.http_meta is not None
@@ -99,7 +298,7 @@ def test_predictions_orders_mass_cancel_prediction_orders():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.predictions.orders.mass_cancel_prediction_orders(
+        res = fd_client.predictions.orders.mass_cancel(
             account_id="ACCOUNT-0001", symbol="HORC_1126_Republican"
         )
         assert res.http_meta is not None
@@ -125,7 +324,7 @@ def test_predictions_orders_get_prediction_mass_cancel():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.predictions.orders.get_prediction_mass_cancel(
+        res = fd_client.predictions.orders.get_mass_cancel(
             mass_cancel_id="97599149-c654-4879-ab4b-aaac771b2949",
             account_id="ACCOUNT-0001",
         )
@@ -152,7 +351,7 @@ def test_predictions_orders_replace_prediction_order():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.predictions.orders.replace_prediction_order(
+        res = fd_client.predictions.orders.replace(
             order_id="2a410d83-6352-4c2f-b168-8300471c5472",
             account_id="ACCOUNT-0001",
             price="0.45",
@@ -203,7 +402,7 @@ def test_predictions_orders_cancel_prediction_order():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.predictions.orders.cancel_prediction_order(
+        res = fd_client.predictions.orders.cancel(
             order_id="912e51a0-6057-4c55-8263-982a49f2808d", account_id="ACCOUNT-0001"
         )
         assert res.http_meta is not None

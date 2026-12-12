@@ -4,13 +4,15 @@
 
 ### Available Operations
 
-* [create](#create) - Place an order
+* [place](#place) - Place an order
 * [cancel](#cancel) - Cancel an order
 * [preview](#preview) - Preview order
 * [replace](#replace) - Replace an order
-* [get_history](#get_history) - List order history (v2)
+* [list_active](#list_active) - List active orders (v2)
+* [list_history](#list_history) - List order history (v2)
+* [place_advanced_order](#place_advanced_order) - Place an advanced order
 
-## create
+## place
 
 Place an equity or option order. The order type is automatically determined:
 - No `legs` array = Equity order
@@ -41,7 +43,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.orders.create(request={
+    res = fd_client.orders.place(request={
         "price": "150.00",
         "qty": "10",
         "side": models.OrderSideEnum.BUY,
@@ -71,7 +73,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.orders.create(request={
+    res = fd_client.orders.place(request={
         "qty": "10",
         "side": models.OrderSideEnum.BUY,
         "symbol": "AAPL",
@@ -101,8 +103,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.orders.create(request={
-        "client_id": "CLIENT-001",
+    res = fd_client.orders.place(request={
         "currency": "USD",
         "legs": [
             {
@@ -147,8 +148,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.orders.create(request={
-        "client_id": "CLIENT-001",
+    res = fd_client.orders.place(request={
         "currency": "USD",
         "legs": [
             {
@@ -193,9 +193,8 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.orders.create(request={
+    res = fd_client.orders.place(request={
         "account_id": "<id>",
-        "client_id": "CLIENT-001",
         "currency": "USD",
         "legs": [
             {
@@ -240,9 +239,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.orders.create(request={
-        "account_id": "<id>",
-        "client_id": "CLIENT-001",
+    res = fd_client.orders.place(request={
         "currency": "USD",
         "legs": [
             {
@@ -287,9 +284,8 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.orders.create(request={
+    res = fd_client.orders.place(request={
         "account_id": "<id>",
-        "client_id": "CLIENT-001",
         "currency": "USD",
         "legs": [
             {
@@ -334,9 +330,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.orders.create(request={
-        "account_id": "<id>",
-        "client_id": "CLIENT-001",
+    res = fd_client.orders.place(request={
         "currency": "USD",
         "legs": [
             {
@@ -381,8 +375,8 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.orders.create(request={
-        "client_id": "CLIENT-001",
+    res = fd_client.orders.place(request={
+        "account_id": "<id>",
         "currency": "USD",
         "legs": [
             {
@@ -427,9 +421,8 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.orders.create(request={
+    res = fd_client.orders.place(request={
         "account_id": "<id>",
-        "client_id": "CLIENT-001",
         "currency": "USD",
         "legs": [
             {
@@ -474,9 +467,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.orders.create(request={
-        "account_id": "<id>",
-        "client_id": "CLIENT-001",
+    res = fd_client.orders.place(request={
         "currency": "USD",
         "legs": [
             {
@@ -521,7 +512,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.orders.create(request={
+    res = fd_client.orders.place(request={
         "legs": [
             {
                 "maturity": date.fromisoformat("2025-01-17"),
@@ -563,7 +554,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.orders.create(request={
+    res = fd_client.orders.place(request={
         "legs": [
             {
                 "maturity": date.fromisoformat("2025-01-17"),
@@ -1095,7 +1086,7 @@ with FinanceDev(
 ) as fd_client:
 
     res = fd_client.orders.preview(request={
-        "client_id": "CLIENT-001",
+        "account_id": "<id>",
         "currency": "USD",
         "legs": [
             {
@@ -1141,7 +1132,6 @@ with FinanceDev(
 ) as fd_client:
 
     res = fd_client.orders.preview(request={
-        "client_id": "CLIENT-001",
         "currency": "USD",
         "legs": [
             {
@@ -1187,7 +1177,7 @@ with FinanceDev(
 ) as fd_client:
 
     res = fd_client.orders.preview(request={
-        "client_id": "CLIENT-001",
+        "account_id": "<id>",
         "currency": "USD",
         "legs": [
             {
@@ -1233,7 +1223,6 @@ with FinanceDev(
 ) as fd_client:
 
     res = fd_client.orders.preview(request={
-        "client_id": "CLIENT-001",
         "currency": "USD",
         "legs": [
             {
@@ -1279,8 +1268,6 @@ with FinanceDev(
 ) as fd_client:
 
     res = fd_client.orders.preview(request={
-        "account_id": "<id>",
-        "client_id": "CLIENT-001",
         "currency": "USD",
         "legs": [
             {
@@ -1378,7 +1365,6 @@ with FinanceDev(
 
     res = fd_client.orders.preview(request={
         "account_id": "<id>",
-        "client_id": "CLIENT-001",
         "currency": "USD",
         "legs": [
             {
@@ -1425,7 +1411,6 @@ with FinanceDev(
 
     res = fd_client.orders.preview(request={
         "account_id": "<id>",
-        "client_id": "CLIENT-001",
         "currency": "USD",
         "legs": [
             {
@@ -1471,7 +1456,6 @@ with FinanceDev(
 ) as fd_client:
 
     res = fd_client.orders.preview(request={
-        "client_id": "CLIENT-001",
         "currency": "USD",
         "legs": [
             {
@@ -1518,7 +1502,6 @@ with FinanceDev(
 
     res = fd_client.orders.preview(request={
         "account_id": "<id>",
-        "client_id": "CLIENT-001",
         "currency": "USD",
         "legs": [
             {
@@ -1606,8 +1589,6 @@ with FinanceDev(
 ) as fd_client:
 
     res = fd_client.orders.preview(request={
-        "account_id": "<id>",
-        "client_id": "CLIENT-001",
         "currency": "USD",
         "legs": [
             {
@@ -1654,7 +1635,6 @@ with FinanceDev(
 
     res = fd_client.orders.preview(request={
         "account_id": "<id>",
-        "client_id": "CLIENT-001",
         "currency": "USD",
         "legs": [
             {
@@ -2238,7 +2218,65 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 503, 504                           | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
 
-## get_history
+## list_active
+
+Returns active orders (open orders plus today's terminal activity) from the orders v2 cache only. There is no database fallback.
+
+Pagination uses an opaque int64 cursor: omit cursor or send 0 for the first page, then send nextCursor while it is present. The final page omits nextCursor. Each order uses the same domain shape as WebSocket account updates.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="listActiveOrders" method="get" path="/v2/accounts/{id}/orders" -->
+```python
+from finance_dev import FinanceDev, models
+
+
+with FinanceDev(
+    security=models.Security(
+        client_id="<YOUR_CLIENT_ID_HERE>",
+        client_secret="<YOUR_CLIENT_SECRET_HERE>",
+    ),
+) as fd_client:
+
+    res = fd_client.orders.list_active(id="TEST-ACCOUNT-001", limit=50, cursor=0)
+
+    while res is not None:
+        # Handle items
+
+        res = res.next()
+
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                          | Type                                                                                                                                                               | Required                                                                                                                                                           | Description                                                                                                                                                        | Example                                                                                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `id`                                                                                                                                                               | *str*                                                                                                                                                              | :heavy_check_mark:                                                                                                                                                 | Account ID whose active orders you want to read. Use the account identifier from the user's account list or trading setup.                                         | TEST-ACCOUNT-001                                                                                                                                                   |
+| `limit`                                                                                                                                                            | *Optional[int]*                                                                                                                                                    | :heavy_minus_sign:                                                                                                                                                 | Maximum number of orders to return in this page. Use smaller values for UI lists and larger values for back-office exports. Default is 50; maximum is 500.         | 50                                                                                                                                                                 |
+| `cursor`                                                                                                                                                           | *Optional[int]*                                                                                                                                                    | :heavy_minus_sign:                                                                                                                                                 | Opaque pagination cursor. Send `0` (or omit) for the first page; pass the previous response's `nextCursor` for subsequent pages. Stop when `nextCursor` is absent. | 0                                                                                                                                                                  |
+| `retries`                                                                                                                                                          | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                                                   | :heavy_minus_sign:                                                                                                                                                 | Configuration to override the default retry behavior of the client.                                                                                                |                                                                                                                                                                    |
+
+### Response
+
+**[models.ListActiveOrdersResponse](../../models/listactiveordersresponse.md)**
+
+### Errors
+
+| Error Type                         | Status Code                        | Content Type                       |
+| ---------------------------------- | ---------------------------------- | ---------------------------------- |
+| errors.AuthenticationErrorEnvelope | 400                                | application/json                   |
+| errors.ErrorResponse               | 400                                | application/json                   |
+| errors.ErrorResponse               | 401                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 401                                | application/json                   |
+| errors.ErrorResponse               | 403                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 403                                | application/json                   |
+| errors.ErrorResponse               | 404                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 404                                | application/json                   |
+| errors.ErrorResponse               | 500                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
+| errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
+
+## list_history
 
 Date-range query against **PostgreSQL** only (no `source` parameter). `from` is required; `to` defaults to the current time truncated to the minute (UTC). The server caps the window at **90 days**.
 
@@ -2263,7 +2301,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.orders.get_history(id="TEST-ACCOUNT-001", from_=parse_datetime("2026-01-01T00:00:00Z"), to=parse_datetime("2026-01-31T00:00:00Z"), order_by=models.OrderBy.DESC, exclude_today=False, limit=50, cursor=0)
+    res = fd_client.orders.list_history(id="TEST-ACCOUNT-001", from_=parse_datetime("2026-01-01T00:00:00Z"), to=parse_datetime("2026-01-31T00:00:00Z"), order_by=models.OrderBy.DESC, exclude_today=False, limit=50, cursor=0)
 
     while res is not None:
         # Handle items
@@ -2303,4 +2341,686 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 404                                | application/json                   |
 | errors.ErrorResponse               | 500                                | application/json                   |
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
+| errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
+
+## place_advanced_order
+
+Place an OCO, OTO, OTOCO or bracket order in one request. `type` selects the shape of `payload`.
+
+- `OCO`: two sibling orders; the first fill on either cancels the other.
+- `OTO`: a parent and one child; the child is released when the parent fills completely.
+- `OTOCO`: a parent and two or three children, released together as an OCO group when the parent fills.
+- `BRACKET`: an entry with a profit target and a stop loss, released when the entry fills; a fill on either cancels the other.
+
+Every order is specified in full. Relationships between orders (opposite sides, matching symbols, child quantities against the parent's) are **not** validated: you are responsible for making the children close the position the parent opens.
+
+Option orders accept only `DAY` and `GTC` for `timeInForce`.
+
+### Example Usage: bracket
+
+<!-- UsageSnippet language="python" operationID="placeAdvancedOrder" method="post" path="/v1/orders/advanced" example="bracket" -->
+```python
+from finance_dev import FinanceDev, models
+
+
+with FinanceDev(
+    security=models.Security(
+        client_id="<YOUR_CLIENT_ID_HERE>",
+        client_secret="<YOUR_CLIENT_SECRET_HERE>",
+    ),
+) as fd_client:
+
+    res = fd_client.orders.place_advanced_order(type_=models.PlaceAdvancedOrdRequestType.BRACKET, payload=models.BracketPayload(
+        trading_account_id="ACC123456",
+        entry=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.BUY,
+            type=models.AdvancedOrderType.LIMIT,
+            qty="100",
+            price="150.00",
+            time_in_force=models.AdvancedOrderTimeInForce.DAY,
+        ),
+        profit_target=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.SELL,
+            type=models.AdvancedOrderType.LIMIT,
+            qty="100",
+            price="165.00",
+            time_in_force=models.AdvancedOrderTimeInForce.GTC,
+        ),
+        stop_loss=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.SELL,
+            type=models.AdvancedOrderType.STOP,
+            qty="100",
+            stop_price="140.00",
+            time_in_force=models.AdvancedOrderTimeInForce.GTC,
+        ),
+    ))
+
+    assert res.place_advanced_ord_response is not None
+
+    # Handle response
+    print(res.place_advanced_ord_response)
+
+```
+### Example Usage: flat
+
+<!-- UsageSnippet language="python" operationID="placeAdvancedOrder" method="post" path="/v1/orders/advanced" example="flat" -->
+```python
+from finance_dev import FinanceDev, models
+
+
+with FinanceDev(
+    security=models.Security(
+        client_id="<YOUR_CLIENT_ID_HERE>",
+        client_secret="<YOUR_CLIENT_SECRET_HERE>",
+    ),
+) as fd_client:
+
+    res = fd_client.orders.place_advanced_order(type_=models.PlaceAdvancedOrdRequestType.BRACKET, payload=models.BracketPayload(
+        trading_account_id="ACC123456",
+        entry=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.BUY_TO_COVER,
+            type=models.AdvancedOrderType.STOP,
+            qty="100",
+            price="150.00",
+            stop_price="140.00",
+            time_in_force=models.AdvancedOrderTimeInForce.EXTENDED_HOURS,
+            strike_price="150.00",
+            maturity="2026-12-18",
+        ),
+        profit_target=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.BUY,
+            type=models.AdvancedOrderType.STOP_LIMIT,
+            qty="100",
+            price="150.00",
+            stop_price="140.00",
+            time_in_force=models.AdvancedOrderTimeInForce.EXT,
+            strike_price="150.00",
+            maturity="2026-12-18",
+        ),
+        stop_loss=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.SELL_SHORT,
+            type=models.AdvancedOrderType.STOP_LIMIT,
+            qty="100",
+            price="150.00",
+            stop_price="140.00",
+            time_in_force=models.AdvancedOrderTimeInForce.AT_THE_CLOSE,
+            strike_price="150.00",
+            maturity="2026-12-18",
+        ),
+    ))
+
+    assert res.place_advanced_ord_response is not None
+
+    # Handle response
+    print(res.place_advanced_ord_response)
+
+```
+### Example Usage: flat_message
+
+<!-- UsageSnippet language="python" operationID="placeAdvancedOrder" method="post" path="/v1/orders/advanced" example="flat_message" -->
+```python
+from finance_dev import FinanceDev, models
+
+
+with FinanceDev(
+    security=models.Security(
+        client_id="<YOUR_CLIENT_ID_HERE>",
+        client_secret="<YOUR_CLIENT_SECRET_HERE>",
+    ),
+) as fd_client:
+
+    res = fd_client.orders.place_advanced_order(type_=models.PlaceAdvancedOrdRequestType.BRACKET, payload=models.BracketPayload(
+        trading_account_id="ACC123456",
+        entry=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.BUY_TO_COVER,
+            type=models.AdvancedOrderType.STOP,
+            qty="100",
+            price="150.00",
+            stop_price="140.00",
+            time_in_force=models.AdvancedOrderTimeInForce.EXTENDED_HOURS,
+            strike_price="150.00",
+            maturity="2026-12-18",
+        ),
+        profit_target=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.BUY,
+            type=models.AdvancedOrderType.STOP_LIMIT,
+            qty="100",
+            price="150.00",
+            stop_price="140.00",
+            time_in_force=models.AdvancedOrderTimeInForce.EXT,
+            strike_price="150.00",
+            maturity="2026-12-18",
+        ),
+        stop_loss=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.SELL_SHORT,
+            type=models.AdvancedOrderType.STOP_LIMIT,
+            qty="100",
+            price="150.00",
+            stop_price="140.00",
+            time_in_force=models.AdvancedOrderTimeInForce.AT_THE_CLOSE,
+            strike_price="150.00",
+            maturity="2026-12-18",
+        ),
+    ))
+
+    assert res.place_advanced_ord_response is not None
+
+    # Handle response
+    print(res.place_advanced_ord_response)
+
+```
+### Example Usage: flat_string
+
+<!-- UsageSnippet language="python" operationID="placeAdvancedOrder" method="post" path="/v1/orders/advanced" example="flat_string" -->
+```python
+from finance_dev import FinanceDev, models
+
+
+with FinanceDev(
+    security=models.Security(
+        client_id="<YOUR_CLIENT_ID_HERE>",
+        client_secret="<YOUR_CLIENT_SECRET_HERE>",
+    ),
+) as fd_client:
+
+    res = fd_client.orders.place_advanced_order(type_=models.PlaceAdvancedOrdRequestType.BRACKET, payload=models.BracketPayload(
+        trading_account_id="ACC123456",
+        entry=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.BUY_TO_COVER,
+            type=models.AdvancedOrderType.STOP,
+            qty="100",
+            price="150.00",
+            stop_price="140.00",
+            time_in_force=models.AdvancedOrderTimeInForce.EXTENDED_HOURS,
+            strike_price="150.00",
+            maturity="2026-12-18",
+        ),
+        profit_target=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.BUY,
+            type=models.AdvancedOrderType.STOP_LIMIT,
+            qty="100",
+            price="150.00",
+            stop_price="140.00",
+            time_in_force=models.AdvancedOrderTimeInForce.EXT,
+            strike_price="150.00",
+            maturity="2026-12-18",
+        ),
+        stop_loss=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.SELL_SHORT,
+            type=models.AdvancedOrderType.STOP_LIMIT,
+            qty="100",
+            price="150.00",
+            stop_price="140.00",
+            time_in_force=models.AdvancedOrderTimeInForce.AT_THE_CLOSE,
+            strike_price="150.00",
+            maturity="2026-12-18",
+        ),
+    ))
+
+    assert res.place_advanced_ord_response is not None
+
+    # Handle response
+    print(res.place_advanced_ord_response)
+
+```
+### Example Usage: flat_with_codes
+
+<!-- UsageSnippet language="python" operationID="placeAdvancedOrder" method="post" path="/v1/orders/advanced" example="flat_with_codes" -->
+```python
+from finance_dev import FinanceDev, models
+
+
+with FinanceDev(
+    security=models.Security(
+        client_id="<YOUR_CLIENT_ID_HERE>",
+        client_secret="<YOUR_CLIENT_SECRET_HERE>",
+    ),
+) as fd_client:
+
+    res = fd_client.orders.place_advanced_order(type_=models.PlaceAdvancedOrdRequestType.BRACKET, payload=models.BracketPayload(
+        trading_account_id="ACC123456",
+        entry=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.BUY_TO_COVER,
+            type=models.AdvancedOrderType.STOP,
+            qty="100",
+            price="150.00",
+            stop_price="140.00",
+            time_in_force=models.AdvancedOrderTimeInForce.EXTENDED_HOURS,
+            strike_price="150.00",
+            maturity="2026-12-18",
+        ),
+        profit_target=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.BUY,
+            type=models.AdvancedOrderType.STOP_LIMIT,
+            qty="100",
+            price="150.00",
+            stop_price="140.00",
+            time_in_force=models.AdvancedOrderTimeInForce.EXT,
+            strike_price="150.00",
+            maturity="2026-12-18",
+        ),
+        stop_loss=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.SELL_SHORT,
+            type=models.AdvancedOrderType.STOP_LIMIT,
+            qty="100",
+            price="150.00",
+            stop_price="140.00",
+            time_in_force=models.AdvancedOrderTimeInForce.AT_THE_CLOSE,
+            strike_price="150.00",
+            maturity="2026-12-18",
+        ),
+    ))
+
+    assert res.place_advanced_ord_response is not None
+
+    # Handle response
+    print(res.place_advanced_ord_response)
+
+```
+### Example Usage: nested
+
+<!-- UsageSnippet language="python" operationID="placeAdvancedOrder" method="post" path="/v1/orders/advanced" example="nested" -->
+```python
+from finance_dev import FinanceDev, models
+
+
+with FinanceDev(
+    security=models.Security(
+        client_id="<YOUR_CLIENT_ID_HERE>",
+        client_secret="<YOUR_CLIENT_SECRET_HERE>",
+    ),
+) as fd_client:
+
+    res = fd_client.orders.place_advanced_order(type_=models.PlaceAdvancedOrdRequestType.BRACKET, payload=models.BracketPayload(
+        trading_account_id="ACC123456",
+        entry=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.BUY_TO_COVER,
+            type=models.AdvancedOrderType.STOP,
+            qty="100",
+            price="150.00",
+            stop_price="140.00",
+            time_in_force=models.AdvancedOrderTimeInForce.EXTENDED_HOURS,
+            strike_price="150.00",
+            maturity="2026-12-18",
+        ),
+        profit_target=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.BUY,
+            type=models.AdvancedOrderType.STOP_LIMIT,
+            qty="100",
+            price="150.00",
+            stop_price="140.00",
+            time_in_force=models.AdvancedOrderTimeInForce.EXT,
+            strike_price="150.00",
+            maturity="2026-12-18",
+        ),
+        stop_loss=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.SELL_SHORT,
+            type=models.AdvancedOrderType.STOP_LIMIT,
+            qty="100",
+            price="150.00",
+            stop_price="140.00",
+            time_in_force=models.AdvancedOrderTimeInForce.AT_THE_CLOSE,
+            strike_price="150.00",
+            maturity="2026-12-18",
+        ),
+    ))
+
+    assert res.place_advanced_ord_response is not None
+
+    # Handle response
+    print(res.place_advanced_ord_response)
+
+```
+### Example Usage: nested_bad_request
+
+<!-- UsageSnippet language="python" operationID="placeAdvancedOrder" method="post" path="/v1/orders/advanced" example="nested_bad_request" -->
+```python
+from finance_dev import FinanceDev, models
+
+
+with FinanceDev(
+    security=models.Security(
+        client_id="<YOUR_CLIENT_ID_HERE>",
+        client_secret="<YOUR_CLIENT_SECRET_HERE>",
+    ),
+) as fd_client:
+
+    res = fd_client.orders.place_advanced_order(type_=models.PlaceAdvancedOrdRequestType.BRACKET, payload=models.BracketPayload(
+        trading_account_id="ACC123456",
+        entry=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.BUY_TO_COVER,
+            type=models.AdvancedOrderType.STOP,
+            qty="100",
+            price="150.00",
+            stop_price="140.00",
+            time_in_force=models.AdvancedOrderTimeInForce.EXTENDED_HOURS,
+            strike_price="150.00",
+            maturity="2026-12-18",
+        ),
+        profit_target=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.BUY,
+            type=models.AdvancedOrderType.STOP_LIMIT,
+            qty="100",
+            price="150.00",
+            stop_price="140.00",
+            time_in_force=models.AdvancedOrderTimeInForce.EXT,
+            strike_price="150.00",
+            maturity="2026-12-18",
+        ),
+        stop_loss=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.SELL_SHORT,
+            type=models.AdvancedOrderType.STOP_LIMIT,
+            qty="100",
+            price="150.00",
+            stop_price="140.00",
+            time_in_force=models.AdvancedOrderTimeInForce.AT_THE_CLOSE,
+            strike_price="150.00",
+            maturity="2026-12-18",
+        ),
+    ))
+
+    assert res.place_advanced_ord_response is not None
+
+    # Handle response
+    print(res.place_advanced_ord_response)
+
+```
+### Example Usage: nested_error_object
+
+<!-- UsageSnippet language="python" operationID="placeAdvancedOrder" method="post" path="/v1/orders/advanced" example="nested_error_object" -->
+```python
+from finance_dev import FinanceDev, models
+
+
+with FinanceDev(
+    security=models.Security(
+        client_id="<YOUR_CLIENT_ID_HERE>",
+        client_secret="<YOUR_CLIENT_SECRET_HERE>",
+    ),
+) as fd_client:
+
+    res = fd_client.orders.place_advanced_order(type_=models.PlaceAdvancedOrdRequestType.BRACKET, payload=models.BracketPayload(
+        trading_account_id="ACC123456",
+        entry=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.BUY_TO_COVER,
+            type=models.AdvancedOrderType.STOP,
+            qty="100",
+            price="150.00",
+            stop_price="140.00",
+            time_in_force=models.AdvancedOrderTimeInForce.EXTENDED_HOURS,
+            strike_price="150.00",
+            maturity="2026-12-18",
+        ),
+        profit_target=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.BUY,
+            type=models.AdvancedOrderType.STOP_LIMIT,
+            qty="100",
+            price="150.00",
+            stop_price="140.00",
+            time_in_force=models.AdvancedOrderTimeInForce.EXT,
+            strike_price="150.00",
+            maturity="2026-12-18",
+        ),
+        stop_loss=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.SELL_SHORT,
+            type=models.AdvancedOrderType.STOP_LIMIT,
+            qty="100",
+            price="150.00",
+            stop_price="140.00",
+            time_in_force=models.AdvancedOrderTimeInForce.AT_THE_CLOSE,
+            strike_price="150.00",
+            maturity="2026-12-18",
+        ),
+    ))
+
+    assert res.place_advanced_ord_response is not None
+
+    # Handle response
+    print(res.place_advanced_ord_response)
+
+```
+### Example Usage: nested_shared_http_error
+
+<!-- UsageSnippet language="python" operationID="placeAdvancedOrder" method="post" path="/v1/orders/advanced" example="nested_shared_http_error" -->
+```python
+from finance_dev import FinanceDev, models
+
+
+with FinanceDev(
+    security=models.Security(
+        client_id="<YOUR_CLIENT_ID_HERE>",
+        client_secret="<YOUR_CLIENT_SECRET_HERE>",
+    ),
+) as fd_client:
+
+    res = fd_client.orders.place_advanced_order(type_=models.PlaceAdvancedOrdRequestType.BRACKET, payload=models.BracketPayload(
+        trading_account_id="ACC123456",
+        entry=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.BUY_TO_COVER,
+            type=models.AdvancedOrderType.STOP,
+            qty="100",
+            price="150.00",
+            stop_price="140.00",
+            time_in_force=models.AdvancedOrderTimeInForce.EXTENDED_HOURS,
+            strike_price="150.00",
+            maturity="2026-12-18",
+        ),
+        profit_target=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.BUY,
+            type=models.AdvancedOrderType.STOP_LIMIT,
+            qty="100",
+            price="150.00",
+            stop_price="140.00",
+            time_in_force=models.AdvancedOrderTimeInForce.EXT,
+            strike_price="150.00",
+            maturity="2026-12-18",
+        ),
+        stop_loss=models.AdvancedOrder(
+            symbol="AAPL",
+            side=models.AdvancedOrderSide.SELL_SHORT,
+            type=models.AdvancedOrderType.STOP_LIMIT,
+            qty="100",
+            price="150.00",
+            stop_price="140.00",
+            time_in_force=models.AdvancedOrderTimeInForce.AT_THE_CLOSE,
+            strike_price="150.00",
+            maturity="2026-12-18",
+        ),
+    ))
+
+    assert res.place_advanced_ord_response is not None
+
+    # Handle response
+    print(res.place_advanced_ord_response)
+
+```
+### Example Usage: oco
+
+<!-- UsageSnippet language="python" operationID="placeAdvancedOrder" method="post" path="/v1/orders/advanced" example="oco" -->
+```python
+from finance_dev import FinanceDev, models
+
+
+with FinanceDev(
+    security=models.Security(
+        client_id="<YOUR_CLIENT_ID_HERE>",
+        client_secret="<YOUR_CLIENT_SECRET_HERE>",
+    ),
+) as fd_client:
+
+    res = fd_client.orders.place_advanced_order(type_=models.PlaceAdvancedOrdRequestType.OCO, payload={
+        "trading_account_id": "ACC123456",
+        "orders": [
+            {
+                "symbol": "AAPL",
+                "side": models.AdvancedOrderSide.SELL,
+                "type": models.AdvancedOrderType.LIMIT,
+                "qty": "100",
+                "price": "165.00",
+                "time_in_force": models.AdvancedOrderTimeInForce.GTC,
+            },
+            {
+                "symbol": "AAPL",
+                "side": models.AdvancedOrderSide.SELL,
+                "type": models.AdvancedOrderType.STOP,
+                "qty": "100",
+                "stop_price": "140.00",
+                "time_in_force": models.AdvancedOrderTimeInForce.GTC,
+            },
+        ],
+    })
+
+    assert res.place_advanced_ord_response is not None
+
+    # Handle response
+    print(res.place_advanced_ord_response)
+
+```
+### Example Usage: oto
+
+<!-- UsageSnippet language="python" operationID="placeAdvancedOrder" method="post" path="/v1/orders/advanced" example="oto" -->
+```python
+from finance_dev import FinanceDev, models
+
+
+with FinanceDev(
+    security=models.Security(
+        client_id="<YOUR_CLIENT_ID_HERE>",
+        client_secret="<YOUR_CLIENT_SECRET_HERE>",
+    ),
+) as fd_client:
+
+    res = fd_client.orders.place_advanced_order(type_=models.PlaceAdvancedOrdRequestType.OTO, payload={
+        "trading_account_id": "ACC123456",
+        "parent": {
+            "symbol": "AAPL",
+            "side": models.AdvancedOrderSide.BUY,
+            "type": models.AdvancedOrderType.LIMIT,
+            "qty": "100",
+            "price": "150.00",
+            "time_in_force": models.AdvancedOrderTimeInForce.DAY,
+        },
+        "children": [
+            {
+                "symbol": "AAPL",
+                "side": models.AdvancedOrderSide.SELL,
+                "type": models.AdvancedOrderType.LIMIT,
+                "qty": "100",
+                "price": "165.00",
+                "time_in_force": models.AdvancedOrderTimeInForce.GTC,
+            },
+        ],
+    })
+
+    assert res.place_advanced_ord_response is not None
+
+    # Handle response
+    print(res.place_advanced_ord_response)
+
+```
+### Example Usage: otoco
+
+<!-- UsageSnippet language="python" operationID="placeAdvancedOrder" method="post" path="/v1/orders/advanced" example="otoco" -->
+```python
+from finance_dev import FinanceDev, models
+
+
+with FinanceDev(
+    security=models.Security(
+        client_id="<YOUR_CLIENT_ID_HERE>",
+        client_secret="<YOUR_CLIENT_SECRET_HERE>",
+    ),
+) as fd_client:
+
+    res = fd_client.orders.place_advanced_order(type_=models.PlaceAdvancedOrdRequestType.OTOCO, payload={
+        "trading_account_id": "ACC123456",
+        "parent": {
+            "symbol": "AAPL",
+            "side": models.AdvancedOrderSide.BUY,
+            "type": models.AdvancedOrderType.LIMIT,
+            "qty": "100",
+            "price": "150.00",
+            "time_in_force": models.AdvancedOrderTimeInForce.DAY,
+        },
+        "children": [
+            {
+                "symbol": "AAPL",
+                "side": models.AdvancedOrderSide.SELL,
+                "type": models.AdvancedOrderType.LIMIT,
+                "qty": "100",
+                "price": "165.00",
+                "time_in_force": models.AdvancedOrderTimeInForce.GTC,
+            },
+            {
+                "symbol": "AAPL",
+                "side": models.AdvancedOrderSide.SELL,
+                "type": models.AdvancedOrderType.STOP,
+                "qty": "100",
+                "stop_price": "140.00",
+                "time_in_force": models.AdvancedOrderTimeInForce.GTC,
+            },
+        ],
+    })
+
+    assert res.place_advanced_ord_response is not None
+
+    # Handle response
+    print(res.place_advanced_ord_response)
+
+```
+
+### Parameters
+
+| Parameter                                                                         | Type                                                                              | Required                                                                          | Description                                                                       |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `type`                                                                            | [models.PlaceAdvancedOrdRequestType](../../models/placeadvancedordrequesttype.md) | :heavy_check_mark:                                                                | N/A                                                                               |
+| `payload`                                                                         | [models.Payload](../../models/payload.md)                                         | :heavy_check_mark:                                                                | N/A                                                                               |
+| `retries`                                                                         | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                  | :heavy_minus_sign:                                                                | Configuration to override the default retry behavior of the client.               |
+
+### Response
+
+**[models.PlaceAdvancedOrderResponse](../../models/placeadvancedorderresponse.md)**
+
+### Errors
+
+| Error Type                         | Status Code                        | Content Type                       |
+| ---------------------------------- | ---------------------------------- | ---------------------------------- |
+| errors.AuthenticationErrorEnvelope | 400                                | application/json                   |
+| errors.ErrorResponse               | 400                                | application/json                   |
+| errors.ErrorResponse               | 401                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 401                                | application/json                   |
+| errors.ErrorResponse               | 403                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 403                                | application/json                   |
+| errors.ErrorResponse               | 404                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 404                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 408                                | application/json                   |
+| errors.ErrorResponse               | 500                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 503, 504                           | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |

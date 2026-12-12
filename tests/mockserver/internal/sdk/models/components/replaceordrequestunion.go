@@ -12,8 +12,6 @@ import (
 type ReplaceOrdRequest2 struct {
 	// Account identifier; provide accountId or tradingAccountId. Both may be supplied.
 	AccountID *string `json:"accountId,omitempty"`
-	// Optional new client identifier from your app for the replacement order. Use this when you need to track replacement attempts separately.
-	ClientID *string `json:"clientId,omitempty"`
 	// Three-letter currency code for the replacement order. Use USD for U.S. dollar orders unless your integration supports another currency.
 	Currency *string `json:"currency,omitempty"`
 	// Option legs to replace, for single-leg or multi-leg option orders. Omit this field for equity orders. Send 1 leg for a single option contract or 2 to 4 legs for a spread/multi-leg strategy. The instrument is identified from the legs (single leg) or auto-parsed from an OSI symbol when `legs` is omitted.
@@ -69,13 +67,6 @@ func (o *ReplaceOrdRequest2) GetAccountID() *string {
 		return nil
 	}
 	return o.AccountID
-}
-
-func (o *ReplaceOrdRequest2) GetClientID() *string {
-	if o == nil {
-		return nil
-	}
-	return o.ClientID
 }
 
 func (o *ReplaceOrdRequest2) GetCurrency() *string {
@@ -158,8 +149,6 @@ func (o *ReplaceOrdRequest2) GetType() *OrderTypeEnum {
 type ReplaceOrdRequest1 struct {
 	// Account identifier; provide accountId or tradingAccountId. Both may be supplied.
 	AccountID string `json:"accountId"`
-	// Optional new client identifier from your app for the replacement order. Use this when you need to track replacement attempts separately.
-	ClientID *string `json:"clientId,omitempty"`
 	// Three-letter currency code for the replacement order. Use USD for U.S. dollar orders unless your integration supports another currency.
 	Currency *string `json:"currency,omitempty"`
 	// Option legs to replace, for single-leg or multi-leg option orders. Omit this field for equity orders. Send 1 leg for a single option contract or 2 to 4 legs for a spread/multi-leg strategy. The instrument is identified from the legs (single leg) or auto-parsed from an OSI symbol when `legs` is omitted.
@@ -215,13 +204,6 @@ func (o *ReplaceOrdRequest1) GetAccountID() string {
 		return ""
 	}
 	return o.AccountID
-}
-
-func (o *ReplaceOrdRequest1) GetClientID() *string {
-	if o == nil {
-		return nil
-	}
-	return o.ClientID
 }
 
 func (o *ReplaceOrdRequest1) GetCurrency() *string {

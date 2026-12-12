@@ -113,6 +113,8 @@ type GetStockAggregatesResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
 	// Successful response
 	StockAggregatesResponse *components.StockAggregatesResponse
+
+	Next func() (*GetStockAggregatesResponse, error)
 }
 
 func (o *GetStockAggregatesResponse) GetHTTPMeta() components.HTTPMetadata {
