@@ -1,17 +1,19 @@
 lockVersion: 2.0.0
 id: a28a9491-b920-4ba6-943c-f3c0eb82f9b6
 management:
-  docChecksum: 0d122ad22664cdcf0cb3917afc84fd12
+  docChecksum: fe49aaad6216e578b9a23adfe7a50e50
   docVersion: 1.0.0
   speakeasyVersion: 1.802.0
   generationVersion: 2.948.4
   releaseVersion: 0.11.0
-  configChecksum: 0ca6c231787a29804616c99188ec28a6
+  configChecksum: 2aa9303a4894031eec7175bb6f3314e8
+  repoURL: https://github.com/Aries-Financial-inc/finance-dev-python
+  installationURL: https://github.com/Aries-Financial-inc/finance-dev-python.git
   published: true
 persistentEdits:
-  generation_id: 596e9d0c-26a8-497f-b5eb-13d305c783cb
-  pristine_commit_hash: 8bfdd68e355ee8137ba17e7ef54d55d16406f13f
-  pristine_tree_hash: 3643c026f82ab75ecfdbfb19829a108adbfa1d09
+  generation_id: 37472314-b08c-4ce5-95e0-4558f1c8d707
+  pristine_commit_hash: 31b08a0a1000aa26f68e7dc19f131220ba83770d
+  pristine_tree_hash: 91e6f19a8cb76b572777707caeaa7df44138b855
 features:
   python:
     additionalDependencies: 1.1.0
@@ -48,8 +50,8 @@ features:
 trackedFiles:
   .devcontainer/README.md:
     id: b170c0f184ac
-    last_write_checksum: sha1:3c63dfd4dcea8df0d4add09e975a6887e6da4aab
-    pristine_git_object: 396929ab2e57cf09dd25ec83bd4496f733b95701
+    last_write_checksum: sha1:b43e059c6fce628cd74f5f224b7eb2c75b9eb365
+    pristine_git_object: 3ea94a95e2c8b3854c41e26895b75916c0e64431
   .devcontainer/devcontainer.json:
     id: b34062a34eb1
     last_write_checksum: sha1:94309e8c8eab5ab063986bf625f513a59825e947
@@ -3460,12 +3462,16 @@ trackedFiles:
     pristine_git_object: 9108ba049b1eafc07a4d74bd7c3ce87427bf0aae
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:d295abc687e6a7db6964eb8210a4f23ae82200f6
-    pristine_git_object: d939ff375a99f30cba34b2fe0e6bb9f850dd78d4
+    last_write_checksum: sha1:ebd47660d8e1fe8da9bf87fb0b46f0c7e593429c
+    pristine_git_object: 9ff3acc8ed2be7444665e63d7c11bb09d12b000f
+  scripts/prepare_readme.py:
+    id: e0c5957a6035
+    last_write_checksum: sha1:dcdd3dd5df089ed8b06abe003019319ca4fb2118
+    pristine_git_object: 8930e44ca2e40d9a13adb7f01434b785a7078652
   scripts/publish.sh:
     id: fe273b08f514
-    last_write_checksum: sha1:88def5fbe80e04314b07387c0876b1e412b1eb1b
-    pristine_git_object: ef28dc10c60d7d6a4bac0c6a1e9caba36b471861
+    last_write_checksum: sha1:f632b3c3eee0db5da52800d8c71f0cf2e43d555e
+    pristine_git_object: c35748f360329c2bc370e9b189f49b1a360b2c48
   src/finance_dev/__init__.py:
     id: cf03b85e16db
     last_write_checksum: sha1:25d238409b239845d5ee8e7682724263d170928e
@@ -5306,8 +5312,8 @@ trackedFiles:
     pristine_git_object: 3e38f1a929f7d6b1d6de74604aa87e3d8f010544
   src/finance_dev/sdk.py:
     id: 5fb27a93df8c
-    last_write_checksum: sha1:517b8e18f9f06e7d7e9eb7d8cb820742bd734b7e
-    pristine_git_object: bf46fc0a81b44989f900f5dfd2d68d9ca11ff821
+    last_write_checksum: sha1:9e1953c111729f29bd24e04ba5d57cf75efc44e1
+    pristine_git_object: 22729052c31b7df0fc9efb25ffe418db3df9af7c
   src/finance_dev/sdkconfiguration.py:
     id: 6dab16bc4f60
     last_write_checksum: sha1:f526808e53b63b8b24a1a6f0fd09e50c115d0675
@@ -5482,8 +5488,8 @@ trackedFiles:
     pristine_git_object: f1c915b5df697d4c2c6471b0a3aaec6f9ce0f2d1
   tests/mockserver/internal/handler/pathdeletev1configwatchlistwatchlistid.go:
     id: 354d3eaaa2dd
-    last_write_checksum: sha1:6664a4ac174b165c2ac3e083d06a7651aa775984
-    pristine_git_object: 0cc7d639930cddf0fdb2cb9cb1b5b05c01d47f53
+    last_write_checksum: sha1:34b49d0fc64ecc2df551101ee49f1b2d4b4746f8
+    pristine_git_object: 7dcf2afc078261cb8bb9f78287502a573bc23f75
   tests/mockserver/internal/handler/pathgetv1accountsidpositions.go:
     id: af6d03cb7462
     last_write_checksum: sha1:0b26a340270238a789f99b571ad23caee496d57e
@@ -6118,8 +6124,8 @@ trackedFiles:
     pristine_git_object: b19f72de6e644b31a4aaf977981217a4a030d561
   tests/mockserver/internal/handler/pathputv1configwatchlist.go:
     id: 4b229bf66fec
-    last_write_checksum: sha1:73e61cc1bf803c33e5653648f23c468219b0c8c8
-    pristine_git_object: 019abb3f44d4ac7027af250c2ed7e98f7cf1bd10
+    last_write_checksum: sha1:05d95ca5a41272ee40f62651fd76c7019e56a6fc
+    pristine_git_object: 5ae6a2f30533dbd3426b960771ba7c4702cfd7a5
   tests/mockserver/internal/handler/values/files.go:
     id: b4edaa743a70
     last_write_checksum: sha1:de6401d501ecb514eed89bd4963b9396b576ca01
@@ -8042,8 +8048,8 @@ trackedFiles:
     pristine_git_object: fbd0de379386e19e344571fd7e6d8146e478f4ca
   tests/test_orders.py:
     id: a94664f5c6ec
-    last_write_checksum: sha1:e000ac0023affd224d7fc71f3931d5858f689f3f
-    pristine_git_object: 5b1b602bfbdc38a43f6e2dc0943dd99641d7424e
+    last_write_checksum: sha1:c428a06136b916ef9ab88da9218ec69f62d8c6ad
+    pristine_git_object: e017be9a78e4d365a63c2922e5407d3bead0f226
   tests/test_ownership.py:
     id: 2ae90197caeb
     last_write_checksum: sha1:9bc7fe62f691dd930000665aee1a8177653809dd

@@ -3,8 +3,7 @@ speakeasyVersion: 1.802.0
 sources:
     aries-prod-spec:
         inputs:
-            # Use the docs workflow's sourceRevisionDigest while latest contains Python overrides.
-            - location: registry.speakeasyapi.dev/aries/aries/aries-prod-spec@sha256:8baad635f03b5d64e51ed79955bbac6a24aba242237b84f367ebd94009008dcc
+            - location: registry.speakeasyapi.dev/aries/aries/aries-prod-spec:latest
         overlays:
             - location: .speakeasy/speakeasy-modifications-overlay.yaml
         transformations:
