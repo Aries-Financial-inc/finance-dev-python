@@ -17,159 +17,48 @@ import weakref
 
 if TYPE_CHECKING:
     from finance_dev.accounts import Accounts
+    from finance_dev.alternativedata import AlternativeData
     from finance_dev.analytics import Analytics
-    from finance_dev.calendars import Calendars
+    from finance_dev.calendar import Calendar
     from finance_dev.chart import Chart
-    from finance_dev.companies import Companies
     from finance_dev.company import Company
     from finance_dev.corporateactions import CorporateActions
     from finance_dev.economy import Economy
+    from finance_dev.estimates import Estimates
     from finance_dev.etf import Etf
-    from finance_dev.etfs import Etfs
     from finance_dev.filings import Filings
     from finance_dev.financials import Financials
     from finance_dev.indices import Indices
     from finance_dev.logos import Logos
     from finance_dev.market import Market
-    from finance_dev.marketdata import MarketData
     from finance_dev.news_sdk import NewsSDK
     from finance_dev.options import Options
     from finance_dev.orders import Orders
     from finance_dev.ownership import Ownership
-    from finance_dev.predictionhistoricaldata import PredictionHistoricalData
-    from finance_dev.predictionmarketcategories import PredictionMarketCategories
-    from finance_dev.predictionmarkets import PredictionMarkets
-    from finance_dev.predictionorders import PredictionOrders
     from finance_dev.predictions import Predictions
-    from finance_dev.predictionsmarkets import PredictionsMarkets
     from finance_dev.signals import Signals
-    from finance_dev.stockalternative import StockAlternative
-    from finance_dev.stockalternatives import StockAlternatives
-    from finance_dev.stockestimates import StockEstimates
     from finance_dev.stocks import Stocks
     from finance_dev.technicalanalysis_sdk import TechnicalAnalysisSDK
     from finance_dev.users import Users
-    from finance_dev.watchlists import Watchlists
+    from finance_dev.watchlist_sdk import WatchlistSDK
     from finance_dev.websocket.sdk import WebSocketSDK
 
 
 class FinanceDev(BaseSDK):
-    r"""Aries API — OpenAPI Specification: OpenAPI Specification for the Aries trading platform API.
+    r"""Aries API: Brokerage API for developers and AI agents. Trade stocks, ETFs, options and prediction markets, with real-time market data, research data and a hosted MCP server.
 
-    # Authentication
-
-    Learn how to authenticate with the Aries API using OAuth2 and manage access tokens in your SDK.
-
-    ## Overview
-
-    The Aries API uses **OAuth2 with Bearer tokens** (JWT format) for authentication. All API requests require a valid access token in the `Authorization` header:
-
-    ```
-    Authorization: Bearer <access_token>
-    ```
-
-    ## Providing Client ID and Client Secret (SDK)
-
-    When using the generated SDK, provide your **Client ID** and **Client Secret** when you create the API client (e.g. in the constructor or security options). The SDK will use these to obtain and refresh the access token internally; you do not need to manage tokens yourself.
-
-    Obtain your OAuth2 credentials from the Aries platform (e.g. Client Center / Manage Account at https://app.aries.com):
-
-    - **Client ID** – Your application identifier (pass to SDK client)
-    - **Client Secret** – Your application secret key (pass to SDK client; use PKCE for public clients where secret cannot be stored)
-
-    ## Authentication Flow
-
-    ### 1. Authorization Code Flow
-
-    For server-side or confidential clients:
-
-    1. **Redirect the user** to the authorization URL to sign in and consent:
-    - **URL:** `https://app.aries.com/oauth2/authorize`
-    - **Query params:** `response_type=code`, `client_id`, `redirect_uri`, `scope`, `state`
-
-    2. **Exchange the code for tokens** (after user is redirected back with `?code=.`):
-    - **POST** `https://api.aries.com/v1/oauth2/token`
-    - **Body:** `grant_type=authorization_code`, `code`, `redirect_uri`, `client_id`, `client_secret`
-    - Response includes `access_token` and `refresh_token`
-
-    3. **Call the API** with the access token: `Authorization: Bearer <access_token>`
-
-    ### 2. PKCE Flow
-
-    For SPAs and mobile apps (public clients that cannot store `client_secret`):
-
-    1. Generate a **code_verifier** (random string) and **code_challenge** = BASE64URL(SHA256(code_verifier)).
-    2. **Redirect the user** to `https://app.aries.com/oauth2/authorize` with `code_challenge`, `code_challenge_method=S256`, plus `client_id`, `redirect_uri`, `scope`, `state`.
-    3. **Exchange the code** at POST `https://api.aries.com/v1/oauth2/token` with `grant_type=authorization_code`, `code`, `redirect_uri`, `client_id`, `code_verifier` (no client_secret).
-    4. Use the returned `access_token` as Bearer.
-
-    ### 3. MFA Verification
-
-    If the user has MFA enabled, the authorize step may return `is_mfa: true` and a `next_step_auth_id`. Call **POST** `https://api.aries.com/v1/oauth2/authorize/mfa` with `next_step_auth_id` and `verification_code` (6-digit code). Then continue with **POST** `/v1/oauth2/authorize/confirm` to get the authorization code, and exchange it at `/v1/oauth2/token`.
-
-    ## Token Management
-
-    - **Refresh when expired:** POST `https://api.aries.com/v1/oauth2/token` with `grant_type=refresh_token`, `client_id`, `client_secret`, `refresh_token`.
-    - **Using a Bearer token directly:** If you already have an access token, set the header `Authorization: Bearer <access_token>` on every request. The SDK can accept a pre-obtained token and use it until it expires.
-
-    ## OAuth2 Scopes
-
-    Request only the scopes your application needs. Available scopes:
-
-    | Scope | Description |
-    |-------|-------------|
-    | `user:information` | View user profile and personal details |
-    | `watchlist:information` | View your watchlists and their symbols |
-    | `watchlist:management` | Create, update, replace, and delete your watchlists |
-    | `account:information` | View account balances, positions, and transaction history |
-    | `order:execution` | Place, modify, and cancel orders |
-    | `order:information` | View order history and status |
-    | `position:information` | View current positions and holdings |
-    | `market:information` | Access live and historical market data |
-    | `calendar:information` | Access earnings, economic, and market schedule data |
-    | `options:information` | Access options chains and expiration data |
-    | `analytics:information` | View analytics, ratings, and market insights |
-    | `market:supplemental` | News, company profiles, financials, filings, ETF data, technical analysis |
-
-    Specify multiple scopes as a space-separated string, e.g. `account:information order:execution market:information`.
-
-    ## Security Best Practices
-
-    - **Store credentials securely** – Use environment variables or a secrets manager for `client_id` and `client_secret`. Never hardcode them.
-    - **Handle token expiration** – Check for 401 responses and refresh the token using the refresh_token, then retry the request.
-    - **Use HTTPS** – All authorization and token endpoints must be called over HTTPS.
-    - **Validate state** – When using the authorization code flow, validate the `state` parameter on the callback to prevent CSRF.
-
-    ## Error Handling
-
-    - **400 Bad Request** – Invalid or missing parameters, validation failures, or malformed JSON. Response bodies follow the same patterns as other errors (flat `error` string, optional `codes`, nested `error` object, or rarely no body).
-
-    - **401 Unauthorized** – Invalid or expired access token; refresh the token or re-authenticate. JSON bodies are not identical on every route: you may see a flat `error` string (sometimes with `codes`), a nested `error` object (`type`, `code`, `message`), or rarely an empty body
-
-    - **403 Forbidden** – Insufficient scope or permissions for the requested resource. Error JSON may be flat or nested, like 400/401.
-
-    - **404 Not Found** – Resource does not exist or is not visible. Error JSON may be flat or nested.
-
-    - **500 / 5xx** – Server or upstream failure; retry with backoff. Do not depend on a single error JSON shape; some responses may have no body.
-
-
-    ---
-
-    Endpoints in this spec: health, OAuth2 (authorize, confirm, mfa, token), users, accounts, orders, market data, watchlist, chart, analytics, calendars, company, economy, financials, indices, options, news, and supplemental data.
+    Documentation: [finance.dev](https://finance.dev). Authentication: [OAuth2 guide](https://finance.dev/api-reference/oauth2/guide).
     """
 
     accounts: "Accounts"
     analytics: "Analytics"
-    calendars: "Calendars"
+    calendar: "Calendar"
     chart: "Chart"
     company: "Company"
-    companies: "Companies"
-    watchlists: "Watchlists"
+    watchlist: "WatchlistSDK"
     corporate_actions: "CorporateActions"
     economy: "Economy"
     market: "Market"
-    market_data: "MarketData"
-    etfs: "Etfs"
     etf: "Etf"
     filings: "Filings"
     financials: "Financials"
@@ -180,34 +69,24 @@ class FinanceDev(BaseSDK):
     news: "NewsSDK"
     options: "Options"
     orders: "Orders"
-    prediction_markets: "PredictionMarkets"
-    prediction_market_categories: "PredictionMarketCategories"
     predictions: "Predictions"
-    prediction_historical_data: "PredictionHistoricalData"
-    prediction_orders: "PredictionOrders"
-    predictions_markets: "PredictionsMarkets"
     signals: "Signals"
-    stock_alternative: "StockAlternative"
-    stock_estimates: "StockEstimates"
-    stock_alternatives: "StockAlternatives"
+    alternative_data: "AlternativeData"
+    estimates: "Estimates"
     stocks: "Stocks"
     users: "Users"
-    r"""Basic information about the authenticated user."""
     websocket: "WebSocketSDK"
     _sub_sdk_map = {
         "websocket": ("finance_dev.websocket.sdk", "WebSocketSDK"),
         "accounts": ("finance_dev.accounts", "Accounts"),
         "analytics": ("finance_dev.analytics", "Analytics"),
-        "calendars": ("finance_dev.calendars", "Calendars"),
+        "calendar": ("finance_dev.calendar", "Calendar"),
         "chart": ("finance_dev.chart", "Chart"),
         "company": ("finance_dev.company", "Company"),
-        "companies": ("finance_dev.companies", "Companies"),
-        "watchlists": ("finance_dev.watchlists", "Watchlists"),
+        "watchlist": ("finance_dev.watchlist_sdk", "WatchlistSDK"),
         "corporate_actions": ("finance_dev.corporateactions", "CorporateActions"),
         "economy": ("finance_dev.economy", "Economy"),
         "market": ("finance_dev.market", "Market"),
-        "market_data": ("finance_dev.marketdata", "MarketData"),
-        "etfs": ("finance_dev.etfs", "Etfs"),
         "etf": ("finance_dev.etf", "Etf"),
         "filings": ("finance_dev.filings", "Filings"),
         "financials": ("finance_dev.financials", "Financials"),
@@ -221,22 +100,10 @@ class FinanceDev(BaseSDK):
         "news": ("finance_dev.news_sdk", "NewsSDK"),
         "options": ("finance_dev.options", "Options"),
         "orders": ("finance_dev.orders", "Orders"),
-        "prediction_markets": ("finance_dev.predictionmarkets", "PredictionMarkets"),
-        "prediction_market_categories": (
-            "finance_dev.predictionmarketcategories",
-            "PredictionMarketCategories",
-        ),
         "predictions": ("finance_dev.predictions", "Predictions"),
-        "prediction_historical_data": (
-            "finance_dev.predictionhistoricaldata",
-            "PredictionHistoricalData",
-        ),
-        "prediction_orders": ("finance_dev.predictionorders", "PredictionOrders"),
-        "predictions_markets": ("finance_dev.predictionsmarkets", "PredictionsMarkets"),
         "signals": ("finance_dev.signals", "Signals"),
-        "stock_alternative": ("finance_dev.stockalternative", "StockAlternative"),
-        "stock_estimates": ("finance_dev.stockestimates", "StockEstimates"),
-        "stock_alternatives": ("finance_dev.stockalternatives", "StockAlternatives"),
+        "alternative_data": ("finance_dev.alternativedata", "AlternativeData"),
+        "estimates": ("finance_dev.estimates", "Estimates"),
         "stocks": ("finance_dev.stocks", "Stocks"),
         "users": ("finance_dev.users", "Users"),
     }

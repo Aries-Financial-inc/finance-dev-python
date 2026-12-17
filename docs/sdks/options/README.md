@@ -6,15 +6,15 @@
 
 * [get_activity](#get_activity) - Get Options Activity
 * [get_last_trade](#get_last_trade) - Get Options Last Trade
-* [get_open_close_data](#get_open_close_data) - Get Option Open/Close Data
+* [get_open_close](#get_open_close) - Get Option Open/Close Data
 * [get_previous_day](#get_previous_day) - Get Previous Day Option Data
 * [get_quotes](#get_quotes) - Get Options Quotes
 * [get_chain_snapshot](#get_chain_snapshot) - Get option chain snapshot
-* [get_snapshot](#get_snapshot) - Get option contract snapshot
+* [get_contract_snapshot](#get_contract_snapshot) - Get option contract snapshot
 * [get_trades](#get_trades) - Get Options Trades
 * [get_unusual_activity](#get_unusual_activity) - Get Options Unusual Activity by Symbol
-* [get_contracts](#get_contracts) - Get Options Contract Symbols
-* [get_expiry_dates](#get_expiry_dates) - Get Options Expiry Dates
+* [list_contracts](#list_contracts) - Get Options Contract Symbols
+* [list_expiry_dates](#list_expiry_dates) - Get Options Expiry Dates
 
 ## get_activity
 
@@ -128,7 +128,7 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
 
-## get_open_close_data
+## get_open_close
 
 Retrieve option contract opening and closing prices with intraday trading ranges for specific option contracts.
 
@@ -147,7 +147,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.options.get_open_close_data(ticker="<value>", date_=date.fromisoformat("2024-10-03"))
+    res = fd_client.options.get_open_close(ticker="<value>", date_=date.fromisoformat("2024-10-03"))
 
     assert res.option_open_close_response is not None
 
@@ -393,7 +393,7 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
 
-## get_snapshot
+## get_contract_snapshot
 
 Returns a point-in-time snapshot for a single option contract: details, day bar, last quote, last trade, Greeks, implied volatility, and underlying context when available. This endpoint does not paginate. Responses may be cached for approximately five minutes. Uses the upstream contract snapshot data source.
 
@@ -411,7 +411,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.options.get_snapshot(underlying_asset="AAPL", option_contract="O:AAPL260410C00110000")
+    res = fd_client.options.get_contract_snapshot(underlying_asset="AAPL", option_contract="O:AAPL260410C00110000")
 
     assert res.option_contract_snapshot_response is not None
 
@@ -566,7 +566,7 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
 
-## get_contracts
+## list_contracts
 
 Retrieve all option contract symbols (OCC symbols) for a specific underlying ticker and expiration date. Returns the complete list of available call and put contracts with their strike prices.
 
@@ -585,7 +585,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.options.get_contracts(symbol="<value>", expiry_date=date.fromisoformat("2024-11-10"))
+    res = fd_client.options.list_contracts(symbol="<value>", expiry_date=date.fromisoformat("2024-11-10"))
 
     assert res.option_contracts_response is not None
 
@@ -622,7 +622,7 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
 
-## get_expiry_dates
+## list_expiry_dates
 
 Retrieve all available expiration dates for options contracts of a specific underlying symbol. Returns a list of dates when options for the specified ticker expire.
 
@@ -640,7 +640,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.options.get_expiry_dates(symbol="<value>")
+    res = fd_client.options.list_expiry_dates(symbol="<value>")
 
     assert res.option_expiry_dates_response is not None
 

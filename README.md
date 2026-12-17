@@ -1,146 +1,27 @@
-# finance-dev
+# Finance.dev Python SDK
 
-Developer-friendly & type-safe Python SDK specifically catered to leverage *finance-dev* API.
-
-<!-- <div align="left">
-    <a href="https://www.speakeasy.com/?utm_source=finance-dev&utm_campaign=python"><img src="https://custom-icon-badges.demolab.com/badge/-Built%20By%20Speakeasy-212015?style=for-the-badge&logoColor=FBE331&logo=speakeasy&labelColor=545454" /></a>
-    <a href="https://opensource.org/licenses/MIT">
-        <img src="https://img.shields.io/badge/License-MIT-blue.svg" style="width: 100px; height: 28px;" />
-    </a>
-</div> -->
-
-
-<br /><br />
-<!-- > [!IMPORTANT]
-> This SDK is not yet ready for production use. To complete setup please follow the steps outlined in your [workspace](https://app.speakeasy.com/org/aries/aries). Delete this section before > publishing to a package manager. -->
+Official Python SDK for the Aries API (Finance.dev): trade stocks, ETFs, options and prediction markets, with real-time market data and WebSockets. Docs: [finance.dev/sdks/python](https://finance.dev/sdks/python/overview)
 
 <!-- Start Summary [summary] -->
 ## Summary
 
-Aries API — OpenAPI Specification: OpenAPI Specification for the Aries trading platform API.
+Aries API: Brokerage API for developers and AI agents. Trade stocks, ETFs, options and prediction markets, with real-time market data, research data and a hosted MCP server.
 
-# Authentication
-
-Learn how to authenticate with the Aries API using OAuth2 and manage access tokens in your SDK.
-
-## Overview
-
-The Aries API uses **OAuth2 with Bearer tokens** (JWT format) for authentication. All API requests require a valid access token in the `Authorization` header:
-
-```
-Authorization: Bearer <access_token>
-```
-
-## Providing Client ID and Client Secret (SDK)
-
-When using the generated SDK, provide your **Client ID** and **Client Secret** when you create the API client (e.g. in the constructor or security options). The SDK will use these to obtain and refresh the access token internally; you do not need to manage tokens yourself.
-
-Obtain your OAuth2 credentials from the Aries platform (e.g. Client Center / Manage Account at https://app.aries.com):
-
-- **Client ID** – Your application identifier (pass to SDK client)
-- **Client Secret** – Your application secret key (pass to SDK client; use PKCE for public clients where secret cannot be stored)
-
-## Authentication Flow
-
-### 1. Authorization Code Flow
-
-For server-side or confidential clients:
-
-1. **Redirect the user** to the authorization URL to sign in and consent:
- - **URL:** `https://app.aries.com/oauth2/authorize`
- - **Query params:** `response_type=code`, `client_id`, `redirect_uri`, `scope`, `state`
-
-2. **Exchange the code for tokens** (after user is redirected back with `?code=.`):
- - **POST** `https://api.aries.com/v1/oauth2/token`
- - **Body:** `grant_type=authorization_code`, `code`, `redirect_uri`, `client_id`, `client_secret`
- - Response includes `access_token` and `refresh_token`
-
-3. **Call the API** with the access token: `Authorization: Bearer <access_token>`
-
-### 2. PKCE Flow
-
-For SPAs and mobile apps (public clients that cannot store `client_secret`):
-
-1. Generate a **code_verifier** (random string) and **code_challenge** = BASE64URL(SHA256(code_verifier)).
-2. **Redirect the user** to `https://app.aries.com/oauth2/authorize` with `code_challenge`, `code_challenge_method=S256`, plus `client_id`, `redirect_uri`, `scope`, `state`.
-3. **Exchange the code** at POST `https://api.aries.com/v1/oauth2/token` with `grant_type=authorization_code`, `code`, `redirect_uri`, `client_id`, `code_verifier` (no client_secret).
-4. Use the returned `access_token` as Bearer.
-
-### 3. MFA Verification
-
-If the user has MFA enabled, the authorize step may return `is_mfa: true` and a `next_step_auth_id`. Call **POST** `https://api.aries.com/v1/oauth2/authorize/mfa` with `next_step_auth_id` and `verification_code` (6-digit code). Then continue with **POST** `/v1/oauth2/authorize/confirm` to get the authorization code, and exchange it at `/v1/oauth2/token`.
-
-## Token Management
-
-- **Refresh when expired:** POST `https://api.aries.com/v1/oauth2/token` with `grant_type=refresh_token`, `client_id`, `client_secret`, `refresh_token`.
-- **Using a Bearer token directly:** If you already have an access token, set the header `Authorization: Bearer <access_token>` on every request. The SDK can accept a pre-obtained token and use it until it expires.
-
-## OAuth2 Scopes
-
-Request only the scopes your application needs. Available scopes:
-
-| Scope | Description |
-|-------|-------------|
-| `user:information` | View user profile and personal details |
-| `watchlist:information` | View your watchlists and their symbols |
-| `watchlist:management` | Create, update, replace, and delete your watchlists |
-| `account:information` | View account balances, positions, and transaction history |
-| `order:execution` | Place, modify, and cancel orders |
-| `order:information` | View order history and status |
-| `position:information` | View current positions and holdings |
-| `market:information` | Access live and historical market data |
-| `calendar:information` | Access earnings, economic, and market schedule data |
-| `options:information` | Access options chains and expiration data |
-| `analytics:information` | View analytics, ratings, and market insights |
-| `market:supplemental` | News, company profiles, financials, filings, ETF data, technical analysis |
-
-Specify multiple scopes as a space-separated string, e.g. `account:information order:execution market:information`.
-
-## Security Best Practices
-
-- **Store credentials securely** – Use environment variables or a secrets manager for `client_id` and `client_secret`. Never hardcode them.
-- **Handle token expiration** – Check for 401 responses and refresh the token using the refresh_token, then retry the request.
-- **Use HTTPS** – All authorization and token endpoints must be called over HTTPS.
-- **Validate state** – When using the authorization code flow, validate the `state` parameter on the callback to prevent CSRF.
-
-## Error Handling
-
-- **400 Bad Request** – Invalid or missing parameters, validation failures, or malformed JSON. Response bodies follow the same patterns as other errors (flat `error` string, optional `codes`, nested `error` object, or rarely no body).
-
-- **401 Unauthorized** – Invalid or expired access token; refresh the token or re-authenticate. JSON bodies are not identical on every route: you may see a flat `error` string (sometimes with `codes`), a nested `error` object (`type`, `code`, `message`), or rarely an empty body
-
-- **403 Forbidden** – Insufficient scope or permissions for the requested resource. Error JSON may be flat or nested, like 400/401.
-
-- **404 Not Found** – Resource does not exist or is not visible. Error JSON may be flat or nested.
-
-- **500 / 5xx** – Server or upstream failure; retry with backoff. Do not depend on a single error JSON shape; some responses may have no body.
-
-
----
-
-Endpoints in this spec: health, OAuth2 (authorize, confirm, mfa, token), users, accounts, orders, market data, watchlist, chart, analytics, calendars, company, economy, financials, indices, options, news, and supplemental data.
+Documentation: [finance.dev](https://finance.dev). Authentication: [OAuth2 guide](https://finance.dev/api-reference/oauth2/guide).
 <!-- End Summary [summary] -->
 
 <!-- Start Table of Contents [toc] -->
 ## Table of Contents
 <!-- $toc-max-depth=2 -->
-* [finance-dev](#finance-dev)
-* [Authentication](#authentication)
-  * [Overview](#overview)
-  * [Providing Client ID and Client Secret (SDK)](#providing-client-id-and-client-secret-sdk)
-  * [Authentication Flow](#authentication-flow)
-  * [Token Management](#token-management)
-  * [OAuth2 Scopes](#oauth2-scopes)
-  * [Security Best Practices](#security-best-practices)
-  * [Error Handling](#error-handling)
+* [Finance.dev Python SDK](#financedev-python-sdk)
   * [SDK Installation](#sdk-installation)
   * [IDE Support](#ide-support)
   * [SDK Example Usage](#sdk-example-usage)
-  * [Authentication](#authentication-1)
+  * [Authentication](#authentication)
   * [Available Resources and Operations](#available-resources-and-operations)
   * [Pagination](#pagination)
   * [Retries](#retries)
-  * [Error Handling](#error-handling-1)
+  * [Error Handling](#error-handling)
   * [Server Selection](#server-selection)
   * [Custom HTTP Client](#custom-http-client)
   * [Resource Management](#resource-management)
@@ -325,56 +206,68 @@ with FinanceDev(
 
 * [get_positions](docs/sdks/accounts/README.md#get_positions) - Get Account Positions
 * [get_balance](docs/sdks/accounts/README.md#get_balance) - Get Account Balance
+* [get](docs/sdks/accounts/README.md#get) - Get User Accounts
 
-#### [Accounts.Orders](docs/sdks/accountsorders/README.md)
+### [AlternativeData](docs/sdks/alternativedata/README.md)
 
-* [list_active](docs/sdks/accountsorders/README.md#list_active) - List active orders (v2)
+* [get_bank_branches](docs/sdks/alternativedata/README.md#get_bank_branches) - Get Bank Branch
+* [get_congressional_trading](docs/sdks/alternativedata/README.md#get_congressional_trading) - Get Congressional Trading
+* [get_covid19_us](docs/sdks/alternativedata/README.md#get_covid19_us) - Get COVID-19 US
+* [get_earnings_call_live](docs/sdks/alternativedata/README.md#get_earnings_call_live) - Get Earnings Call Live
+* [get_earnings_quality_score](docs/sdks/alternativedata/README.md#get_earnings_quality_score) - Get Earnings Quality Score
+* [get_company_esg](docs/sdks/alternativedata/README.md#get_company_esg) - Get Company ESG
+* [get_fda_advisory](docs/sdks/alternativedata/README.md#get_fda_advisory) - Get FDA Advisory Committee Calendar
+* [get_historical_esg](docs/sdks/alternativedata/README.md#get_historical_esg) - Get Historical ESG
+* [get_investment_theme](docs/sdks/alternativedata/README.md#get_investment_theme) - Get Investment Theme
+* [get_lobbying](docs/sdks/alternativedata/README.md#get_lobbying) - Get Lobbying
+* [get_presentation](docs/sdks/alternativedata/README.md#get_presentation) - Get Company Presentation
+* [get_social_sentiment](docs/sdks/alternativedata/README.md#get_social_sentiment) - Get Social Sentiment
+* [get_supply_chain](docs/sdks/alternativedata/README.md#get_supply_chain) - Get Supply Chain
+* [get_transcripts](docs/sdks/alternativedata/README.md#get_transcripts) - Get Transcript by ID
+* [list_transcripts](docs/sdks/alternativedata/README.md#list_transcripts) - Get Transcripts List
+* [get_usa_spending](docs/sdks/alternativedata/README.md#get_usa_spending) - Get USA Spending
+* [get_uspto_patents](docs/sdks/alternativedata/README.md#get_uspto_patents) - Get USPTO Patent
+* [get_visa_applications](docs/sdks/alternativedata/README.md#get_visa_applications) - Get Visa Application (H1-B)
 
 ### [Analytics](docs/sdks/analytics/README.md)
 
 * [get_insights](docs/sdks/analytics/README.md#get_insights) - Get Analyst Insights
 * [get_market_breadth](docs/sdks/analytics/README.md#get_market_breadth) - Get Market Breadth
 * [get_net_inflow](docs/sdks/analytics/README.md#get_net_inflow) - Get Net Inflow
-* [get](docs/sdks/analytics/README.md#get) - Get Analyst Ratings
+* [get_ratings](docs/sdks/analytics/README.md#get_ratings) - Get Analyst Ratings
 * [get_sector_tickers](docs/sdks/analytics/README.md#get_sector_tickers) - Get Sector Tickers
 * [get_sector_wise_change](docs/sdks/analytics/README.md#get_sector_wise_change) - Get Sector-wise Change
 * [get_top_gainers](docs/sdks/analytics/README.md#get_top_gainers) - Get Top Gaining Stocks
 * [get_top_losers](docs/sdks/analytics/README.md#get_top_losers) - Get Top Losing Stocks
+* [get_top_active](docs/sdks/analytics/README.md#get_top_active) - Get Most Active Stocks
 * [get_options_etfs_top_volume](docs/sdks/analytics/README.md#get_options_etfs_top_volume) - Get Top ETF Options by Volume
 * [get_options_stocks_top_gainers](docs/sdks/analytics/README.md#get_options_stocks_top_gainers) - Get Top Stock Options by Gains
 * [get_top_volume_options](docs/sdks/analytics/README.md#get_top_volume_options) - Get Top Stock Options by Volume
-* [stock_screener](docs/sdks/analytics/README.md#stock_screener) - Stock Screener
+* [screen_stocks](docs/sdks/analytics/README.md#screen_stocks) - Stock Screener
 
-#### [Analytics.TopMostActive](docs/sdks/topmostactive/README.md)
+### [Calendar](docs/sdks/calendar/README.md)
 
-* [list](docs/sdks/topmostactive/README.md#list) - Get Most Active Stocks
-
-### [Calendars](docs/sdks/calendars/README.md)
-
-* [get_conference_calls](docs/sdks/calendars/README.md#get_conference_calls) - Get Conference Calls
-* [get_earnings](docs/sdks/calendars/README.md#get_earnings) - Get Earnings Calendar
-* [get_economics](docs/sdks/calendars/README.md#get_economics) - Get Economics Calendar
-* [get_historical_data](docs/sdks/calendars/README.md#get_historical_data) - Get Historical Economic Data
-* [get_mergers_and_acquisitions](docs/sdks/calendars/README.md#get_mergers_and_acquisitions) - Get Mergers & Acquisitions
+* [get_conference_calls](docs/sdks/calendar/README.md#get_conference_calls) - Get Conference Calls
+* [get_earnings](docs/sdks/calendar/README.md#get_earnings) - Get Earnings Calendar
+* [get_economics](docs/sdks/calendar/README.md#get_economics) - Get Economics Calendar
+* [get_historical](docs/sdks/calendar/README.md#get_historical) - Get Historical Economic Data
+* [get_mergers_and_acquisitions](docs/sdks/calendar/README.md#get_mergers_and_acquisitions) - Get Mergers & Acquisitions
 
 ### [Chart](docs/sdks/chart/README.md)
 
 * [get_config](docs/sdks/chart/README.md#get_config) - Get Chart Configuration
 * [get_history](docs/sdks/chart/README.md#get_history) - Get Historical Chart Data
 * [get_quotes](docs/sdks/chart/README.md#get_quotes) - Get Real-Time Quotes
-* [search_symbols](docs/sdks/chart/README.md#search_symbols) - Search Symbols
-* [get_symbols](docs/sdks/chart/README.md#get_symbols) - Get Symbol Information
+* [search](docs/sdks/chart/README.md#search) - Search Symbols
+* [get_symbol_info](docs/sdks/chart/README.md#get_symbol_info) - Get Symbol Information
 * [get_tick_based](docs/sdks/chart/README.md#get_tick_based) - Get Tick-Based Chart Data
 * [get_time](docs/sdks/chart/README.md#get_time) - Get Server Time
 
-### [Companies](docs/sdks/companies/README.md)
-
-* [get_peers](docs/sdks/companies/README.md#get_peers) - Get Company Peers
-
 ### [Company](docs/sdks/company/README.md)
 
-* [get_executive](docs/sdks/company/README.md#get_executive) - Get Company Executives
-* [get_financial_metrics](docs/sdks/company/README.md#get_financial_metrics) - Get Company Financial Metrics
+* [get_executives](docs/sdks/company/README.md#get_executives) - Get Company Executives
+* [get_metrics](docs/sdks/company/README.md#get_metrics) - Get Company Financial Metrics
+* [get_peers](docs/sdks/company/README.md#get_peers) - Get Company Peers
 * [get_profile](docs/sdks/company/README.md#get_profile) - Get Company Profile
 
 ### [CorporateActions](docs/sdks/corporateactions/README.md)
@@ -383,7 +276,7 @@ with FinanceDev(
 * [get_ipo_calendar](docs/sdks/corporateactions/README.md#get_ipo_calendar) - Get IPO Calendar
 * [get_spinoffs](docs/sdks/corporateactions/README.md#get_spinoffs) - Get Corporate Spinoffs
 * [get_tender_offers](docs/sdks/corporateactions/README.md#get_tender_offers) - Get Tender Offers
-* [get_stock_split](docs/sdks/corporateactions/README.md#get_stock_split) - Get Stock Split History
+* [get_splits](docs/sdks/corporateactions/README.md#get_splits) - Get Stock Split History
 
 ### [Economy](docs/sdks/economy/README.md)
 
@@ -391,15 +284,22 @@ with FinanceDev(
 * [get_inflation_expectations](docs/sdks/economy/README.md#get_inflation_expectations) - Get Latest Inflation Expectations
 * [get_treasury_yields](docs/sdks/economy/README.md#get_treasury_yields) - Get Latest Treasury Yields
 
+### [Estimates](docs/sdks/estimates/README.md)
+
+* [get_earnings_surprises](docs/sdks/estimates/README.md#get_earnings_surprises) - Get Earnings Surprises
+* [get_ebit](docs/sdks/estimates/README.md#get_ebit) - Get EBIT Estimates
+* [get_ebitda](docs/sdks/estimates/README.md#get_ebitda) - Get EBITDA Estimates
+* [get_eps](docs/sdks/estimates/README.md#get_eps) - Get EPS Estimates
+* [get_price_target](docs/sdks/estimates/README.md#get_price_target) - Get Analyst Price Targets
+* [get_revenue](docs/sdks/estimates/README.md#get_revenue) - Get Revenue Estimates
+* [get_upgrades_downgrades](docs/sdks/estimates/README.md#get_upgrades_downgrades) - Get Analyst Upgrades & Downgrades
+
 ### [Etf](docs/sdks/etf/README.md)
 
+* [get_country_allocation](docs/sdks/etf/README.md#get_country_allocation) - Get ETF Country Allocation
 * [get_holdings](docs/sdks/etf/README.md#get_holdings) - Get ETF Holdings
 * [get_profile](docs/sdks/etf/README.md#get_profile) - Get ETF Profile
-* [get_sector](docs/sdks/etf/README.md#get_sector) - Get ETF Sector Allocation
-
-### [Etfs](docs/sdks/etfs/README.md)
-
-* [get_country_allocation](docs/sdks/etfs/README.md#get_country_allocation) - Get ETF Country Allocation
+* [get_sector_allocation](docs/sdks/etf/README.md#get_sector_allocation) - Get ETF Sector Allocation
 
 ### [Filings](docs/sdks/filings/README.md)
 
@@ -408,6 +308,7 @@ with FinanceDev(
 
 ### [Financials](docs/sdks/financials/README.md)
 
+* [get_cash_flow_statements](docs/sdks/financials/README.md#get_cash_flow_statements) - Get Cash Flow Statements
 * [get_income_statements](docs/sdks/financials/README.md#get_income_statements) - Get Income Statements
 * [get_ratios](docs/sdks/financials/README.md#get_ratios) - Get Financial Ratios
 * [get_reported](docs/sdks/financials/README.md#get_reported) - Get Reported Financials
@@ -416,15 +317,11 @@ with FinanceDev(
 * [get_short_volume](docs/sdks/financials/README.md#get_short_volume) - Get Short Volume Data
 * [get_statements](docs/sdks/financials/README.md#get_statements) - Get Financial Statements
 
-#### [Financials.CashFlowStatements](docs/sdks/cashflowstatements/README.md)
-
-* [get](docs/sdks/cashflowstatements/README.md#get) - Get Cash Flow Statements
-
 ### [Indices](docs/sdks/indices/README.md)
 
 * [get_bar](docs/sdks/indices/README.md#get_bar) - Get Index Bar Data
 * [get_bars](docs/sdks/indices/README.md#get_bars) - Get Index Bars Data
-* [get_by_group](docs/sdks/indices/README.md#get_by_group) - Get Indices By Group
+* [list_by_group](docs/sdks/indices/README.md#list_by_group) - Get Indices By Group
 * [get_chart_bars](docs/sdks/indices/README.md#get_chart_bars) - Get Index Chart Data
 * [get_groups](docs/sdks/indices/README.md#get_groups) - Get Index Groups
 * [list](docs/sdks/indices/README.md#list) - Get Index List
@@ -439,22 +336,16 @@ with FinanceDev(
 ### [Market](docs/sdks/market/README.md)
 
 * [get_etb_list](docs/sdks/market/README.md#get_etb_list) - Get Easy-to-Borrow List
+* [search_etb_symbols](docs/sdks/market/README.md#search_etb_symbols) - Search Easy-to-Borrow Symbols
 * [get_holidays](docs/sdks/market/README.md#get_holidays) - Get Market Holidays
 * [get_status](docs/sdks/market/README.md#get_status) - Get Market Status
-
-#### [Market.Equities](docs/sdks/equities/README.md)
-
-* [get_details](docs/sdks/equities/README.md#get_details) - Get equity details
-
-### [MarketData](docs/sdks/marketdata/README.md)
-
-* [search_etb_symbols](docs/sdks/marketdata/README.md#search_etb_symbols) - Search Easy-to-Borrow Symbols
-* [get_option_details](docs/sdks/marketdata/README.md#get_option_details) - Get option details
-* [search_symbols](docs/sdks/marketdata/README.md#search_symbols) - Search Symbols
+* [get_equity_details](docs/sdks/market/README.md#get_equity_details) - Get equity details
+* [get_option_details](docs/sdks/market/README.md#get_option_details) - Get option details
+* [search](docs/sdks/market/README.md#search) - Search Symbols
 
 ### [News](docs/sdks/newssdk/README.md)
 
-* [list](docs/sdks/newssdk/README.md#list) - Get Market News
+* [get](docs/sdks/newssdk/README.md#get) - Get Market News
 * [get_sentiment](docs/sdks/newssdk/README.md#get_sentiment) - Get News Sentiment
 * [get_by_id](docs/sdks/newssdk/README.md#get_by_id) - Get News by ID
 
@@ -462,118 +353,71 @@ with FinanceDev(
 
 * [get_activity](docs/sdks/options/README.md#get_activity) - Get Options Activity
 * [get_last_trade](docs/sdks/options/README.md#get_last_trade) - Get Options Last Trade
-* [get_open_close_data](docs/sdks/options/README.md#get_open_close_data) - Get Option Open/Close Data
+* [get_open_close](docs/sdks/options/README.md#get_open_close) - Get Option Open/Close Data
 * [get_previous_day](docs/sdks/options/README.md#get_previous_day) - Get Previous Day Option Data
 * [get_quotes](docs/sdks/options/README.md#get_quotes) - Get Options Quotes
 * [get_chain_snapshot](docs/sdks/options/README.md#get_chain_snapshot) - Get option chain snapshot
-* [get_snapshot](docs/sdks/options/README.md#get_snapshot) - Get option contract snapshot
+* [get_contract_snapshot](docs/sdks/options/README.md#get_contract_snapshot) - Get option contract snapshot
 * [get_trades](docs/sdks/options/README.md#get_trades) - Get Options Trades
 * [get_unusual_activity](docs/sdks/options/README.md#get_unusual_activity) - Get Options Unusual Activity by Symbol
-* [get_contracts](docs/sdks/options/README.md#get_contracts) - Get Options Contract Symbols
-* [get_expiry_dates](docs/sdks/options/README.md#get_expiry_dates) - Get Options Expiry Dates
+* [list_contracts](docs/sdks/options/README.md#list_contracts) - Get Options Contract Symbols
+* [list_expiry_dates](docs/sdks/options/README.md#list_expiry_dates) - Get Options Expiry Dates
 
 ### [Orders](docs/sdks/orders/README.md)
 
-* [create](docs/sdks/orders/README.md#create) - Place an order
+* [place](docs/sdks/orders/README.md#place) - Place an order
 * [cancel](docs/sdks/orders/README.md#cancel) - Cancel an order
 * [preview](docs/sdks/orders/README.md#preview) - Preview order
 * [replace](docs/sdks/orders/README.md#replace) - Replace an order
-* [get_history](docs/sdks/orders/README.md#get_history) - List order history (v2)
+* [list_active](docs/sdks/orders/README.md#list_active) - List active orders (v2)
+* [list_history](docs/sdks/orders/README.md#list_history) - List order history (v2)
+* [place_advanced_order](docs/sdks/orders/README.md#place_advanced_order) - Place an advanced order
 
 ### [Ownership](docs/sdks/ownership/README.md)
 
-* [get_institutional](docs/sdks/ownership/README.md#get_institutional) - Get Institutional Ownership
-* [get_portfolio](docs/sdks/ownership/README.md#get_portfolio) - Get Institutional Portfolio
+* [get](docs/sdks/ownership/README.md#get) - Get Institutional Ownership
+* [get_institutional_portfolio](docs/sdks/ownership/README.md#get_institutional_portfolio) - Get Institutional Portfolio
 * [get_data](docs/sdks/ownership/README.md#get_data) - Get Company Ownership Data
-* [get_fund_data](docs/sdks/ownership/README.md#get_fund_data) - Get Fund Ownership Data
+* [get_fund](docs/sdks/ownership/README.md#get_fund) - Get Fund Ownership Data
 * [get_insider_transactions](docs/sdks/ownership/README.md#get_insider_transactions) - Get Insider Transactions
 
-### [PredictionHistoricalData](docs/sdks/predictionhistoricaldata/README.md)
+### [Predictions.History](docs/sdks/history/README.md)
 
-* [get](docs/sdks/predictionhistoricaldata/README.md#get) - Get historical ticks for a single symbol
+* [get](docs/sdks/history/README.md#get) - Get historical ticks for a single symbol
+* [batch_get](docs/sdks/history/README.md#batch_get) - Batch historical ticks for up to 5 symbols
 
-### [PredictionMarketCategories](docs/sdks/predictionmarketcategories/README.md)
+### [Predictions.Markets](docs/sdks/markets/README.md)
 
-* [list](docs/sdks/predictionmarketcategories/README.md#list) - List prediction market categories
-
-### [PredictionMarkets](docs/sdks/predictionmarkets/README.md)
-
-* [get_base_event](docs/sdks/predictionmarkets/README.md#get_base_event) - Get a base event with its events and each event's contracts
-* [get_event_contracts](docs/sdks/predictionmarkets/README.md#get_event_contracts) - Get an event and all contracts under it
-
-### [PredictionOrders](docs/sdks/predictionorders/README.md)
-
-* [create](docs/sdks/predictionorders/README.md#create) - Place prediction order
-* [get](docs/sdks/predictionorders/README.md#get) - Get prediction order
-
-### [Predictions](docs/sdks/predictions/README.md)
-
-* [batch_get](docs/sdks/predictions/README.md#batch_get) - Batch historical ticks for up to 5 symbols
-* [list_orders](docs/sdks/predictions/README.md#list_orders) - List current prediction orders
-
-#### [Predictions.Markets](docs/sdks/markets/README.md)
-
+* [get_base_event](docs/sdks/markets/README.md#get_base_event) - Get a base event with its events and each event's contracts
+* [list_categories](docs/sdks/markets/README.md#list_categories) - List prediction market categories
 * [get_election_map](docs/sdks/markets/README.md#get_election_map) - Get every race of an election cycle with its candidates' prices
+* [get_event_contracts](docs/sdks/markets/README.md#get_event_contracts) - Get an event and all contracts under it
+* [search](docs/sdks/markets/README.md#search) - Search contracts, events or base events
 
-#### [Predictions.Orders](docs/sdks/predictionsorders/README.md)
+### [Predictions.Orders](docs/sdks/predictionsorders/README.md)
 
-* [list_prediction_order_history](docs/sdks/predictionsorders/README.md#list_prediction_order_history) - List prediction order history
-* [list_prediction_mass_cancels](docs/sdks/predictionsorders/README.md#list_prediction_mass_cancels) - List prediction mass cancels
-* [mass_cancel_prediction_orders](docs/sdks/predictionsorders/README.md#mass_cancel_prediction_orders) - Mass cancel prediction orders
-* [get_prediction_mass_cancel](docs/sdks/predictionsorders/README.md#get_prediction_mass_cancel) - Get prediction mass cancel
-* [replace_prediction_order](docs/sdks/predictionsorders/README.md#replace_prediction_order) - Replace prediction order
-* [cancel_prediction_order](docs/sdks/predictionsorders/README.md#cancel_prediction_order) - Cancel prediction order
-
-### [PredictionsMarkets](docs/sdks/predictionsmarkets/README.md)
-
-* [search](docs/sdks/predictionsmarkets/README.md#search) - Search contracts, events or base events
+* [list](docs/sdks/predictionsorders/README.md#list) - List current prediction orders
+* [place](docs/sdks/predictionsorders/README.md#place) - Place prediction order
+* [list_history](docs/sdks/predictionsorders/README.md#list_history) - List prediction order history
+* [list_mass_cancels](docs/sdks/predictionsorders/README.md#list_mass_cancels) - List prediction mass cancels
+* [mass_cancel](docs/sdks/predictionsorders/README.md#mass_cancel) - Mass cancel prediction orders
+* [get_mass_cancel](docs/sdks/predictionsorders/README.md#get_mass_cancel) - Get prediction mass cancel
+* [get_order](docs/sdks/predictionsorders/README.md#get_order) - Get prediction order
+* [replace](docs/sdks/predictionsorders/README.md#replace) - Replace prediction order
+* [cancel](docs/sdks/predictionsorders/README.md#cancel) - Cancel prediction order
 
 ### [Signals](docs/sdks/signals/README.md)
 
 * [get_bull_bear](docs/sdks/signals/README.md#get_bull_bear) - Get Bull & Bear Analysis
 
-### [StockAlternative](docs/sdks/stockalternative/README.md)
-
-* [get_bank_branch](docs/sdks/stockalternative/README.md#get_bank_branch) - Get Bank Branch
-* [get_congressional_trading](docs/sdks/stockalternative/README.md#get_congressional_trading) - Get Congressional Trading
-* [get_covid19_us](docs/sdks/stockalternative/README.md#get_covid19_us) - Get COVID-19 US
-* [get_earnings_call_live](docs/sdks/stockalternative/README.md#get_earnings_call_live) - Get Earnings Call Live
-* [get_earnings_quality_score](docs/sdks/stockalternative/README.md#get_earnings_quality_score) - Get Earnings Quality Score
-* [get_esg](docs/sdks/stockalternative/README.md#get_esg) - Get Company ESG
-* [get_fda_advisory_committee_calendar](docs/sdks/stockalternative/README.md#get_fda_advisory_committee_calendar) - Get FDA Advisory Committee Calendar
-* [get_historical_esg](docs/sdks/stockalternative/README.md#get_historical_esg) - Get Historical ESG
-* [get_investment_theme](docs/sdks/stockalternative/README.md#get_investment_theme) - Get Investment Theme
-* [get_presentation](docs/sdks/stockalternative/README.md#get_presentation) - Get Company Presentation
-* [get_social_sentiment](docs/sdks/stockalternative/README.md#get_social_sentiment) - Get Social Sentiment
-* [get_supply_chain](docs/sdks/stockalternative/README.md#get_supply_chain) - Get Supply Chain
-* [get_transcripts_list](docs/sdks/stockalternative/README.md#get_transcripts_list) - Get Transcripts List
-* [get_usa_spending](docs/sdks/stockalternative/README.md#get_usa_spending) - Get USA Spending
-* [get_uspto_patent](docs/sdks/stockalternative/README.md#get_uspto_patent) - Get USPTO Patent
-* [get_visa_application](docs/sdks/stockalternative/README.md#get_visa_application) - Get Visa Application (H1-B)
-
-### [StockAlternatives](docs/sdks/stockalternatives/README.md)
-
-* [get_lobbying](docs/sdks/stockalternatives/README.md#get_lobbying) - Get Lobbying
-* [get_transcripts](docs/sdks/stockalternatives/README.md#get_transcripts) - Get Transcript by ID
-
-### [StockEstimates](docs/sdks/stockestimates/README.md)
-
-* [get_earnings](docs/sdks/stockestimates/README.md#get_earnings) - Get Earnings Surprises
-* [get_ebit_estimate](docs/sdks/stockestimates/README.md#get_ebit_estimate) - Get EBIT Estimates
-* [get_ebitda_estimate](docs/sdks/stockestimates/README.md#get_ebitda_estimate) - Get EBITDA Estimates
-* [get_eps_estimate](docs/sdks/stockestimates/README.md#get_eps_estimate) - Get EPS Estimates
-* [get_price_target](docs/sdks/stockestimates/README.md#get_price_target) - Get Analyst Price Targets
-* [get_revenue_estimate](docs/sdks/stockestimates/README.md#get_revenue_estimate) - Get Revenue Estimates
-* [get_upgrade_downgrade](docs/sdks/stockestimates/README.md#get_upgrade_downgrade) - Get Analyst Upgrades & Downgrades
-
 ### [Stocks](docs/sdks/stocks/README.md)
 
 * [get_aggregates](docs/sdks/stocks/README.md#get_aggregates) - Get Aggregate Bars
-* [get_daily_summary](docs/sdks/stocks/README.md#get_daily_summary) - Get Daily Market Summary
+* [get_market_summary](docs/sdks/stocks/README.md#get_market_summary) - Get Daily Market Summary
 * [get_last_quote](docs/sdks/stocks/README.md#get_last_quote) - Get Last Quote (NBBO)
 * [get_last_trade](docs/sdks/stocks/README.md#get_last_trade) - Get Last Trade
 * [get_open_close](docs/sdks/stocks/README.md#get_open_close) - Get Daily Ticker Summary
-* [get_prev_day](docs/sdks/stocks/README.md#get_prev_day) - Get Previous Day Bar
+* [get_previous_day](docs/sdks/stocks/README.md#get_previous_day) - Get Previous Day Bar
 * [get_quotes](docs/sdks/stocks/README.md#get_quotes) - Get Stock Quotes (NBBO)
 * [get_snapshot](docs/sdks/stocks/README.md#get_snapshot) - Get Full Market Snapshot
 * [get_trades](docs/sdks/stocks/README.md#get_trades) - Get Stock Trades
@@ -582,26 +426,22 @@ with FinanceDev(
 ### [TechnicalAnalysis](docs/sdks/technicalanalysissdk/README.md)
 
 * [get_indicator](docs/sdks/technicalanalysissdk/README.md#get_indicator) - Get Technical Indicator Data
-* [get_pattern](docs/sdks/technicalanalysissdk/README.md#get_pattern) - Get Technical Patterns
+* [get_patterns](docs/sdks/technicalanalysissdk/README.md#get_patterns) - Get Technical Patterns
 * [get_support_resistance](docs/sdks/technicalanalysissdk/README.md#get_support_resistance) - Get Support & Resistance Levels
-* [get_technical_indicator](docs/sdks/technicalanalysissdk/README.md#get_technical_indicator) - Get Aggregate Technical Indicators
+* [get_aggregate_indicators](docs/sdks/technicalanalysissdk/README.md#get_aggregate_indicators) - Get Aggregate Technical Indicators
 
 ### [Users](docs/sdks/users/README.md)
 
-* [get_user_info](docs/sdks/users/README.md#get_user_info) - Get User Info
+* [get_info](docs/sdks/users/README.md#get_info) - Get User Info
 
-### [Users.Accounts](docs/sdks/usersaccounts/README.md)
+### [Watchlist](docs/sdks/watchlistsdk/README.md)
 
-* [list](docs/sdks/usersaccounts/README.md#list) - Get User Accounts
-
-### [Watchlists](docs/sdks/watchlists/README.md)
-
-* [list](docs/sdks/watchlists/README.md#list) - List Watchlists
-* [create](docs/sdks/watchlists/README.md#create) - Create Watchlist
-* [replace_all](docs/sdks/watchlists/README.md#replace_all) - Replace All Watchlists
-* [delete](docs/sdks/watchlists/README.md#delete) - Delete Watchlist
-* [get](docs/sdks/watchlists/README.md#get) - Get Watchlist
-* [update](docs/sdks/watchlists/README.md#update) - Update Watchlist
+* [list](docs/sdks/watchlistsdk/README.md#list) - List Watchlists
+* [create](docs/sdks/watchlistsdk/README.md#create) - Create Watchlist
+* [replace_all](docs/sdks/watchlistsdk/README.md#replace_all) - Replace All Watchlists
+* [delete](docs/sdks/watchlistsdk/README.md#delete) - Delete Watchlist
+* [get](docs/sdks/watchlistsdk/README.md#get) - Get Watchlist
+* [update_watchlist](docs/sdks/watchlistsdk/README.md#update_watchlist) - Update Watchlist
 
 </details>
 <!-- End Available Resources and Operations [operations] -->
@@ -625,7 +465,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.accounts.orders.list_active(id="TEST-ACCOUNT-001", limit=50, cursor=0)
+    res = fd_client.analytics.get_insights()
 
     while res is not None:
         # Handle items
@@ -741,8 +581,8 @@ with FinanceDev(
 ### Error Classes
 **Primary errors:**
 * [`FinanceDevAPIError`](./src/finance_dev/errors/financedevapierror.py): The base class for HTTP error responses.
-  * [`ErrorResponse`](./src/finance_dev/errors/errorresponse.py): Flat error body: an `error` string, with optional structured `codes` and additional `metadata`. *
   * [`AuthenticationErrorEnvelope`](./src/finance_dev/errors/authenticationerrorenvelope.py): JSON envelope where `error` is a nested object (`type`, `code`, `message`, …). Many services use this shape for 400, 401, 403, 404, and 5xx when using the shared HTTP error format. *
+  * [`ErrorResponse`](./src/finance_dev/errors/errorresponse.py): Flat error body: an `error` string, with optional structured `codes` and additional `metadata`. *
 
 <details><summary>Less common errors (7)</summary>
 
@@ -755,8 +595,8 @@ with FinanceDev(
 
 
 **Inherit from [`FinanceDevAPIError`](./src/finance_dev/errors/financedevapierror.py)**:
-* [`PredOrdersErrorEnvelope`](./src/finance_dev/errors/predorderserrorenvelope.py): Invalid request. `INVALID_ORDER` carries the reason in `message`; on placement this includes refusals from order entry and the venue (price, tick size, account setup). Applicable to 9 of 159 methods.*
-* [`ErrorEnvelope`](./src/finance_dev/errors/errorenvelope.py): Prediction-market error envelope. Returned by historical-data and prediction-market reference endpoints on 400/404/500/502. Applicable to 7 of 159 methods.*
+* [`PredOrdersErrorEnvelope`](./src/finance_dev/errors/predorderserrorenvelope.py): Invalid request. `INVALID_ORDER` carries the reason in `message`; on placement this includes refusals from order entry and the venue (price, tick size, account setup). Applicable to 9 of 160 methods.*
+* [`ErrorEnvelope`](./src/finance_dev/errors/errorenvelope.py): Prediction-market error envelope. Returned by historical-data and prediction-market reference endpoints on 400/404/500/502. Applicable to 7 of 160 methods.*
 * [`ResponseValidationError`](./src/finance_dev/errors/responsevalidationerror.py): Type mismatch between the response data and the expected Pydantic model. Provides access to the Pydantic validation error via the `cause` attribute.
 
 </details>

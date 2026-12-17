@@ -35,8 +35,9 @@ generation:
     generateTests: true
     generateNewTests: true
     skipResponseBodyAssertions: false
+  repoUrl: https://github.com/Aries-Financial-inc/finance-dev-python
 python:
-  version: 0.10.0
+  version: 0.11.0
   additionalDependencies:
     dev:
       pytest: '>=8.0.0'
@@ -48,13 +49,14 @@ python:
     - object
   asyncMode: both
   authors:
-    - Aries Financial
+    - aries.com
   baseErrorName: FinanceDevAPIError
   bodyVariantOverloads: false
   clientServerStatusCodesAsErrors: true
   constFieldCasing: upper
   defaultErrorName: APIError
-  description: Python Client SDK to interact with finance.dev.
+  description: 'Official Python SDK for the Aries API (Finance.dev): trade stocks, ETFs, options and prediction markets, with real-time market data and WebSockets.'
+  documentationUrl: https://finance.dev/sdks/python/overview
   durationFormat: false
   enableCustomCodeRegions: false
   enumFormat: enum
@@ -72,6 +74,7 @@ python:
   flatteningOrder: parameters-first
   forwardCompatibleEnumsByDefault: false
   forwardCompatibleUnionsByDefault: "false"
+  homepage: https://finance.dev
   httpClientLibrary: httpx
   imports:
     option: openapi
@@ -84,7 +87,7 @@ python:
   inferUnionDiscriminators: true
   inputModelSuffix: input
   inputTypedDictSuffix: TypedDict
-  license: ""
+  license: Apache-2.0
   maxMethodParams: 999
   methodArguments: infer-optional-args
   methodTimeoutArgument: timeout-ms

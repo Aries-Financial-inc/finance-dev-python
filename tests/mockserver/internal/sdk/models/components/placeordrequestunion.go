@@ -12,8 +12,6 @@ import (
 type PlaceOrdRequest2 struct {
 	// Account identifier; provide accountId or tradingAccountId. Both may be supplied.
 	AccountID *string `json:"accountId,omitempty"`
-	// Optional identifier from your app. Send this when you want to tag orders by app, user, strategy, or integration for your own reconciliation.
-	ClientID *string `json:"clientId,omitempty"`
 	// Three-letter currency code for the order. Use USD for U.S. dollar orders unless your integration supports another currency.
 	Currency *string `json:"currency,omitempty"`
 	// Option legs for single-leg or multi-leg option orders. Omit this field for equity orders. Send 1 leg for a single option contract or 2 to 4 legs for a spread or other multi-leg strategy.
@@ -67,13 +65,6 @@ func (o *PlaceOrdRequest2) GetAccountID() *string {
 		return nil
 	}
 	return o.AccountID
-}
-
-func (o *PlaceOrdRequest2) GetClientID() *string {
-	if o == nil {
-		return nil
-	}
-	return o.ClientID
 }
 
 func (o *PlaceOrdRequest2) GetCurrency() *string {
@@ -149,8 +140,6 @@ func (o *PlaceOrdRequest2) GetType() OrderTypeEnum {
 type PlaceOrdRequest1 struct {
 	// Account identifier; provide accountId or tradingAccountId. Both may be supplied.
 	AccountID string `json:"accountId"`
-	// Optional identifier from your app. Send this when you want to tag orders by app, user, strategy, or integration for your own reconciliation.
-	ClientID *string `json:"clientId,omitempty"`
 	// Three-letter currency code for the order. Use USD for U.S. dollar orders unless your integration supports another currency.
 	Currency *string `json:"currency,omitempty"`
 	// Option legs for single-leg or multi-leg option orders. Omit this field for equity orders. Send 1 leg for a single option contract or 2 to 4 legs for a spread or other multi-leg strategy.
@@ -204,13 +193,6 @@ func (o *PlaceOrdRequest1) GetAccountID() string {
 		return ""
 	}
 	return o.AccountID
-}
-
-func (o *PlaceOrdRequest1) GetClientID() *string {
-	if o == nil {
-		return nil
-	}
-	return o.ClientID
 }
 
 func (o *PlaceOrdRequest1) GetCurrency() *string {

@@ -20,7 +20,7 @@ def test_users_get_user_info():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.users.get_user_info()
+        res = fd_client.users.get_info()
         assert res.http_meta is not None
         assert res.http_meta.response is not None
         assert res.http_meta.response.status_code == 200

@@ -22,10 +22,9 @@ def test_orders_place_order():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.orders.create(
+        res = fd_client.orders.place(
             request={
                 "account_id": "<id>",
-                "client_id": "CLIENT-001",
                 "currency": "USD",
                 "legs": [
                     {
@@ -83,7 +82,7 @@ def test_orders_place_order_equity_market():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.orders.create(
+        res = fd_client.orders.place(
             request={
                 "qty": "10",
                 "side": models.OrderSideEnum.BUY,
@@ -127,7 +126,7 @@ def test_orders_place_order_equity_limit():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.orders.create(
+        res = fd_client.orders.place(
             request={
                 "price": "150.00",
                 "qty": "10",
@@ -172,7 +171,7 @@ def test_orders_place_order_single_leg_call():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.orders.create(
+        res = fd_client.orders.place(
             request={
                 "legs": [
                     {
@@ -228,7 +227,7 @@ def test_orders_place_order_vertical_spread():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.orders.create(
+        res = fd_client.orders.place(
             request={
                 "legs": [
                     {
@@ -410,7 +409,7 @@ def test_orders_preview_order():
 
         res = fd_client.orders.preview(
             request={
-                "client_id": "CLIENT-001",
+                "account_id": "<id>",
                 "currency": "USD",
                 "legs": [
                     {
@@ -659,7 +658,7 @@ def test_orders_preview_order_equity_preview():
 
         res = fd_client.orders.preview(
             request={
-                "client_id": "CLIENT-001",
+                "account_id": "<id>",
                 "currency": "USD",
                 "legs": [
                     {
@@ -717,8 +716,6 @@ def test_orders_preview_order_option_preview():
 
         res = fd_client.orders.preview(
             request={
-                "account_id": "<id>",
-                "client_id": "CLIENT-001",
                 "currency": "USD",
                 "legs": [
                     {
@@ -900,6 +897,37 @@ def test_orders_replace_order():
         )
 
 
+def test_orders_list_active_orders():
+    test_http_client = create_test_http_client("listActiveOrders")
+
+    with FinanceDev(
+        server_url=os.getenv("TEST_SERVER_URL", "http://localhost:18080"),
+        client=test_http_client,
+        security=models.Security(
+            client_id="<YOUR_CLIENT_ID_HERE>",
+            client_secret="<YOUR_CLIENT_SECRET_HERE>",
+            token_url="/_mockserver/oauth2/token",
+        ),
+    ) as fd_client:
+        assert fd_client is not None
+
+        res = fd_client.orders.list_active(id="TEST-ACCOUNT-001", limit=50, cursor=0)
+        assert res.http_meta is not None
+        assert res.http_meta.response is not None
+        assert res.http_meta.response.status_code == 200
+        assert res.get_orders_v2_response is not None
+        assert res.get_orders_v2_response == models.GetOrdersV2Response(
+            orders=[
+                models.TradeOrderV2(
+                    ex_destination=models.ExDestination.MNGD,
+                    side=models.OrderSideEnum.BUY,
+                    time_in_force=models.TimeInForceEnum.DAY,
+                    type=models.OrderTypeEnum.LIMIT,
+                ),
+            ],
+        )
+
+
 def test_orders_list_order_history():
     test_http_client = create_test_http_client("listOrderHistory")
 
@@ -914,7 +942,7 @@ def test_orders_list_order_history():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.orders.get_history(
+        res = fd_client.orders.list_history(
             id="TEST-ACCOUNT-001",
             from_=parse_datetime("2026-01-01T00:00:00Z"),
             to=parse_datetime("2026-01-31T00:00:00Z"),
@@ -936,4 +964,413 @@ def test_orders_list_order_history():
                     type=models.OrderTypeEnum.LIMIT,
                 ),
             ],
+        )
+
+
+def test_orders_place_advanced_order_oco():
+    test_http_client = create_test_http_client("placeAdvancedOrder-oco")
+
+    with FinanceDev(
+        server_url=os.getenv("TEST_SERVER_URL", "http://localhost:18080"),
+        client=test_http_client,
+        security=models.Security(
+            client_id="<YOUR_CLIENT_ID_HERE>",
+            client_secret="<YOUR_CLIENT_SECRET_HERE>",
+            token_url="/_mockserver/oauth2/token",
+        ),
+    ) as fd_client:
+        assert fd_client is not None
+
+        res = fd_client.orders.place_advanced_order(
+            type_=models.PlaceAdvancedOrdRequestType.OCO,
+            payload={
+                "trading_account_id": "ACC123456",
+                "orders": [
+                    {
+                        "symbol": "AAPL",
+                        "side": models.AdvancedOrderSide.SELL,
+                        "type": models.AdvancedOrderType.LIMIT,
+                        "qty": "100",
+                        "price": "165.00",
+                        "time_in_force": models.AdvancedOrderTimeInForce.GTC,
+                    },
+                    {
+                        "symbol": "AAPL",
+                        "side": models.AdvancedOrderSide.SELL,
+                        "type": models.AdvancedOrderType.STOP,
+                        "qty": "100",
+                        "stop_price": "140.00",
+                        "time_in_force": models.AdvancedOrderTimeInForce.GTC,
+                    },
+                ],
+            },
+        )
+        assert res.http_meta is not None
+        assert res.http_meta.response is not None
+        assert res.http_meta.response.status_code == 200
+        assert res.place_advanced_ord_response is not None
+        assert res.place_advanced_ord_response == models.PlaceAdvancedOrdResponse(
+            success=True,
+            list_id="<id>",
+            orders=[
+                models.AdvancedOrdResult(
+                    cl_ord_id="<id>",
+                    status="PENDING_NEW",
+                ),
+            ],
+            parent=models.AdvancedOrdResult(
+                cl_ord_id="<id>",
+                status="PENDING_NEW",
+            ),
+            children=[
+                models.AdvancedOrdResult(
+                    cl_ord_id="<id>",
+                    status="PENDING_NEW",
+                ),
+            ],
+            entry=models.AdvancedOrdResult(
+                cl_ord_id="<id>",
+                status="PENDING_NEW",
+            ),
+            profit_target=models.AdvancedOrdResult(
+                cl_ord_id="<id>",
+                status="PENDING_NEW",
+            ),
+            stop_loss=models.AdvancedOrdResult(
+                cl_ord_id="<id>",
+                status="PENDING_NEW",
+            ),
+        )
+
+
+def test_orders_place_advanced_order_oto():
+    test_http_client = create_test_http_client("placeAdvancedOrder-oto")
+
+    with FinanceDev(
+        server_url=os.getenv("TEST_SERVER_URL", "http://localhost:18080"),
+        client=test_http_client,
+        security=models.Security(
+            client_id="<YOUR_CLIENT_ID_HERE>",
+            client_secret="<YOUR_CLIENT_SECRET_HERE>",
+            token_url="/_mockserver/oauth2/token",
+        ),
+    ) as fd_client:
+        assert fd_client is not None
+
+        res = fd_client.orders.place_advanced_order(
+            type_=models.PlaceAdvancedOrdRequestType.OTO,
+            payload={
+                "trading_account_id": "ACC123456",
+                "parent": {
+                    "symbol": "AAPL",
+                    "side": models.AdvancedOrderSide.BUY,
+                    "type": models.AdvancedOrderType.LIMIT,
+                    "qty": "100",
+                    "price": "150.00",
+                    "time_in_force": models.AdvancedOrderTimeInForce.DAY,
+                },
+                "children": [
+                    {
+                        "symbol": "AAPL",
+                        "side": models.AdvancedOrderSide.SELL,
+                        "type": models.AdvancedOrderType.LIMIT,
+                        "qty": "100",
+                        "price": "165.00",
+                        "time_in_force": models.AdvancedOrderTimeInForce.GTC,
+                    },
+                ],
+            },
+        )
+        assert res.http_meta is not None
+        assert res.http_meta.response is not None
+        assert res.http_meta.response.status_code == 200
+        assert res.place_advanced_ord_response is not None
+        assert res.place_advanced_ord_response == models.PlaceAdvancedOrdResponse(
+            success=True,
+            list_id="<id>",
+            orders=[
+                models.AdvancedOrdResult(
+                    cl_ord_id="<id>",
+                    status="PENDING_NEW",
+                ),
+            ],
+            parent=models.AdvancedOrdResult(
+                cl_ord_id="<id>",
+                status="PENDING_NEW",
+            ),
+            children=[
+                models.AdvancedOrdResult(
+                    cl_ord_id="<id>",
+                    status="PENDING_NEW",
+                ),
+            ],
+            entry=models.AdvancedOrdResult(
+                cl_ord_id="<id>",
+                status="PENDING_NEW",
+            ),
+            profit_target=models.AdvancedOrdResult(
+                cl_ord_id="<id>",
+                status="PENDING_NEW",
+            ),
+            stop_loss=models.AdvancedOrdResult(
+                cl_ord_id="<id>",
+                status="PENDING_NEW",
+            ),
+        )
+
+
+def test_orders_place_advanced_order_otoco():
+    test_http_client = create_test_http_client("placeAdvancedOrder-otoco")
+
+    with FinanceDev(
+        server_url=os.getenv("TEST_SERVER_URL", "http://localhost:18080"),
+        client=test_http_client,
+        security=models.Security(
+            client_id="<YOUR_CLIENT_ID_HERE>",
+            client_secret="<YOUR_CLIENT_SECRET_HERE>",
+            token_url="/_mockserver/oauth2/token",
+        ),
+    ) as fd_client:
+        assert fd_client is not None
+
+        res = fd_client.orders.place_advanced_order(
+            type_=models.PlaceAdvancedOrdRequestType.OTOCO,
+            payload={
+                "trading_account_id": "ACC123456",
+                "parent": {
+                    "symbol": "AAPL",
+                    "side": models.AdvancedOrderSide.BUY,
+                    "type": models.AdvancedOrderType.LIMIT,
+                    "qty": "100",
+                    "price": "150.00",
+                    "time_in_force": models.AdvancedOrderTimeInForce.DAY,
+                },
+                "children": [
+                    {
+                        "symbol": "AAPL",
+                        "side": models.AdvancedOrderSide.SELL,
+                        "type": models.AdvancedOrderType.LIMIT,
+                        "qty": "100",
+                        "price": "165.00",
+                        "time_in_force": models.AdvancedOrderTimeInForce.GTC,
+                    },
+                    {
+                        "symbol": "AAPL",
+                        "side": models.AdvancedOrderSide.SELL,
+                        "type": models.AdvancedOrderType.STOP,
+                        "qty": "100",
+                        "stop_price": "140.00",
+                        "time_in_force": models.AdvancedOrderTimeInForce.GTC,
+                    },
+                ],
+            },
+        )
+        assert res.http_meta is not None
+        assert res.http_meta.response is not None
+        assert res.http_meta.response.status_code == 200
+        assert res.place_advanced_ord_response is not None
+        assert res.place_advanced_ord_response == models.PlaceAdvancedOrdResponse(
+            success=True,
+            list_id="<id>",
+            orders=[
+                models.AdvancedOrdResult(
+                    cl_ord_id="<id>",
+                    status="PENDING_NEW",
+                ),
+            ],
+            parent=models.AdvancedOrdResult(
+                cl_ord_id="<id>",
+                status="PENDING_NEW",
+            ),
+            children=[
+                models.AdvancedOrdResult(
+                    cl_ord_id="<id>",
+                    status="PENDING_NEW",
+                ),
+            ],
+            entry=models.AdvancedOrdResult(
+                cl_ord_id="<id>",
+                status="PENDING_NEW",
+            ),
+            profit_target=models.AdvancedOrdResult(
+                cl_ord_id="<id>",
+                status="PENDING_NEW",
+            ),
+            stop_loss=models.AdvancedOrdResult(
+                cl_ord_id="<id>",
+                status="PENDING_NEW",
+            ),
+        )
+
+
+def test_orders_place_advanced_order_bracket():
+    test_http_client = create_test_http_client("placeAdvancedOrder-bracket")
+
+    with FinanceDev(
+        server_url=os.getenv("TEST_SERVER_URL", "http://localhost:18080"),
+        client=test_http_client,
+        security=models.Security(
+            client_id="<YOUR_CLIENT_ID_HERE>",
+            client_secret="<YOUR_CLIENT_SECRET_HERE>",
+            token_url="/_mockserver/oauth2/token",
+        ),
+    ) as fd_client:
+        assert fd_client is not None
+
+        res = fd_client.orders.place_advanced_order(
+            type_=models.PlaceAdvancedOrdRequestType.BRACKET,
+            payload=models.BracketPayload(
+                trading_account_id="ACC123456",
+                entry=models.AdvancedOrder(
+                    symbol="AAPL",
+                    side=models.AdvancedOrderSide.BUY,
+                    type=models.AdvancedOrderType.LIMIT,
+                    qty="100",
+                    price="150.00",
+                    time_in_force=models.AdvancedOrderTimeInForce.DAY,
+                ),
+                profit_target=models.AdvancedOrder(
+                    symbol="AAPL",
+                    side=models.AdvancedOrderSide.SELL,
+                    type=models.AdvancedOrderType.LIMIT,
+                    qty="100",
+                    price="165.00",
+                    time_in_force=models.AdvancedOrderTimeInForce.GTC,
+                ),
+                stop_loss=models.AdvancedOrder(
+                    symbol="AAPL",
+                    side=models.AdvancedOrderSide.SELL,
+                    type=models.AdvancedOrderType.STOP,
+                    qty="100",
+                    stop_price="140.00",
+                    time_in_force=models.AdvancedOrderTimeInForce.GTC,
+                ),
+            ),
+        )
+        assert res.http_meta is not None
+        assert res.http_meta.response is not None
+        assert res.http_meta.response.status_code == 200
+        assert res.place_advanced_ord_response is not None
+        assert res.place_advanced_ord_response == models.PlaceAdvancedOrdResponse(
+            success=True,
+            list_id="<id>",
+            orders=[
+                models.AdvancedOrdResult(
+                    cl_ord_id="<id>",
+                    status="PENDING_NEW",
+                ),
+            ],
+            parent=models.AdvancedOrdResult(
+                cl_ord_id="<id>",
+                status="PENDING_NEW",
+            ),
+            children=[
+                models.AdvancedOrdResult(
+                    cl_ord_id="<id>",
+                    status="PENDING_NEW",
+                ),
+            ],
+            entry=models.AdvancedOrdResult(
+                cl_ord_id="<id>",
+                status="PENDING_NEW",
+            ),
+            profit_target=models.AdvancedOrdResult(
+                cl_ord_id="<id>",
+                status="PENDING_NEW",
+            ),
+            stop_loss=models.AdvancedOrdResult(
+                cl_ord_id="<id>",
+                status="PENDING_NEW",
+            ),
+        )
+
+
+def test_orders_place_advanced_order():
+    test_http_client = create_test_http_client("placeAdvancedOrder")
+
+    with FinanceDev(
+        server_url=os.getenv("TEST_SERVER_URL", "http://localhost:18080"),
+        client=test_http_client,
+        security=models.Security(
+            client_id="<YOUR_CLIENT_ID_HERE>",
+            client_secret="<YOUR_CLIENT_SECRET_HERE>",
+            token_url="/_mockserver/oauth2/token",
+        ),
+    ) as fd_client:
+        assert fd_client is not None
+
+        res = fd_client.orders.place_advanced_order(
+            type_=models.PlaceAdvancedOrdRequestType.BRACKET,
+            payload=models.BracketPayload(
+                trading_account_id="ACC123456",
+                entry=models.AdvancedOrder(
+                    symbol="AAPL",
+                    side=models.AdvancedOrderSide.BUY_TO_COVER,
+                    type=models.AdvancedOrderType.STOP,
+                    qty="100",
+                    price="150.00",
+                    stop_price="140.00",
+                    time_in_force=models.AdvancedOrderTimeInForce.EXTENDED_HOURS,
+                    strike_price="150.00",
+                    maturity="2026-12-18",
+                ),
+                profit_target=models.AdvancedOrder(
+                    symbol="AAPL",
+                    side=models.AdvancedOrderSide.BUY,
+                    type=models.AdvancedOrderType.STOP_LIMIT,
+                    qty="100",
+                    price="150.00",
+                    stop_price="140.00",
+                    time_in_force=models.AdvancedOrderTimeInForce.EXT,
+                    strike_price="150.00",
+                    maturity="2026-12-18",
+                ),
+                stop_loss=models.AdvancedOrder(
+                    symbol="AAPL",
+                    side=models.AdvancedOrderSide.SELL_SHORT,
+                    type=models.AdvancedOrderType.STOP_LIMIT,
+                    qty="100",
+                    price="150.00",
+                    stop_price="140.00",
+                    time_in_force=models.AdvancedOrderTimeInForce.AT_THE_CLOSE,
+                    strike_price="150.00",
+                    maturity="2026-12-18",
+                ),
+            ),
+        )
+        assert res.http_meta is not None
+        assert res.http_meta.response is not None
+        assert res.http_meta.response.status_code == 200
+        assert res.place_advanced_ord_response is not None
+        assert res.place_advanced_ord_response == models.PlaceAdvancedOrdResponse(
+            success=True,
+            list_id="<id>",
+            orders=[
+                models.AdvancedOrdResult(
+                    cl_ord_id="<id>",
+                    status="PENDING_NEW",
+                ),
+            ],
+            parent=models.AdvancedOrdResult(
+                cl_ord_id="<id>",
+                status="PENDING_NEW",
+            ),
+            children=[
+                models.AdvancedOrdResult(
+                    cl_ord_id="<id>",
+                    status="PENDING_NEW",
+                ),
+            ],
+            entry=models.AdvancedOrdResult(
+                cl_ord_id="<id>",
+                status="PENDING_NEW",
+            ),
+            profit_target=models.AdvancedOrdResult(
+                cl_ord_id="<id>",
+                status="PENDING_NEW",
+            ),
+            stop_loss=models.AdvancedOrdResult(
+                cl_ord_id="<id>",
+                status="PENDING_NEW",
+            ),
         )

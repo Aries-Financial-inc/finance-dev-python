@@ -23,8 +23,6 @@ class ReplaceOrdRequest2TypedDict(TypedDict):
     r"""Trading account identifier that owns the order being replaced. It must match the account on the original order."""
     account_id: NotRequired[str]
     r"""Account identifier; provide accountId or tradingAccountId. Both may be supplied."""
-    client_id: NotRequired[str]
-    r"""Optional new client identifier from your app for the replacement order. Use this when you need to track replacement attempts separately."""
     currency: NotRequired[str]
     r"""Three-letter currency code for the replacement order. Use USD for U.S. dollar orders unless your integration supports another currency."""
     legs: NotRequired[List[OrdLegTypedDict]]
@@ -73,9 +71,6 @@ class ReplaceOrdRequest2(BaseModel):
 
     account_id: Annotated[Optional[str], pydantic.Field(alias="accountId")] = None
     r"""Account identifier; provide accountId or tradingAccountId. Both may be supplied."""
-
-    client_id: Annotated[Optional[str], pydantic.Field(alias="clientId")] = None
-    r"""Optional new client identifier from your app for the replacement order. Use this when you need to track replacement attempts separately."""
 
     currency: Optional[str] = None
     r"""Three-letter currency code for the replacement order. Use USD for U.S. dollar orders unless your integration supports another currency."""
@@ -153,7 +148,6 @@ class ReplaceOrdRequest2(BaseModel):
         optional_fields = set(
             [
                 "accountId",
-                "clientId",
                 "currency",
                 "legs",
                 "price",
@@ -185,8 +179,6 @@ class ReplaceOrdRequest1TypedDict(TypedDict):
     r"""Client order ID of the original open order you want to replace. Use the `clOrdId` returned by Place Order or List active orders. **Important — ID cycling:** each successful replace returns a new `clOrdId` in the response. For any subsequent replace of the same order, send this new `clOrdId` as `origClOrdId` — not the ID from the original placement. Reusing the old ID will be rejected."""
     symbol: str
     r"""Symbol on the original order. Use the exact symbol from the order record."""
-    client_id: NotRequired[str]
-    r"""Optional new client identifier from your app for the replacement order. Use this when you need to track replacement attempts separately."""
     currency: NotRequired[str]
     r"""Three-letter currency code for the replacement order. Use USD for U.S. dollar orders unless your integration supports another currency."""
     legs: NotRequired[List[OrdLegTypedDict]]
@@ -234,9 +226,6 @@ class ReplaceOrdRequest1(BaseModel):
 
     symbol: str
     r"""Symbol on the original order. Use the exact symbol from the order record."""
-
-    client_id: Annotated[Optional[str], pydantic.Field(alias="clientId")] = None
-    r"""Optional new client identifier from your app for the replacement order. Use this when you need to track replacement attempts separately."""
 
     currency: Optional[str] = None
     r"""Three-letter currency code for the replacement order. Use USD for U.S. dollar orders unless your integration supports another currency."""
@@ -318,7 +307,6 @@ class ReplaceOrdRequest1(BaseModel):
     def serialize_model(self, handler):
         optional_fields = set(
             [
-                "clientId",
                 "currency",
                 "legs",
                 "price",

@@ -1,17 +1,19 @@
 lockVersion: 2.0.0
 id: a28a9491-b920-4ba6-943c-f3c0eb82f9b6
 management:
-  docChecksum: e13d87393670cb75912a37152b166a7b
+  docChecksum: fe49aaad6216e578b9a23adfe7a50e50
   docVersion: 1.0.0
   speakeasyVersion: 1.802.0
   generationVersion: 2.948.4
-  releaseVersion: 0.10.0
-  configChecksum: 2e2b256d07b75a5e5c07b94bb3f74b0a
+  releaseVersion: 0.11.0
+  configChecksum: 2aa9303a4894031eec7175bb6f3314e8
+  repoURL: https://github.com/Aries-Financial-inc/finance-dev-python
+  installationURL: https://github.com/Aries-Financial-inc/finance-dev-python.git
   published: true
 persistentEdits:
-  generation_id: 7bc615b5-1c4b-4a49-83a5-c1414d70f580
-  pristine_commit_hash: 4dd7ea4d66ab71ecb39bcfcd923ca3f421a10830
-  pristine_tree_hash: 055ae614540b10680f78cdc19a183eb71669d42e
+  generation_id: 37472314-b08c-4ce5-95e0-4558f1c8d707
+  pristine_commit_hash: 31b08a0a1000aa26f68e7dc19f131220ba83770d
+  pristine_tree_hash: 91e6f19a8cb76b572777707caeaa7df44138b855
 features:
   python:
     additionalDependencies: 1.1.0
@@ -20,6 +22,7 @@ features:
     core: 6.1.4
     decimal: 1.0.0
     defaultEnabledRetries: 0.2.0
+    deprecations: 3.0.2
     devContainers: 3.0.0
     enumUnions: 0.1.1
     envVarSecurityUsage: 0.3.3
@@ -47,8 +50,8 @@ features:
 trackedFiles:
   .devcontainer/README.md:
     id: b170c0f184ac
-    last_write_checksum: sha1:3c63dfd4dcea8df0d4add09e975a6887e6da4aab
-    pristine_git_object: 396929ab2e57cf09dd25ec83bd4496f733b95701
+    last_write_checksum: sha1:b43e059c6fce628cd74f5f224b7eb2c75b9eb365
+    pristine_git_object: 3ea94a95e2c8b3854c41e26895b75916c0e64431
   .devcontainer/devcontainer.json:
     id: b34062a34eb1
     last_write_checksum: sha1:94309e8c8eab5ab063986bf625f513a59825e947
@@ -187,8 +190,8 @@ trackedFiles:
     pristine_git_object: d876f8aa2a3e695af1865f0498464d6679b3ccb9
   docs/models/accountbalancev2.md:
     id: 866c5424ec5f
-    last_write_checksum: sha1:839d7580173cca9dcfc07eb324d6b8a15d2d7c41
-    pristine_git_object: 70a43f1530cea17c7cdfa17272cfb51f32a4f826
+    last_write_checksum: sha1:788e59615284be971b2bca2e487921c5cd5a88aa
+    pristine_git_object: 87285debe951f102d43ff213d5876698cd719c19
   docs/models/accountitem.md:
     id: 7ad78a8663a8
     last_write_checksum: sha1:d4e2da59e352e3d95b631a6fa3e0245ed3648974
@@ -213,14 +216,42 @@ trackedFiles:
     id: fa7746dbe1f2
     last_write_checksum: sha1:4fa377f3a33ed8346c03ef7bcc6156a5c17bfe1e
     pristine_git_object: 923c41700e03fff45c46416c61da762caf2fcd81
+  docs/models/advancedorder.md:
+    id: edbfaf5ca6bc
+    last_write_checksum: sha1:38324a38058382dde27c169753a7d95688235c6f
+    pristine_git_object: 77335b173cab7117980c3346a092c70fedf90d92
+  docs/models/advancedorderpositioneffect.md:
+    id: b89527facf7a
+    last_write_checksum: sha1:d6bbd3b5e21703f1d55b2239ddaa7e3580570124
+    pristine_git_object: c34fd9119e0dd2aa6c63237898b60d383ff88b7d
+  docs/models/advancedorderputcall.md:
+    id: 9c0fa00ea11f
+    last_write_checksum: sha1:66a8909fef12331fc9515ca6fd7afbff91930733
+    pristine_git_object: 4fc2c7fecc8dec0fae8ff1eb114804b99c3caccc
   docs/models/advancedorderrole.md:
     id: 4474eaf8b3fd
     last_write_checksum: sha1:bd037357a74062fc9353d8447f613a1a7de05212
     pristine_git_object: 6e3515caf387fab9197c7a3af2fcada38bac3f9b
+  docs/models/advancedordersecuritytype.md:
+    id: 020bdcb48a81
+    last_write_checksum: sha1:1f55ca5e11c71a2f1dbd0afa280d88837fd0edff
+    pristine_git_object: 2c1644c658231632d96ec3a2253de836f60c8f31
+  docs/models/advancedorderside.md:
+    id: 6f524d7ef987
+    last_write_checksum: sha1:1d55f28df3dcff8110af767a82bed79dd4b21c21
+    pristine_git_object: eca48b17d5d669a4537bf41748d10bf3c7cf9464
+  docs/models/advancedordertimeinforce.md:
+    id: 44108b06077f
+    last_write_checksum: sha1:282b5bb21e07e6eb6c50993fb4206f2b1031ef7b
+    pristine_git_object: 3a244a5c3d84a5f10ad12cbae6d5009e611e13ba
   docs/models/advancedordertype.md:
     id: a3c9372c5aad
-    last_write_checksum: sha1:0e5e616264cf865d1a5f4ff250df03e18c6d7779
-    pristine_git_object: 95804674af04029b6518e0afb998398b88cff1b0
+    last_write_checksum: sha1:e8ad8917cb9f403100c9fc75a6a8553221fd39c8
+    pristine_git_object: c834fe0004659ac53b6a0d0f4b8cb0253bd550b9
+  docs/models/advancedordresult.md:
+    id: 714cae5434a4
+    last_write_checksum: sha1:0e28ed187b7247dfdab13369ee9da03e3cb5e1c8
+    pristine_git_object: a16ea2eecada060fa35f8398a78e74a8c1332d15
   docs/models/aggregatetechnicalindicatorsresponse.md:
     id: 6382758a0dad
     last_write_checksum: sha1:da3e66e6e963f459fbc3dbb70f9ff2853a8d6971
@@ -285,6 +316,10 @@ trackedFiles:
     id: 55a3047f3605
     last_write_checksum: sha1:ee7810ecd4b564dc66e99d2f0685fae883e5163e
     pristine_git_object: 384cc1b1afbd9fa5f51547fce26ee071e869fde4
+  docs/models/bracketpayload.md:
+    id: da7d748245d8
+    last_write_checksum: sha1:5fd96b2a0b934ae333d4021a8a96001366c1d6f0
+    pristine_git_object: a4cdd879c0e14c4b872aa3d505ca0614fe667803
   docs/models/bullbearanalysisresponse.md:
     id: b73e100181f4
     last_write_checksum: sha1:2acf73e14bb00e18f089cd07e6d33fa30c8314b7
@@ -491,8 +526,8 @@ trackedFiles:
     pristine_git_object: 44a1377795e269ee0898fc306116a475c1065145
   docs/models/earningrelease.md:
     id: 31e362cd029e
-    last_write_checksum: sha1:eb7c6cad71d8fe7641e60dd58e2d8138a7a7a287
-    pristine_git_object: 68c03d7bb3737c13e0e7941daea860d27c122dd2
+    last_write_checksum: sha1:774fc4966bfdb31c36bb55c3faeb410d80165071
+    pristine_git_object: cfc3f54bd77f12fbc283736e37df5947a699509a
   docs/models/earningscallliveresponse.md:
     id: febbf4b77821
     last_write_checksum: sha1:05b02eb328868347ee15a93f8e9e528c9e0f4ffe
@@ -539,8 +574,8 @@ trackedFiles:
     pristine_git_object: ee96b6594e70a3f146ab66417683d3c4840f7a97
   docs/models/economicscalendarevent.md:
     id: a121d958dc6d
-    last_write_checksum: sha1:efd2beb63a142e7e2b5002878bd3a9bd4475dfa7
-    pristine_git_object: 377bcb6ad3a5e80b7b59bbed1efd6121d46d0c3d
+    last_write_checksum: sha1:9e8f9f312c92fce4fcf74b97b7581c83d1cb8810
+    pristine_git_object: c009e866d8f9bb163516584a57a69e3ecb7378c5
   docs/models/economicsindicator.md:
     id: 99b796a48684
     last_write_checksum: sha1:c6c1143ed2a1dbf40635362df65bef7bc4d7d604
@@ -691,8 +726,8 @@ trackedFiles:
     pristine_git_object: 99b840dd46fc8688150eea313eab1deeb942a505
   docs/models/getaccountbalanceresponse.md:
     id: 54f67c87751d
-    last_write_checksum: sha1:88e8b147c44b5a7a59c0ebae5a58d9da61f9b91a
-    pristine_git_object: 11557493b3946bcc005cd8c87ceaf10838eec51d
+    last_write_checksum: sha1:032f1ac18b8039cd90eedee2544b1f6cdfab1bd5
+    pristine_git_object: 9c5442e5c6ebebf4216ef8cc0d13859355762014
   docs/models/getaccountpositionsrequest.md:
     id: c78a1a8c7a52
     last_write_checksum: sha1:34040cd15ea4537cf573dc0b1bd3aea92428dc76
@@ -935,8 +970,8 @@ trackedFiles:
     pristine_git_object: 99914e47753d626b54c5f7f5123099bf58872a7e
   docs/models/geteconomicscalendarresponseresponse.md:
     id: 0deb04cfca1a
-    last_write_checksum: sha1:cdf741852b225c5916d9b4089594f30e8eb14a79
-    pristine_git_object: 87a3cf3bad54c18fa2158c9b0c81d99df4cc2a7c
+    last_write_checksum: sha1:884a6c74ac386cc24bbdf3fe3ef34ede1b649c7b
+    pristine_git_object: 8192fbbac4ac38bf12c03050ed0e4e30aa12c7aa
   docs/models/getelectionmaprequest.md:
     id: ff1ec38b7efb
     last_write_checksum: sha1:38e91bd57088f061d94ccbcfa95fed16a01bb761
@@ -2173,6 +2208,10 @@ trackedFiles:
     id: 6685ff3d47c8
     last_write_checksum: sha1:1e3c07ef08adaf7eb07727738a37564177a0a537
     pristine_git_object: 96245d68f99ca5c2929da0a2d9b2c2f038fb2d00
+  docs/models/ocopayload.md:
+    id: 634258f4f023
+    last_write_checksum: sha1:40911ad031cf4d98355c619f902e89ea5cea0620
+    pristine_git_object: 8a26e2ce6b821b599f5b98c55e32ddf1e91230ce
   docs/models/optionchainsnapshotresponse.md:
     id: b2cbed9c3b5d
     last_write_checksum: sha1:69b9e127f8c7a8a55d1b6c29f3e6c7cc6123d773
@@ -2325,6 +2364,14 @@ trackedFiles:
     id: b4c2b4bf9c4f
     last_write_checksum: sha1:33f4dbc15a13beb490cfad39cee3c0c79f16aa40
     pristine_git_object: a8e5da9f7a717fb60aaac30a6d77c0191853119c
+  docs/models/otocopayload.md:
+    id: 39136095f018
+    last_write_checksum: sha1:75090bd28ce911e7f6ecf24b2c7ad7d061f42750
+    pristine_git_object: c8c92e2a5eb6b8f0de480260aaf64a8560dbd89c
+  docs/models/otopayload.md:
+    id: 53fed208989b
+    last_write_checksum: sha1:5f770b6eb10a1d96f3848a51d64c836bd410c843
+    pristine_git_object: 577e91d281942bc42cd377862965a539bb8c0ebc
   docs/models/ownershipdataresponse.md:
     id: 19f3b64624ab
     last_write_checksum: sha1:88494c2ccaa8d8662a69ff59baaf988a29034075
@@ -2345,22 +2392,42 @@ trackedFiles:
     id: 56cb9a8c77a4
     last_write_checksum: sha1:b863a5b1783bec938448b0d7d44445bc8d5d12ab
     pristine_git_object: c0e8e3049cb34b21493afdabe55997bbb6f0ea71
+  docs/models/payload.md:
+    id: cd93a0338683
+    last_write_checksum: sha1:642488d2f51854adacf11c468ed8e504b3b536f5
+    pristine_git_object: b746fe90c08d5ef9ac42723aa286997c843a41ad
   docs/models/pendingaction.md:
     id: d4296c45f11b
     last_write_checksum: sha1:a4654fbfe448202651d121a890bfb15d39687871
     pristine_git_object: 4b9cd4e274fce9009cb7c328b11dbb4f06ce4656
+  docs/models/placeadvancedorderresponse.md:
+    id: bc6f4a77dd32
+    last_write_checksum: sha1:211bdba52be0614685003800bd47886bfd55ab44
+    pristine_git_object: d3f5a311fc7421fc4281f8c737a3cecc9afc55b5
+  docs/models/placeadvancedordrequest.md:
+    id: 520c6c63343e
+    last_write_checksum: sha1:a4e9b2059f25962c43eb2d9f4f67ec12f19c6456
+    pristine_git_object: eb6308118c868327ce0412ccf5da0b266c86ce0f
+  docs/models/placeadvancedordrequesttype.md:
+    id: 9dc0db39c1f2
+    last_write_checksum: sha1:ced5cb894b269eb04fbd6d408a3c7bccf8bd1976
+    pristine_git_object: 3803672df44e2eaba41d9cb14796be7d4be66e9e
+  docs/models/placeadvancedordresponse.md:
+    id: 919c48bcec9a
+    last_write_checksum: sha1:ba8860ff92f44044a1345f1b877151e23d090147
+    pristine_git_object: d386bddadde23d89b7dc747d54a6ced09f623ba3
   docs/models/placeorderresponse.md:
     id: 3edc8d2639fb
     last_write_checksum: sha1:b36b6f40bd3e1b956ab6277555babe3b3baa3329
     pristine_git_object: e2c0994dbefc32c1abdfee8678f5313c5e7f34e7
   docs/models/placeordrequest1.md:
     id: afdce11ee3f4
-    last_write_checksum: sha1:80210746118e9541983760ff5f85ac254fdd2a7d
-    pristine_git_object: f709047376ea0cacc3a7c26e65cc5a16c99ef631
+    last_write_checksum: sha1:b8d504133993c032fc0c1d7a1465d527d44f9990
+    pristine_git_object: 7a7b913b1a3c38a263553dd34fb00b9680983483
   docs/models/placeordrequest2.md:
     id: 8e4628a74023
-    last_write_checksum: sha1:b89011bf3e5a4b5b5996a7e5585e87ebc3a126d3
-    pristine_git_object: 25944acafc0756fb31d6ce4284c0beb53f610ec0
+    last_write_checksum: sha1:08eaf09a145e85001aef6021d5f8217e75973a0c
+    pristine_git_object: 5d101c37d44e273bff61f048a5a8b22a82b937cb
   docs/models/placeordrequestunion.md:
     id: de5ca3dcc1d0
     last_write_checksum: sha1:c9c30317059a48ec38c41e7587029f12827bb553
@@ -2643,8 +2710,8 @@ trackedFiles:
     pristine_git_object: 63e21b95b9bdc88e686717526caec897a00fd6c4
   docs/models/quotevalues.md:
     id: 65261b1141a6
-    last_write_checksum: sha1:3675369baca932cd52bb8203ecc4b774bec322db
-    pristine_git_object: d500c80fbba55fd726e572053f16ea338e0f75e6
+    last_write_checksum: sha1:b82457d76fd23f9ffbcdcb4dcccf3f265d598545
+    pristine_git_object: a00ae7b93e69e3699f8969f550b32a56e3295976
   docs/models/racetype.md:
     id: 61b66497ee76
     last_write_checksum: sha1:f597531feed29354fc5e2029d3286d43c7928c44
@@ -2675,12 +2742,12 @@ trackedFiles:
     pristine_git_object: 00d3eacdb19c0cf7afa50a555e10e8c11219eb0e
   docs/models/replaceordrequest1.md:
     id: e37978a285ff
-    last_write_checksum: sha1:74334a9bf4e33b60c313172c6068c7f1ac4a16b5
-    pristine_git_object: 6d83840a6e48ab1ad669bfc7c8c779756c5d7272
+    last_write_checksum: sha1:7f3a2634e8f91b44c2d802c609f8ad44e4932792
+    pristine_git_object: 9808bf782cc79da8263f7110cfcba8aa9af0d20b
   docs/models/replaceordrequest2.md:
     id: ebd08ec4d0b5
-    last_write_checksum: sha1:8e11b6adc9c9c022366562ad80bb0380f809be2b
-    pristine_git_object: 156a56580d96ae3846a48358d539f06b0a03da5f
+    last_write_checksum: sha1:2fa41fc11e4c6bb0337c860a1f420b43402a2f42
+    pristine_git_object: 2b7f981f91fe8accb178631adb505470c11c7faf
   docs/models/replaceordrequestunion.md:
     id: e7ca62c3b394
     last_write_checksum: sha1:fb31e05e136a8ef0bf9599bad2905328ce105a99
@@ -3155,8 +3222,12 @@ trackedFiles:
     pristine_git_object: 9a400772a943d45abc16eaf0064fd121c6816b5e
   docs/models/tradeorderv2.md:
     id: 501d82c25589
-    last_write_checksum: sha1:3cefbb751a50511ef39f8fa5b396307a14916574
-    pristine_git_object: 77186f16a49cd59375dd5a153c2623fb6d7939bf
+    last_write_checksum: sha1:a6a3a13dd1fbb5676d2ab9aa059b923e8ebf5ec8
+    pristine_git_object: 6c164fa28ad114f20bb8e10adbf7846576ac3d68
+  docs/models/tradeorderv2advancedordertype.md:
+    id: 8a23755de7c7
+    last_write_checksum: sha1:5bb08cadb5211f400021a7a2627e730617890f83
+    pristine_git_object: bab1b663e3cd69431fc6873eac7cb6925c305114
   docs/models/tradeorderv2securitytype.md:
     id: e40be6accc0f
     last_write_checksum: sha1:d53bd47aae620db87ea5844004c9ddc6df47adaa
@@ -3275,168 +3346,112 @@ trackedFiles:
     pristine_git_object: f34154d7e177b750436498899f68cead65154e4e
   docs/sdks/accounts/README.md:
     id: d6c754b1ca96
-    last_write_checksum: sha1:ebcb7ab58d52e6f8466c37cbedffcab607784221
-    pristine_git_object: 61d638204c65bd1494ce4d562d4cfac237d3274c
-  docs/sdks/accountsorders/README.md:
-    id: 6d30be213dcd
-    last_write_checksum: sha1:1a092e8411cda48a3d251c39c988e46860fe54ab
-    pristine_git_object: 854c8ad96de957f2f8cd59395f30704299ba4d06
+    last_write_checksum: sha1:cdce801b641f99ce5f60159a4af6309ccab39ab1
+    pristine_git_object: 521f3e8c047338f8de79f25c8cd719b986727472
+  docs/sdks/alternativedata/README.md:
+    id: b1c93eb0a554
+    last_write_checksum: sha1:a45b86db932549d2f38f1ce1ec47249dfbd7dacc
+    pristine_git_object: 739385b04a65bbe46674c2d925a2315ec3090404
   docs/sdks/analytics/README.md:
     id: 4c84abb05030
-    last_write_checksum: sha1:5f4e088796160bd4bce8a3a74b4977a8f1f6e795
-    pristine_git_object: 5b780d705612aa9c281782236d8692238c95cb06
-  docs/sdks/calendars/README.md:
-    id: 312861e866ba
-    last_write_checksum: sha1:7ddef722d1a8d9bcd7748e831684c8b34a5b1330
-    pristine_git_object: 1fd3c313b4291018bd1452762761bfc1cd7dd4cf
-  docs/sdks/cashflowstatements/README.md:
-    id: a245922e9bc2
-    last_write_checksum: sha1:f625786c5479c27728d2563d4aed0dfa1247d21a
-    pristine_git_object: bfcea50092132e1b39491063267d51da83cb062a
+    last_write_checksum: sha1:ca0e3d363adf48d660ebd9c7c07738d954466cf5
+    pristine_git_object: fd0917bb05571f5fc8a4142e00dff8d7b15d5a9c
+  docs/sdks/calendar/README.md:
+    id: b85c3af313ad
+    last_write_checksum: sha1:e65d153cd2107eb7c1707061b6bf72f1bb631e61
+    pristine_git_object: 0b81088a9cfd2d267b679e98ac1c1e26092509a8
   docs/sdks/chart/README.md:
     id: ec170b99705e
-    last_write_checksum: sha1:aae63567e3de066372e5adfe6a5028dc567410c4
-    pristine_git_object: 8a99d4b1fa378f7d8ce4e3ff9d545f505299bca3
-  docs/sdks/companies/README.md:
-    id: 67e8a49afa67
-    last_write_checksum: sha1:acec29a8ba3ab720ab756470d297280a95004f66
-    pristine_git_object: 324d81fd42c7527f7e4d7c186078cb1cfc14d75c
+    last_write_checksum: sha1:dd375302f724af44ceaf38b5299b1da99d301573
+    pristine_git_object: 1fac8b108b899f678fbd7e7475f4e4c452dd3c7e
   docs/sdks/company/README.md:
     id: e71077841b8e
-    last_write_checksum: sha1:0f252e3f22f45ba279b4a556fce9d4d3ad1d34c0
-    pristine_git_object: 96a72783460a2be25d834cef08dbd919df0bcb40
+    last_write_checksum: sha1:26496b14705bc8a8b1172d6a2d203af8b6941bed
+    pristine_git_object: 9383b0fb40019176538499d511c7882749462e04
   docs/sdks/corporateactions/README.md:
     id: 0dd9fe45e5d6
-    last_write_checksum: sha1:6dc1d1b836fb3c64c53a87117fb82bf75644a1e7
-    pristine_git_object: 93bbcf06262aff23a9619019f35fb91325371ee6
+    last_write_checksum: sha1:076b40030a48cd67ad57e606384517ffec39a681
+    pristine_git_object: 6ad3dfbb28406ddec2eab3a019e57ae5e93c4b63
   docs/sdks/economy/README.md:
     id: 2b76cf4ba25a
     last_write_checksum: sha1:a3ce140725f666ce72495351cb3656b081301d63
     pristine_git_object: a2cfd80b8437b2639ecde8155ae2e8b13abf30d3
-  docs/sdks/equities/README.md:
-    id: 3724e4514fcc
-    last_write_checksum: sha1:14f8690e389e520e97efbe9fb59289f04d3007c5
-    pristine_git_object: c8d390bf429dbedfde1cc411f9fc0313aaf295c7
+  docs/sdks/estimates/README.md:
+    id: fc64bbfa7f90
+    last_write_checksum: sha1:c8281c2db0d95f3e9300813006889c38bd66f91c
+    pristine_git_object: 78277f25be913ed3d5d6bb5aab34a8f430e90c86
   docs/sdks/etf/README.md:
     id: 1516f8c580a0
-    last_write_checksum: sha1:3922ad69bfbe4349109487302cac9a659c1147a0
-    pristine_git_object: 9a35dd1929200363b01f0e8dca874c72c44ff9ad
-  docs/sdks/etfs/README.md:
-    id: 151f55ad2ab7
-    last_write_checksum: sha1:74a197ab75621084c4f0ef1dc340fb574173fb3b
-    pristine_git_object: b7557f80d95485c23e5b1e1904c311ca28caacc6
+    last_write_checksum: sha1:20fd2728ca12ca1df6b9d634513ff0c3d9d62aaf
+    pristine_git_object: c4d627607ae50572bcd5a4602a535a4eaf47a887
   docs/sdks/filings/README.md:
     id: 3bc48cac3954
     last_write_checksum: sha1:4a3952a09cb9ad9e49511cebc5f0b1055bf782f7
     pristine_git_object: d1470241d801a2a2a9967a7312ff5c6b89e34e23
   docs/sdks/financials/README.md:
     id: 4b4432ce8552
-    last_write_checksum: sha1:9fe7960077b3a5a9bbfe1e466767919fcf994c00
-    pristine_git_object: 8342a0c09c8f572cfa9f7eae1df875a47b30fe33
+    last_write_checksum: sha1:0d47123da4b56a3a1629493de04b02aecaaac77d
+    pristine_git_object: b19e3cb6868fd24eb7a867afbce5ebe7b1e42ec0
+  docs/sdks/history/README.md:
+    id: a72aad35d637
+    last_write_checksum: sha1:d92adce99e61998dc9752b379f4def9fe3c4b668
+    pristine_git_object: a950162db69347c8165733c6af76e9282b623dc1
   docs/sdks/indices/README.md:
     id: be5c102bb9c8
-    last_write_checksum: sha1:86a908b16f60b2d0c2b4908826e0af2a181fe5e8
-    pristine_git_object: a6cf1c5a87a7869857066de76686dfece950fca9
+    last_write_checksum: sha1:3214334f5cf58db2af02117db5a592d3f9a4c433
+    pristine_git_object: fe21b56623fa62e8e3c03bcfb12ba0bab77068b3
   docs/sdks/logos/README.md:
     id: 21a4b7ff3403
     last_write_checksum: sha1:cfd6d5f932cdbbbe31ef8907eccdf0e38acc3e57
     pristine_git_object: 96d50878d52cbab195f1175233fb97fe22e475f3
   docs/sdks/market/README.md:
     id: 8d022591ebaf
-    last_write_checksum: sha1:ed3ba940a2d3c871ab7d1beecefbe955ab09e48b
-    pristine_git_object: c8000c557f1e4bd9aaf55e1793d621cfa5cccc45
-  docs/sdks/marketdata/README.md:
-    id: 19758a129b31
-    last_write_checksum: sha1:8da781a59a24596e4dec72631c912e4cdd51d52b
-    pristine_git_object: c4b663f1a1499e00fd13ece5067f9b6677ef61ab
+    last_write_checksum: sha1:a40f3f7a6b0da3940a5be4c615bd1742f8ab377c
+    pristine_git_object: be8ab28593563370f729e6d5759ca9748fbef747
   docs/sdks/markets/README.md:
     id: 885730cf5426
-    last_write_checksum: sha1:ecc953efc795de7c0498cf8a93f8de1df0fac1f8
-    pristine_git_object: 00ea0a42e11d33ab3bcff2d235c6a79aa46f9d86
+    last_write_checksum: sha1:609ac9dd673e93c7b2cb71fab0d8cd886eda938d
+    pristine_git_object: 6c279b3cbd96cf623c3ef81af622cd8c6b53913d
   docs/sdks/newssdk/README.md:
     id: 3621a3d2a19f
-    last_write_checksum: sha1:1e674f1b6eb71e080696795d5721b86566241547
-    pristine_git_object: aa143d65596618e2929f73f62311343f95d91878
+    last_write_checksum: sha1:956d19c641c4675dcd57f52ad0029b21ef8b30fa
+    pristine_git_object: 134baa8e71634c8306b7098d6167b5fd1985a322
   docs/sdks/options/README.md:
     id: 602d10427115
-    last_write_checksum: sha1:c7abb4672168e15a1a0d78451064ff0ba5a7a23d
-    pristine_git_object: 77ee903250064737b7d1e15999fd1f0d6bff4881
+    last_write_checksum: sha1:6d42d4059f8b158cf1dcc8b4a065060d13a4c480
+    pristine_git_object: 7bfc8ef3b7582f5f5d5fff378907364e0a56c58d
   docs/sdks/orders/README.md:
     id: fc5b2caf3cb2
-    last_write_checksum: sha1:fd1a1a46b9458dc179487c8b4297dcd35b7ef5e8
-    pristine_git_object: ea638370c60b1447a8ac01164698269cfe21f8a6
+    last_write_checksum: sha1:a6045f96ef3a8c7131a5a170f4a95edba2950734
+    pristine_git_object: b1981d8ff38f7e778ab0f2dd3f5f59ebdd93218e
   docs/sdks/ownership/README.md:
     id: 070471255ea5
-    last_write_checksum: sha1:55b2a46a2204a9fa2c2cf3b0f882b7d2545d6799
-    pristine_git_object: e4765239fd6465de25a9df22bc55841e187f461b
-  docs/sdks/predictionhistoricaldata/README.md:
-    id: aa5942d227fa
-    last_write_checksum: sha1:c5ce529e0acd00150016b3f4dee2d388880a220e
-    pristine_git_object: 9793e9d9ca0b040d40dcc4e78275cbb03d1d847a
-  docs/sdks/predictionmarketcategories/README.md:
-    id: 94b6fe4ce556
-    last_write_checksum: sha1:13d71e81a7b33076ce1fe9142c365019b1e38cef
-    pristine_git_object: 1b71b0f4cb1a46df9d31a2de6736fe0f0cb24748
-  docs/sdks/predictionmarkets/README.md:
-    id: 018afd96f2fb
-    last_write_checksum: sha1:f80edf94988199e2f37874d480c93e3d8d5b063d
-    pristine_git_object: 84f06d3f78b022d301b496beb423626fc3f75a0e
-  docs/sdks/predictionorders/README.md:
-    id: 19238f116152
-    last_write_checksum: sha1:0cfc972ade267d998e76d67f5c31282cc276a50b
-    pristine_git_object: c766af85669bd1004cde6f99e8fd47aee4295ad9
-  docs/sdks/predictions/README.md:
-    id: 37a6444f3ac1
-    last_write_checksum: sha1:785e87b6c8f0f72f8e39e1be28b6e7c49deb5434
-    pristine_git_object: 96d201960d4de0536dde494ade8757e8d1c46dd6
-  docs/sdks/predictionsmarkets/README.md:
-    id: 84eb0cec19b1
-    last_write_checksum: sha1:7a20ca47acd542ca2c10f043daea68187d0095d0
-    pristine_git_object: c1bddc330faaccb12fa7ccfc38bf2e219a3f2c4b
+    last_write_checksum: sha1:7b35d3b164422adb6503b070afbec0fc81959772
+    pristine_git_object: f5c541e5d3034c2944657622c23871132cb6ee79
   docs/sdks/predictionsorders/README.md:
     id: 1229d2bda518
-    last_write_checksum: sha1:ede1ab9a03473159fe63e8a9d83cc81e5ea39504
-    pristine_git_object: 998315191bcb61840e44e6d0a490c9dea8a088c8
+    last_write_checksum: sha1:e6e6b4ae93d0b1c96a1bbc613c5523c73879f85f
+    pristine_git_object: 4ee803cd965104dd0d440ccee2f7e71a8110086f
   docs/sdks/signals/README.md:
     id: 2a645be78441
     last_write_checksum: sha1:91c3eb342d79e78a7a2d0ca13efc6af7b0d0593b
     pristine_git_object: 1d1418a5d8c0279b1e28808421a612a0a95c060a
-  docs/sdks/stockalternative/README.md:
-    id: 54735a6e21fe
-    last_write_checksum: sha1:7e390fe1f201c4857bff642b226bf4d7022fef95
-    pristine_git_object: 5954df63d8245dc4f356fbf4efdf87481bc5716f
-  docs/sdks/stockalternatives/README.md:
-    id: 084f4112c4fe
-    last_write_checksum: sha1:4389f156c8eb424e691d99d2249c7e4b7dad4b1a
-    pristine_git_object: 8e2e689db95a8f1e45379ae5c1ac7fa42f867282
-  docs/sdks/stockestimates/README.md:
-    id: 95796fc6e56b
-    last_write_checksum: sha1:0f5bc55084a4b15cf59611f6583bd73b3063f41a
-    pristine_git_object: 43da5d0b4f0ed2f3a1c224919838aa07e794a8a1
   docs/sdks/stocks/README.md:
     id: dc909fa250ce
-    last_write_checksum: sha1:bfa6525f3396b9fa9ea150c6c528f8443b11e49b
-    pristine_git_object: 56453d13ea11f1ac1e3bafcf64b3a6d8413c4a16
+    last_write_checksum: sha1:95217b6de859fc8842f6550a97719bead568d78b
+    pristine_git_object: 433b4b84b10ffe35c8fb61ade66a94acc680d1ce
   docs/sdks/technicalanalysissdk/README.md:
     id: 8e9b8a1cf035
-    last_write_checksum: sha1:ec5428763d8a07c4c5a8ce7a7e3039c8c3b5da73
-    pristine_git_object: 5bd86bb33a95755550f41d6f4bfb195315090e69
-  docs/sdks/topmostactive/README.md:
-    id: 2af527c8b897
-    last_write_checksum: sha1:a831c24318f009b3e3d950022d497e76b36773e6
-    pristine_git_object: fda709652627e7d519d4e7386024c23c33e7a690
+    last_write_checksum: sha1:f2991d2dc43c3d931ec80846fa7bb856c2e553f9
+    pristine_git_object: 4223958d96f29ecbb499c63fc8119bdff5690cab
   docs/sdks/users/README.md:
     id: 5d80027045fe
-    last_write_checksum: sha1:5674b07df8623dafecf055a7db1919c1c78fe038
-    pristine_git_object: 3e63294dd35af2ef1de3fcf3f8cdc155236a4263
-  docs/sdks/usersaccounts/README.md:
-    id: ce154f7cb9b3
-    last_write_checksum: sha1:97a8de47bc9d3ab322bf503941c7d07d04bff662
-    pristine_git_object: c4ea0f4e60d95fa4785aa86b14b7541cea365bd0
-  docs/sdks/watchlists/README.md:
-    id: d7889741b3c8
-    last_write_checksum: sha1:0f56b2aaf3ca119178620878f81c5957cadae703
-    pristine_git_object: 300f0119925e842105ccaa4741b65bd3eb8d33e9
+    last_write_checksum: sha1:1b31c7e69a585868b6d37e294bb480a81beaf52e
+    pristine_git_object: 43944d532d3c2f8128ce4a8704df6739221a7eaf
+  docs/sdks/watchlistsdk/README.md:
+    id: 75e6ab639640
+    last_write_checksum: sha1:403ba4f2e686aa1547111cec9caac6d7817af4dc
+    pristine_git_object: f8b6e0f229d60060ec88d50d7e5ffcd61c7484cc
   py.typed:
     id: 258c3ed47ae4
     last_write_checksum: sha1:8efc425ffe830805ffcc0f3055871bdcdc542c60
@@ -3447,12 +3462,16 @@ trackedFiles:
     pristine_git_object: 9108ba049b1eafc07a4d74bd7c3ce87427bf0aae
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:74c1eb7b538ab459ce77e3d1efa72860c3454120
-    pristine_git_object: 40040862a2c9710576fdc9766709971415545f29
+    last_write_checksum: sha1:ebd47660d8e1fe8da9bf87fb0b46f0c7e593429c
+    pristine_git_object: 9ff3acc8ed2be7444665e63d7c11bb09d12b000f
+  scripts/prepare_readme.py:
+    id: e0c5957a6035
+    last_write_checksum: sha1:dcdd3dd5df089ed8b06abe003019319ca4fb2118
+    pristine_git_object: 8930e44ca2e40d9a13adb7f01434b785a7078652
   scripts/publish.sh:
     id: fe273b08f514
-    last_write_checksum: sha1:adc9b741c12ad1591ab4870eabe20f0d0a86cd1a
-    pristine_git_object: ef28dc10c60d7d6a4bac0c6a1e9caba36b471861
+    last_write_checksum: sha1:f632b3c3eee0db5da52800d8c71f0cf2e43d555e
+    pristine_git_object: c35748f360329c2bc370e9b189f49b1a360b2c48
   src/finance_dev/__init__.py:
     id: cf03b85e16db
     last_write_checksum: sha1:25d238409b239845d5ee8e7682724263d170928e
@@ -3479,56 +3498,44 @@ trackedFiles:
     pristine_git_object: f2e46bb3a8b37b70fef3ddce3c5405f06760c23e
   src/finance_dev/_version.py:
     id: 31abe97f59a6
-    last_write_checksum: sha1:891f730db454ec4ab2df592c4910e844267bf965
-    pristine_git_object: bb61fbabe9be2a2820589299f86e4137f03d6970
+    last_write_checksum: sha1:6c3169eafb9d197eb4ae69ae68eb71d2889bf2ab
+    pristine_git_object: e2bd9a679a3d7dbe5d6a8b8af9904215460cb828
   src/finance_dev/accounts.py:
     id: e7ed414973e3
-    last_write_checksum: sha1:ca9f7e2da1726c882eb752396d962d73dd4b316d
-    pristine_git_object: 229b581e605e82e37ac3ba2938e5d330195d1d18
-  src/finance_dev/accounts_orders.py:
-    id: babd44eed7e8
-    last_write_checksum: sha1:d81de5943b141c358c63f6ad2ee9f040f4c077f4
-    pristine_git_object: b518e0e43d04c90a8683cfa9f9ddbfd6e0e23540
+    last_write_checksum: sha1:906b48a41f2e0f43f04f7141241476dea7b4849a
+    pristine_git_object: dbb8c2fa446ae1c3cef8cdf5265de5fa5c445d5f
+  src/finance_dev/alternativedata.py:
+    id: 2dc2f7b5f484
+    last_write_checksum: sha1:2cd519a407ff8db7e9fdcfd136599293118e249f
+    pristine_git_object: ee1179f82b6cce7b99ee9e23764c519920df0d0c
   src/finance_dev/analytics.py:
     id: 6db3756952aa
-    last_write_checksum: sha1:8d0bf6feeabc8ce4dc056cb3d9146db1a582e76d
-    pristine_git_object: 31ae03cd46ff03c6055fe9e1ec34f34d11e002d7
+    last_write_checksum: sha1:0224f239193a1139c4d4b0e0805cb7d859c0f631
+    pristine_git_object: 9fd6c4f18e313ab3d6916beec63cb8c920c7e1a9
   src/finance_dev/basesdk.py:
     id: a8f04588507c
     last_write_checksum: sha1:80b2deebea8b15f322570a804f18cf2d66675365
     pristine_git_object: 338fcc0ad18db2ea727d9522f56b469bbd988d3d
-  src/finance_dev/calendars.py:
-    id: eca089a030d0
-    last_write_checksum: sha1:a1fd2d397ddcfa42eb30eb17de4ce4dbbbd48945
-    pristine_git_object: c73d9e749d557604bb473028585aa7512abcf8ef
-  src/finance_dev/cashflowstatements.py:
-    id: 4d4c65dcbb0f
-    last_write_checksum: sha1:06f2dde13443bcd62d4a65b3b0810ba8ce34812c
-    pristine_git_object: f7bf0ae229b66427a3b9b3a289038efda48f1589
+  src/finance_dev/calendar.py:
+    id: 7846457e7396
+    last_write_checksum: sha1:1bdd35217c7322b78c83862dec8182a2d386dee2
+    pristine_git_object: 9295c8228c086f936367dcc591cffafcca83c3dd
   src/finance_dev/chart.py:
     id: c83a8a116c53
-    last_write_checksum: sha1:6dce49c4602a97e3f7a1cd3a18b4b4ce457c7ce7
-    pristine_git_object: f8a6907245aabd37d7b6c165d648498e0f42feed
-  src/finance_dev/companies.py:
-    id: a5d08c6931f1
-    last_write_checksum: sha1:41c50cb8262279dde5d5e71477826c68cadcf455
-    pristine_git_object: e92eb886b2011e07c5a01c314b2d7f906fa41f94
+    last_write_checksum: sha1:99f73de403cbadc916a9734da730221b46777686
+    pristine_git_object: 0909f35b3c5c417aebc52202092e2407ec1b5113
   src/finance_dev/company.py:
     id: 7b42032436a0
-    last_write_checksum: sha1:5ab974c78255844b21c61d8a7cac82a4d1c7847e
-    pristine_git_object: 46968802399944e059dfa6cb56bfebafd5bed804
+    last_write_checksum: sha1:5ff1c57ecf079ad55e437215ac3750ec4d11cacb
+    pristine_git_object: 04394eaf0b1af5cc1d863edb274e4d3c4ab6795f
   src/finance_dev/corporateactions.py:
     id: a292b510ebce
-    last_write_checksum: sha1:614dc06a0ad60945b8bdea8a838199c021887655
-    pristine_git_object: 7c81a3bbdbe4aa9fd7e0280a755e3c48f897eb7f
+    last_write_checksum: sha1:7e7fe5e154d53f4c8f7ac445ff610b6f4c63bde2
+    pristine_git_object: fee1ab6d5a14560cfe6af60e8d39f51ef62acb33
   src/finance_dev/economy.py:
     id: 5d81d29afc45
     last_write_checksum: sha1:cf58760c532cb0ea0fd787673f256cdd68009057
     pristine_git_object: 42839ce810d19c6ad17b7fee0dad4d294ba06f62
-  src/finance_dev/equities.py:
-    id: 8b4121824d03
-    last_write_checksum: sha1:ff9c7fc6862ded933f7704146671c1ede981b214
-    pristine_git_object: fc3048847e3e6440a40c5a365b64995590847928
   src/finance_dev/errors/__init__.py:
     id: 86b4b90e1b9a
     last_write_checksum: sha1:65f469dd9bae97074775f994125347460d26ed2c
@@ -3587,54 +3594,54 @@ trackedFiles:
     id: da48252d44a2
     last_write_checksum: sha1:ca62523548dc359144b1ad936c17b437789f972a
     pristine_git_object: 866771678074e0b343783de7e0a4b685334f363b
+  src/finance_dev/estimates.py:
+    id: 5dfba7f764e5
+    last_write_checksum: sha1:48e1114c5580035292e7ba78aefbfab2e7e63f97
+    pristine_git_object: ad26f283e81a1375368d24eb56e9272300355114
   src/finance_dev/etf.py:
     id: 5427d03748ca
-    last_write_checksum: sha1:ceb6870efbeba0746d9d461b01f6bf3f7feb6b0c
-    pristine_git_object: 1c5f9fbbd24b7d5e7b45e46fb952249d1958089a
-  src/finance_dev/etfs.py:
-    id: 754f49243b93
-    last_write_checksum: sha1:051857810dfe4aff8c384307b0f11239809571be
-    pristine_git_object: b08ba3b303ff62d226d9220ffa09fc9d30a651c9
+    last_write_checksum: sha1:7a9109b3cd7a8afe030fca2e54426330ea7d78ca
+    pristine_git_object: 725222d7601de8d3e721b8109b0e83f1296d4357
   src/finance_dev/filings.py:
     id: 17e0461c23a6
     last_write_checksum: sha1:2a9df4786dbd74611b353e87d8c036c586900fba
     pristine_git_object: 8d7ee5bcf71f19d9d94e6e6b3ea64b98f76cd876
   src/finance_dev/financials.py:
     id: 35a0e3edc5ef
-    last_write_checksum: sha1:7f69b2c3a167b3f20b035b7e7960bf569ac7994f
-    pristine_git_object: d0e7380e6aec53e7a7cfdf6f92ee4e3dd51142c3
+    last_write_checksum: sha1:bfae3b96dc8ea932034a23dbb0e56cd61a5cc0bb
+    pristine_git_object: 5c8dd7e2b9d10ab62bd8459a60f8044c99af1f43
+  src/finance_dev/history.py:
+    id: 1a6a4b4ba331
+    last_write_checksum: sha1:96a6367eacfaa828ab0c41e367640bf883013932
+    pristine_git_object: b41e85afcae2d1fe650b933205731207fec1df04
   src/finance_dev/httpclient.py:
     id: 562a8882f874
     last_write_checksum: sha1:556b3db93e2a1658ad7b3ec66803c94fde0b6d59
     pristine_git_object: 923490adf818d16112b66a0002fe3acf1206eb38
   src/finance_dev/indices.py:
     id: 46e5220fc8c7
-    last_write_checksum: sha1:f2636a4e6244795724d3f909649fdc6bd177dcca
-    pristine_git_object: f99d74b7e50ebff6357ca58153ad2d0e1c975b6c
+    last_write_checksum: sha1:b76bd35872a43d8cddf5d1f0cc753c53e4701060
+    pristine_git_object: d3d8344bc82a6a324ca7b28066be89b3bdd74c12
   src/finance_dev/logos.py:
     id: 1a647a0e535e
     last_write_checksum: sha1:00e20dbf6c999c5c2acd72d02a3a986b7ffdedc6
     pristine_git_object: 837107dc7803382953ed0c7ef4762724424d6cf1
   src/finance_dev/market.py:
     id: 9ca9dae25671
-    last_write_checksum: sha1:beb22d4c5964b49356210b4e0cb6088c6aeddf46
-    pristine_git_object: f43244833cbee92e28fa5d5808973b8269182873
-  src/finance_dev/marketdata.py:
-    id: a2e2eba4af3b
-    last_write_checksum: sha1:9c44bab713efe678dd0f173f42ac21c77df24f1f
-    pristine_git_object: 2e98add95f9bb41c8677a15ab4c6e07939bf759f
+    last_write_checksum: sha1:427aac83b573e3b45b082ba95b3e7e4fbe276da5
+    pristine_git_object: 2b41126e8b5c1aac8f98cb4509affeb2db661494
   src/finance_dev/markets.py:
     id: 7d4528c4c703
-    last_write_checksum: sha1:5fb246d686b0932c7075a720ec8f19010b3250f3
-    pristine_git_object: 4aab1babc66aaa184d29a7102c8ddea133821c06
+    last_write_checksum: sha1:598cc4fcb0fe4b9299caa463dfe7a8061253a9c9
+    pristine_git_object: f534405afe7a28010dbc9ec1f3f6552c84bee753
   src/finance_dev/models/__init__.py:
     id: 3880ba55dc87
-    last_write_checksum: sha1:960a3d879d7e23d56393829250bc130d086a606c
-    pristine_git_object: 39b0289c595415c6f7244b38f8e8989a61825418
+    last_write_checksum: sha1:ee76dd583b5c32150a6ed96fb8956e594755ee4d
+    pristine_git_object: ab2f6bc5c4ae14eb2e398b0fee74995f2a3359e1
   src/finance_dev/models/accountbalancev2.py:
     id: bdd1603013e1
-    last_write_checksum: sha1:ae3554fb7c7aced7c2e7b88f84e2296c0ca04335
-    pristine_git_object: 4ec020f54296efe05668e78df48f1daa6230cb99
+    last_write_checksum: sha1:bfb53aaf4afc70f46b243a3b3936e9651f16cc33
+    pristine_git_object: 6ac21646fb274a68d8900497e3987dfaf07e0aa6
   src/finance_dev/models/accountitem.py:
     id: 9f4ff8f87f18
     last_write_checksum: sha1:1af9a4d21819e01d20187c352ea7684d43e0119d
@@ -3643,6 +3650,14 @@ trackedFiles:
     id: 4e662fb20d35
     last_write_checksum: sha1:4a446d98293d09f6f626739b5b2ddb62b6297f34
     pristine_git_object: 38d6eee04d7d33c9aee6312d504d4972a281634f
+  src/finance_dev/models/advancedorder.py:
+    id: 1419b0bbc567
+    last_write_checksum: sha1:1a01d4151af49bf3dc027379ffded0fe05bb071f
+    pristine_git_object: d464e8521f94161869681b37ea628c2faa36ed45
+  src/finance_dev/models/advancedordresult.py:
+    id: 79e815621f43
+    last_write_checksum: sha1:c24901388cc1ee68bf8ea6b23c9639ed255ccd81
+    pristine_git_object: 9b423e653058fc2c98e9482dee7eba3d0ca0451c
   src/finance_dev/models/aggregatetechnicalindicatorsresponse.py:
     id: 7d00058f41aa
     last_write_checksum: sha1:194d8797284ddc56463509148aea3eeceb52086e
@@ -3679,6 +3694,10 @@ trackedFiles:
     id: 4e7c827b3f40
     last_write_checksum: sha1:30f802715e0fb846e70683598f6c77974ff7420c
     pristine_git_object: 2df71730cc27cde86720565ad7ebf973184e546d
+  src/finance_dev/models/bracketpayload.py:
+    id: f3f8fdc41094
+    last_write_checksum: sha1:26526d979b3e1a08d89666a186e3571c57ebebef
+    pristine_git_object: c545a9007933c94957b99899816f050951a35cc1
   src/finance_dev/models/bullbearanalysisresponse.py:
     id: 0b163bccd680
     last_write_checksum: sha1:0aa9c6db681c8f70fdd0a50b5364fc7cd789ddb8
@@ -3777,8 +3796,8 @@ trackedFiles:
     pristine_git_object: 18cc5f300595e6136616f7ae1036beccd9442a05
   src/finance_dev/models/earningrelease.py:
     id: 1d7af08fb01d
-    last_write_checksum: sha1:eeccff2ac5dd3f6bc03cfc6d3c68baef4205a8ac
-    pristine_git_object: 14fbefa17bf74de88596a02ac0de8fc20f6ad458
+    last_write_checksum: sha1:60f463dc158954a7c72153db64182ed75b4856a2
+    pristine_git_object: 2516dd753840d2d210530a9db243362d664981c2
   src/finance_dev/models/earningscallliveresponse.py:
     id: 9f7608fd8822
     last_write_checksum: sha1:c295eb0ee2518abd1d9c80702d74a1a1824f9d2a
@@ -3801,8 +3820,8 @@ trackedFiles:
     pristine_git_object: b6dd2c7640b9b34c9a39959c32aa99a4e307f892
   src/finance_dev/models/economicscalendarevent.py:
     id: cc90ede7b35c
-    last_write_checksum: sha1:23cd156dc0f0851ff38d5663c225a4786755a05c
-    pristine_git_object: 4a034e2d5340c4adeaf7becaf7e48aa6a6c6e4bc
+    last_write_checksum: sha1:6728d898b0de0848171de5f7db05dbafd6e34637
+    pristine_git_object: ab3f37582d65aa91bed7bc011416d9fd3e813cb1
   src/finance_dev/models/economicsindicator.py:
     id: 9886cc670853
     last_write_checksum: sha1:b516852218fc6a1d6676eda3f83c6cff755c5588
@@ -4313,8 +4332,8 @@ trackedFiles:
     pristine_git_object: 658d6aecdc4b3238572bc0690e48af6e903cc0fd
   src/finance_dev/models/getstockaggregatesop.py:
     id: 51a6a3cada37
-    last_write_checksum: sha1:e4181e717350e0c7067ee4342b7fb75eac9778ea
-    pristine_git_object: ac01d844eedabd41c44cb3d6f786ff4510446011
+    last_write_checksum: sha1:8875291b9c2544160d52bdd82a4e4288396f69df
+    pristine_git_object: 47b1f98ffd64c0555c4f8c15eeb0f3ea452d723c
   src/finance_dev/models/getstocklastquoteop.py:
     id: d9fb06474a64
     last_write_checksum: sha1:f07039032181a329163033c151c08c373215603d
@@ -4645,6 +4664,10 @@ trackedFiles:
     id: 731f9b736060
     last_write_checksum: sha1:d9aae8df5a58dd8b5f35ce551cb57a5e81bec5bc
     pristine_git_object: cbc0f655bcd7d02ed5fb7f156e7e8925a0fd3f92
+  src/finance_dev/models/ocopayload.py:
+    id: 57a73e9d5858
+    last_write_checksum: sha1:1baa43d2acc7a5f42c857ab505f8f5596b92c9b8
+    pristine_git_object: c42849f555b256b38ec907ba90ed70c2a8c8f750
   src/finance_dev/models/optionchainsnapshotresponse.py:
     id: 07272340d95c
     last_write_checksum: sha1:429618fb6ffe983ee046f437c2256fbd6188571e
@@ -4749,6 +4772,14 @@ trackedFiles:
     id: c77c5abfae10
     last_write_checksum: sha1:438f0b15cdaef8ed806b5d935f673f128cf4d1ae
     pristine_git_object: bd9b93e78deabf352eae2dae159c0e1f8757d273
+  src/finance_dev/models/otocopayload.py:
+    id: 27662e2f15f9
+    last_write_checksum: sha1:690b82b93f3716ceeb51b1b08971014ee5203ac2
+    pristine_git_object: 597506481fbc61904e2528d022076766406c1fab
+  src/finance_dev/models/otopayload.py:
+    id: 2b6f2f59825a
+    last_write_checksum: sha1:f009e9896ca810aeb95a4383e4328a853ebd488d
+    pristine_git_object: 4a948b615a63ba1b73c3b5bf41a0e35a5c794527
   src/finance_dev/models/ownershipdataresponse.py:
     id: 8b68203d0e8e
     last_write_checksum: sha1:08a7103b055709887065132394cace76595d0428
@@ -4757,12 +4788,24 @@ trackedFiles:
     id: f16e7d1d496a
     last_write_checksum: sha1:7d0097017b6c01c8c07a24f07e78936ef8df8af6
     pristine_git_object: e6d0719646bc88b0069069fdea884b3f388dbf46
+  src/finance_dev/models/placeadvancedorderop.py:
+    id: 584e07040f84
+    last_write_checksum: sha1:8b3ead97c3820ecc98b5ee2d9c2c4c16e1ca62e2
+    pristine_git_object: ea1bf91a385061457cc070dcae2c55d9d094bf18
+  src/finance_dev/models/placeadvancedordrequest.py:
+    id: 2494d56b71f7
+    last_write_checksum: sha1:7e7c69ffd40106c07f09314a48038dab686e5689
+    pristine_git_object: eff2f1deb0e36bea981aa59b935683225c43635a
+  src/finance_dev/models/placeadvancedordresponse.py:
+    id: ab43617e669f
+    last_write_checksum: sha1:7cbe8db3032eee5e46b792fb486df783ed5946f8
+    pristine_git_object: 1a557ba3abcb2c96d0d7f9d70d8a018a8fce3fc5
   src/finance_dev/models/placeorderop.py:
     last_write_checksum: sha1:da5cb5fc787806e7334da44bdfbd5d453bf1863f
   src/finance_dev/models/placeordrequest_union.py:
     id: 783019a66278
-    last_write_checksum: sha1:b570e1b46d9caf9bbd4fabf72a7b847a86abc008
-    pristine_git_object: ca333081e50de0206ddeb607a2a53e4832c2c67a
+    last_write_checksum: sha1:a2cd79635820bcf33a99eeb077e03a4abbb5f6c4
+    pristine_git_object: d32235b01707aae5c7a5a877ce9423fc43f87789
   src/finance_dev/models/placepredictionorderop.py:
     id: c3714f3a8ed1
     last_write_checksum: sha1:3e6a4d9370f80623b4b0ed48a193a652413c8c14
@@ -4927,8 +4970,8 @@ trackedFiles:
     pristine_git_object: 3c1b048ea6927e1881e7afa223fb8e5f8881c335
   src/finance_dev/models/quotevalues.py:
     id: 2f709e6c1f49
-    last_write_checksum: sha1:a941a8ef080ae53e291bfd32b3d377e49828088e
-    pristine_git_object: 4e5d3f904e733dbe79adf172e8456c08205f2f3e
+    last_write_checksum: sha1:c33b8c9490570320f5ed71bbc19c44bbc57d2c65
+    pristine_git_object: dba5ee81d7723527a0437a25effcaeb2c5221e59
   src/finance_dev/models/rating.py:
     id: 62972285ea89
     last_write_checksum: sha1:46b7ce954397d4f99a6b31f8a232650c46ee0e80
@@ -4943,8 +4986,8 @@ trackedFiles:
     last_write_checksum: sha1:324548482dc061022227aba0e148f50eb745284f
   src/finance_dev/models/replaceordrequest_union.py:
     id: c53ee292474c
-    last_write_checksum: sha1:74dde5008987fd0f659d9b98d3343603cca63c4b
-    pristine_git_object: 5126bebd771ac4a1e2fb3e2567fb67df72893358
+    last_write_checksum: sha1:6e302961cb2cc6ef07a7851a2ffa919eed5837be
+    pristine_git_object: c1c7babacb7a355af0859621ec04482d7ee340f6
   src/finance_dev/models/replaceordresponse.py:
     id: 751fea35b9b6
     last_write_checksum: sha1:cdf1c4c29ddc021029fc24c272a788c499760315
@@ -5181,8 +5224,8 @@ trackedFiles:
     pristine_git_object: 6d4b13577e26413bad2121ae6e2e303a9a73de7c
   src/finance_dev/models/tradeorderv2.py:
     id: 908d50cc612f
-    last_write_checksum: sha1:41caa4208c61f37e9f7015298848784680e5d6e9
-    pristine_git_object: 7ed9b6a5f573a5981078af3e38a33b1a8f85be17
+    last_write_checksum: sha1:30e970106bb737100c9cc90858744c073199dde8
+    pristine_git_object: 665bca8ae9f5449aba7b8cd3f93bda93c223e05e
   src/finance_dev/models/transcriptresponse.py:
     id: 8f6535906971
     last_write_checksum: sha1:b6661755f33eb63d9d822ead02314f82d6772115
@@ -5241,56 +5284,36 @@ trackedFiles:
     pristine_git_object: 94e0f1c40f69b581ace6ff0125d5fd8a6f8a6878
   src/finance_dev/news_sdk.py:
     id: 3bdc307f8821
-    last_write_checksum: sha1:809d4fa7eb52fece7f563004480e106c170d28f9
-    pristine_git_object: f798a1f4c0d390c42e8789aafd120c44178ab97d
+    last_write_checksum: sha1:1db5f4b229f24c8cec699658bd008fb2e4a4a046
+    pristine_git_object: a20d1129900904c146b4941839072549bb0e8ae5
   src/finance_dev/options.py:
     id: 858ac761fa0b
-    last_write_checksum: sha1:db7e6f1bc873d687edc512e9cc4584b7e702adfd
-    pristine_git_object: b2f88d1b502d8078548224d0a8fc037ce4df4f58
+    last_write_checksum: sha1:6c355340adba61c4e8d8dada46a381c107ffc454
+    pristine_git_object: 6a30c69da516a13b2af8421e074d529e23c12ed8
   src/finance_dev/orders.py:
     id: dcd1fd2968f6
-    last_write_checksum: sha1:cb4bec7092e7dc2bce7ede6d99893d8c92862681
-    pristine_git_object: 952e8c49a6b10e0f4ce9150149e1c3a84cd89773
+    last_write_checksum: sha1:fa3c140e11d5247831599a6084459ba57fc7ffeb
+    pristine_git_object: fb47416b3151199a59c279dcd1b689649f82ce55
   src/finance_dev/ownership.py:
     id: 4c5e56d8c6cf
-    last_write_checksum: sha1:b506d78ca313e0d6deb1e5e8eab5ddadf1f23142
-    pristine_git_object: 22bb48950f9d890c5deae056f0706cc0ae0257d4
-  src/finance_dev/predictionhistoricaldata.py:
-    id: eddb26a0da85
-    last_write_checksum: sha1:d42758301d4942e64d7c0e2b470ad06216327cf5
-    pristine_git_object: cddfa9e72e4442706bf787d1debaeb54798aaf78
-  src/finance_dev/predictionmarketcategories.py:
-    id: b5a167c620c3
-    last_write_checksum: sha1:e9d69d7a76975c552b2942b784123dced540057a
-    pristine_git_object: 70bcc4be40213b0e62d0e416565c4b3c2cf7510c
-  src/finance_dev/predictionmarkets.py:
-    id: d2cde1804858
-    last_write_checksum: sha1:66f1ab5172272289675ec90becccc8e02ef1e84b
-    pristine_git_object: 80841ad53d53ae1be820066086f33ae3fb80531d
-  src/finance_dev/predictionorders.py:
-    id: 9d3f5cd0727f
-    last_write_checksum: sha1:0a0b4bb4193e02de6317d8ab41ba38fd4cfab054
-    pristine_git_object: c63a0086f38c40d8391bf98ee2e6a7479d77ec52
+    last_write_checksum: sha1:f599eb04aee0107e96d772f08b95f0a51ce92768
+    pristine_git_object: d2443adf389c0b4e09c307db3238e663dfb6a4ec
   src/finance_dev/predictions.py:
     id: bd6dd18cfde7
-    last_write_checksum: sha1:6bba787e57bf175a07ab29c30c44899f135218a5
-    pristine_git_object: 18d9cfa4e3b1dff2168220b3eb060a121d10c6c2
+    last_write_checksum: sha1:4766695b098026598d88dac129cc7c59f8c372b2
+    pristine_git_object: 6220f3cc14db96d8dc5654def13e7c60732b476b
   src/finance_dev/predictions_orders.py:
     id: f705e3d3456f
-    last_write_checksum: sha1:6a6e62fc71f366d21e082bee2cd5665e8a641c08
-    pristine_git_object: c4e1ed2f9682f0f594aae3fb4e303e2c8428882b
-  src/finance_dev/predictionsmarkets.py:
-    id: fcb0f8ff6e02
-    last_write_checksum: sha1:6d479d280565ebf4fe05b99bd2d5f8887b688a8e
-    pristine_git_object: 9e9ff9f3713565349711beb70ecb2f1429b1e8ea
+    last_write_checksum: sha1:7e914f5bb12a330d1dfbbe59c9b7fe5ca6651b6a
+    pristine_git_object: 0f3035585b796118a71a29cf5fa129576f167759
   src/finance_dev/py.typed:
     id: f5c3dd476a1c
     last_write_checksum: sha1:8efc425ffe830805ffcc0f3055871bdcdc542c60
     pristine_git_object: 3e38f1a929f7d6b1d6de74604aa87e3d8f010544
   src/finance_dev/sdk.py:
     id: 5fb27a93df8c
-    last_write_checksum: sha1:7f3239e0f8ebdf32fa899137bb5b403071055926
-    pristine_git_object: 95e7af4e80f87d497b790726f834eddc09e58014
+    last_write_checksum: sha1:9e1953c111729f29bd24e04ba5d57cf75efc44e1
+    pristine_git_object: 22729052c31b7df0fc9efb25ffe418db3df9af7c
   src/finance_dev/sdkconfiguration.py:
     id: 6dab16bc4f60
     last_write_checksum: sha1:f526808e53b63b8b24a1a6f0fd09e50c115d0675
@@ -5299,30 +5322,14 @@ trackedFiles:
     id: c4115070bf92
     last_write_checksum: sha1:cfdadd82242f7913cc620a895b1f70b9248ffc9c
     pristine_git_object: f1a38f38f6607f060d4966fde298913e7de5873b
-  src/finance_dev/stockalternative.py:
-    id: 6fbab2d66618
-    last_write_checksum: sha1:dbbe206a348ea17eabde04232350d6b0e71c99a5
-    pristine_git_object: 4daadca7b9f48fff544fd5bd98296baa1659d126
-  src/finance_dev/stockalternatives.py:
-    id: 5f73e509eb4b
-    last_write_checksum: sha1:2a1b14dbdd4468caa48e1a489425368c7124b4be
-    pristine_git_object: 964ae61c5725320f9752fb9955f8436675b729ab
-  src/finance_dev/stockestimates.py:
-    id: fb2efa721112
-    last_write_checksum: sha1:101c244e7c4a9a11bc7520050f07bc94e8e61dda
-    pristine_git_object: 1bd9fd71cda801478a51472634759f7f537d1be9
   src/finance_dev/stocks.py:
     id: b0a8f1ab86cd
-    last_write_checksum: sha1:a1f562f323c5948151dc2d2e0f3c79b5d6e68914
-    pristine_git_object: 8189cbb1c59a85304d69101efe39f63fabeea517
+    last_write_checksum: sha1:639e30152d55a69136abcb2af57d3e7efeaf201b
+    pristine_git_object: aa07ef9d403023a51899d837c4fac6b7549f6d50
   src/finance_dev/technicalanalysis_sdk.py:
     id: 843e7690f3cc
-    last_write_checksum: sha1:1740c38b06ebbde2c649446b2550c5d00be96ab6
-    pristine_git_object: beb8ac4cad3b07843dc0b6e260b1c85b879b628b
-  src/finance_dev/topmostactive.py:
-    id: 7adfc9be9200
-    last_write_checksum: sha1:0639f1febdb6268522e9ee562085bf61369a6445
-    pristine_git_object: c3bd0be1e21dca66056b8aef3f27bb94bb328e4a
+    last_write_checksum: sha1:2438d3e996ef947677e45d705d099a3a265dae1e
+    pristine_git_object: aecd058cb3d33f41faaa7db308880a5ee264ba26
   src/finance_dev/types/__init__.py:
     id: 8106bb71b869
     last_write_checksum: sha1:f914234c170767c06c2281fa1ec659e41bf008ee
@@ -5337,12 +5344,8 @@ trackedFiles:
     pristine_git_object: af82ba86707b9b0a498613997314e335491930ab
   src/finance_dev/users.py:
     id: 40ade9813c4b
-    last_write_checksum: sha1:679e3945b30f9651ce75be5362b3a9037d36f146
-    pristine_git_object: 2e9a8aab92cadb9b86aca21c13cc1de1192e8847
-  src/finance_dev/users_accounts.py:
-    id: ab36061ae0c7
-    last_write_checksum: sha1:1afc4dddebff2acd8f9e157f80cb88ccbe014160
-    pristine_git_object: 781920fe43c8db06caba3d94a6763d7835928d84
+    last_write_checksum: sha1:b3b03432109f2148b9aa485e47acab525c74afa8
+    pristine_git_object: 41204e9cda617b647413a962da908b0ea8a01514
   src/finance_dev/utils/__init__.py:
     id: 857b4fe91abb
     last_write_checksum: sha1:9e254a9a175aef2230a3080ac56fd5fc76cf3e45
@@ -5415,10 +5418,10 @@ trackedFiles:
     id: 85002424968f
     last_write_checksum: sha1:66eb5fdd056e963ab3107108a856f9c4b241942f
     pristine_git_object: 2da35363866a22f155c6d21ad4ee952326ca1d78
-  src/finance_dev/watchlists.py:
-    id: 843b08617b16
-    last_write_checksum: sha1:be2b47009c906eea841c794ffe5d36cb495ba0dc
-    pristine_git_object: d558c5d090cf34abfbab77d71dbb8ab419c7833b
+  src/finance_dev/watchlist_sdk.py:
+    id: 5191ed12b50d
+    last_write_checksum: sha1:ade061a34c881dae5deb50a640b1317f95fd318e
+    pristine_git_object: fea4c0ea7336ab275a8ee3a364d62144bc70096e
   tests/__init__.py:
     id: 8e911f6351f3
     last_write_checksum: sha1:87e1747e20bb0b7bd1368e799c65f09dfee34e41
@@ -5481,12 +5484,12 @@ trackedFiles:
     pristine_git_object: 5d86a6fec60596301e276b69a67329becdb53d3b
   tests/mockserver/internal/handler/generated_handlers.go:
     id: 61ac4f7cce9e
-    last_write_checksum: sha1:ede30dbc51f993981ac124907c6a144be4b85ad8
-    pristine_git_object: be7ea16293aaa17cf8131e7064914dc9f797cafd
+    last_write_checksum: sha1:536789461df9b3a5ccbac47478499d8b6d3b111d
+    pristine_git_object: f1c915b5df697d4c2c6471b0a3aaec6f9ce0f2d1
   tests/mockserver/internal/handler/pathdeletev1configwatchlistwatchlistid.go:
     id: 354d3eaaa2dd
-    last_write_checksum: sha1:de46433dbac5f955a7daf1bd114e25f295743ed5
-    pristine_git_object: 4dd4b9c4bf773bf584026b51b7cd2f8c09602fbd
+    last_write_checksum: sha1:34b49d0fc64ecc2df551101ee49f1b2d4b4746f8
+    pristine_git_object: 7dcf2afc078261cb8bb9f78287502a573bc23f75
   tests/mockserver/internal/handler/pathgetv1accountsidpositions.go:
     id: af6d03cb7462
     last_write_checksum: sha1:0b26a340270238a789f99b571ad23caee496d57e
@@ -5517,8 +5520,8 @@ trackedFiles:
     pristine_git_object: 9b36f3d96e54d65633dc18245b871718b0bdafc8
   tests/mockserver/internal/handler/pathgetv1calendarseconomics.go:
     id: 6e9dfeffc696
-    last_write_checksum: sha1:c8df4afd2adcf4d85baa892b1987c4b69fc10c09
-    pristine_git_object: e7073f5796245fcbd26a5342a6664a635cfe0c74
+    last_write_checksum: sha1:65f5d87c68b4a30a90073f2130f9b2a13047a426
+    pristine_git_object: 5d5dca3956e065682af369f1732428db00c1b28d
   tests/mockserver/internal/handler/pathgetv1calendarshistoricalsymbol.go:
     id: ad3164b186ff
     last_write_checksum: sha1:a7ff2d04c16e4d9e5e6c5717058de8064e3a76cf
@@ -6049,8 +6052,8 @@ trackedFiles:
     pristine_git_object: 092d4d9345e9ed2ea04b500424342c1f18a20ea2
   tests/mockserver/internal/handler/pathgetv2accountsidbalance.go:
     id: 309becdd3a61
-    last_write_checksum: sha1:982e6c623b7314d6ae50cb9d8c03d5e16be83282
-    pristine_git_object: 47ca33c2f6db050f81b612cc458be4c42a55555b
+    last_write_checksum: sha1:7bfa0b0aa184004e930c7c24b0d859a0f2a69f81
+    pristine_git_object: 1710f3d3134f516928f7b8ff0cf4de45f5613347
   tests/mockserver/internal/handler/pathgetv2accountsidorders.go:
     id: e746c24ae01b
     last_write_checksum: sha1:be68ce4d7e986b3670e1ba61e4b1b179f2f7f16b
@@ -6083,6 +6086,10 @@ trackedFiles:
     id: ab2cc6be3797
     last_write_checksum: sha1:e1ae888554ca15f6a2bf44396b956828ecf6ce6e
     pristine_git_object: 49fc027b0c40fdffa91d0a4afc412e7ff29214ac
+  tests/mockserver/internal/handler/pathpostv1ordersadvanced.go:
+    id: a66815149d90
+    last_write_checksum: sha1:e47aa3ca6886e569cfd48fe23969f35b66e370b5
+    pristine_git_object: 71ed3a0be4a02a5d640a025d104b606a3daa6748
   tests/mockserver/internal/handler/pathpostv1orderscancel.go:
     id: 390ae240baf5
     last_write_checksum: sha1:590f41eeb74d3136c0edec58017360e995820a1a
@@ -6117,8 +6124,8 @@ trackedFiles:
     pristine_git_object: b19f72de6e644b31a4aaf977981217a4a030d561
   tests/mockserver/internal/handler/pathputv1configwatchlist.go:
     id: 4b229bf66fec
-    last_write_checksum: sha1:92c76938eb8497cf3f391e8cc409fe7dec94a895
-    pristine_git_object: f7f8e5d0237bc3857579ead4e0ab47eb967bc84f
+    last_write_checksum: sha1:05d95ca5a41272ee40f62651fd76c7019e56a6fc
+    pristine_git_object: 5ae6a2f30533dbd3426b960771ba7c4702cfd7a5
   tests/mockserver/internal/handler/values/files.go:
     id: b4edaa743a70
     last_write_checksum: sha1:de6401d501ecb514eed89bd4963b9396b576ca01
@@ -6157,8 +6164,8 @@ trackedFiles:
     pristine_git_object: 7729ea5f7bc5d94b512e53507d2f704430117b64
   tests/mockserver/internal/sdk/models/components/accountbalancev2.go:
     id: e9f9b5ee6ada
-    last_write_checksum: sha1:a58923a7d2cb44789d3398439349885e6a129831
-    pristine_git_object: 17e44b35559cfcc95bcb96f99529689047f70d54
+    last_write_checksum: sha1:e1bad93c4a00b26a53b326d11ac178bc488a73da
+    pristine_git_object: 1270ad6340d19139cb1f6d3570d4580e253cf124
   tests/mockserver/internal/sdk/models/components/accountitem.go:
     id: 8b8a6901c71d
     last_write_checksum: sha1:bf42f87f0d7410b6c21302b175b0ff58bc9cad5b
@@ -6167,6 +6174,14 @@ trackedFiles:
     id: 39d8cd366c2a
     last_write_checksum: sha1:d4eb84ee4206bc2181f25301fbd7f098d0e63ba7
     pristine_git_object: 9250bc1fe70ba09f285b870f283d94df94a56a48
+  tests/mockserver/internal/sdk/models/components/advancedorder.go:
+    id: 66358a27056a
+    last_write_checksum: sha1:640f61960163aed33b9696f405e7e6a67a194f81
+    pristine_git_object: 28c7c676feadc34508db4f18558205d7c4a2f07e
+  tests/mockserver/internal/sdk/models/components/advancedordresult.go:
+    id: 7dbc32a236cd
+    last_write_checksum: sha1:2879e4ba19e06a73bc855dda34668e12c1ead087
+    pristine_git_object: 78ceb2d7ca6d802b84db49f262c9306414dfbaec
   tests/mockserver/internal/sdk/models/components/aggregatetechnicalindicatorsresponse.go:
     id: 54d10137ac86
     last_write_checksum: sha1:8eda0cba74f06a0d4eb93f1777a63849da93bb21
@@ -6203,6 +6218,10 @@ trackedFiles:
     id: a0d5a4f508ae
     last_write_checksum: sha1:2572bee22784c270537fdf6596d9634d3bc95110
     pristine_git_object: 837f9d17b4803cca2c3e9f04e8d5dfaae816bf3f
+  tests/mockserver/internal/sdk/models/components/bracketpayload.go:
+    id: 0d9709e291d0
+    last_write_checksum: sha1:a6b074e27f02eff32bc98737b0ad800b629f5d63
+    pristine_git_object: a858e919fde263d8dc0601efee5b9ad24ce565b0
   tests/mockserver/internal/sdk/models/components/bullbearanalysisresponse.go:
     id: aac23278d8fc
     last_write_checksum: sha1:7e1984ead710f2b03b36e78adb6dc8d989af327d
@@ -6289,8 +6308,8 @@ trackedFiles:
     pristine_git_object: b847be8d2815a1c87d6edc34277812c97c525981
   tests/mockserver/internal/sdk/models/components/earningrelease.go:
     id: c3177cab92be
-    last_write_checksum: sha1:55b82c6be59dcba14dc2d47225de6d750d06046b
-    pristine_git_object: 17851e1505e32d67d9015ff4ccb0c618a71bec74
+    last_write_checksum: sha1:9be70983e99fa4c6ad73eb87eb42ea4ce11e8dfa
+    pristine_git_object: 1a6682a5f0e9dbd1f12cbc022b5743818b6cf795
   tests/mockserver/internal/sdk/models/components/earningscallliveresponse.go:
     id: 829272e46310
     last_write_checksum: sha1:93d8ddd1ed8e98a89f0cd49f57b7c871e7f7356a
@@ -6313,8 +6332,8 @@ trackedFiles:
     pristine_git_object: 48ae021ef21b99a946290d9cc4307eca3da3cb13
   tests/mockserver/internal/sdk/models/components/economicscalendarevent.go:
     id: adc575712bb2
-    last_write_checksum: sha1:d368cf90ae2235a74b90235ef1cc373a6a61ea46
-    pristine_git_object: 637b5cecc636bbbd3ab57d1e337672ebdfb5e58e
+    last_write_checksum: sha1:5ae79a82a70f4e7f4478b6a7ba13ca5bf1d2796a
+    pristine_git_object: 3b7a28c1bb9ed6bf90e9e784402254d15ab4aa7d
   tests/mockserver/internal/sdk/models/components/economicsindicator.go:
     id: e7a4a6f79655
     last_write_checksum: sha1:bc1dd8c3531d1ef556ce39475e9be6d83b4d546e
@@ -6619,6 +6638,10 @@ trackedFiles:
     id: 301acc6b198f
     last_write_checksum: sha1:e234a802d29dc9896ab1b45255d12238aad65279
     pristine_git_object: f762f261ed06d9056ac053721525c33bcb12b3f4
+  tests/mockserver/internal/sdk/models/components/ocopayload.go:
+    id: 1bbacc46ec06
+    last_write_checksum: sha1:ed6844dbb2e25bbe2aaddd7f31f7efac07562223
+    pristine_git_object: a95a47af48ffc3b95dd0b7cdf2790d33557df12e
   tests/mockserver/internal/sdk/models/components/optionchainsnapshotresponse.go:
     id: 3e1bd84c6db9
     last_write_checksum: sha1:81bda2c5eb45e0c56d84da9f383318545f767bf2
@@ -6723,6 +6746,14 @@ trackedFiles:
     id: 8248d9e995c2
     last_write_checksum: sha1:cdb2bf18e2a40584eff24efb6c6b65398cbac73d
     pristine_git_object: b88f55f61a8747e5e40f336573cc7e5a6cc8bae8
+  tests/mockserver/internal/sdk/models/components/otocopayload.go:
+    id: af90ab0bd374
+    last_write_checksum: sha1:b4b8aa7a75a25ca9798f1ff25d5e925310db62a4
+    pristine_git_object: 1ff99e5aace241f8b856621ec83ac58332fa1bd8
+  tests/mockserver/internal/sdk/models/components/otopayload.go:
+    id: f203b01e2a2c
+    last_write_checksum: sha1:ef71b733c8d54934969918868ff4f08c76cabdfa
+    pristine_git_object: a7d2044c16d121997fc14132cedf4316040f49de
   tests/mockserver/internal/sdk/models/components/ownershipdataresponse.go:
     id: 1a76df11dc27
     last_write_checksum: sha1:c70853e6b3051a132c5d8e5271772ad1c31ecc9f
@@ -6731,10 +6762,18 @@ trackedFiles:
     id: 9fd7f105a059
     last_write_checksum: sha1:ffe095dc8cc5ec45c427adc8c2526b05748ef466
     pristine_git_object: 2cc97e71de55a0c274ca5b6463414834648fee82
+  tests/mockserver/internal/sdk/models/components/placeadvancedordrequest.go:
+    id: 92ae60ccbdb7
+    last_write_checksum: sha1:5465043b5fe2979ab03d85e093bf8cf7c81e0972
+    pristine_git_object: 24cd5b0eabfbfcd18896779b2e31ac0872011987
+  tests/mockserver/internal/sdk/models/components/placeadvancedordresponse.go:
+    id: 3f87977a03f9
+    last_write_checksum: sha1:9d538753bef51238a52e5a3472a0cb8009c57573
+    pristine_git_object: 80500139c75ec52a5e68c78da2906d86fe9fa3ba
   tests/mockserver/internal/sdk/models/components/placeordrequestunion.go:
     id: 7a034f790c00
-    last_write_checksum: sha1:a8aa98fec601386b99c540baf6ec6ae3edaae807
-    pristine_git_object: b67a2707b28f267189e2ee6fc750189c9ca65014
+    last_write_checksum: sha1:bee191f0bef6b35206803636a7d5ee78c67b76c8
+    pristine_git_object: 2cb1dd9b77812a1f7208651f9d2596112cb7802d
   tests/mockserver/internal/sdk/models/components/predmdbaseevent.go:
     id: 74a8b4b3ad50
     last_write_checksum: sha1:4327b464bdf212dc36a984004bf48c96f4aad86a
@@ -6893,8 +6932,8 @@ trackedFiles:
     pristine_git_object: b78951f2cb2f86bb44bb315b065312134416b6c6
   tests/mockserver/internal/sdk/models/components/quotevalues.go:
     id: 252be7f1b085
-    last_write_checksum: sha1:935f114800120a75b3f0f6afe6b9e1fa852bb027
-    pristine_git_object: 8815a8f1907987fcc22fe2b02589cbd9cb5f9728
+    last_write_checksum: sha1:2bdbbfd03624216dc2436f33566b6bbd6ed968fe
+    pristine_git_object: af0c8eefadde5bf7fff945f54a6344184267e02d
   tests/mockserver/internal/sdk/models/components/rating.go:
     id: fabdad4c489a
     last_write_checksum: sha1:c861b1ee938d91cb053fe5e3cb035e85aadf31d2
@@ -6905,8 +6944,8 @@ trackedFiles:
     pristine_git_object: 7d5e2e2b4c6eeebb25d4dad4a308f98c614cfb22
   tests/mockserver/internal/sdk/models/components/replaceordrequestunion.go:
     id: 23cb16c09ff8
-    last_write_checksum: sha1:084aeeb809e34270c165373526fd67d01f0d59a7
-    pristine_git_object: 77e7cc5cd3b95c4ef3f59285965120e9c38c227b
+    last_write_checksum: sha1:122f7cd9c0dd98bd1d27da5c34d6c2ff34f8d512
+    pristine_git_object: 366e475fe670b417105d1e7d4d444f872c696e5c
   tests/mockserver/internal/sdk/models/components/replaceordresponse.go:
     id: 708a0690e4ae
     last_write_checksum: sha1:e4a6105f9debf11444474e4bae037e57ac0dfee6
@@ -7109,8 +7148,8 @@ trackedFiles:
     pristine_git_object: c5333f6bdd3d45a9507ebbee432f00c9923f9e02
   tests/mockserver/internal/sdk/models/components/tradeorderv2.go:
     id: c7ca33501de1
-    last_write_checksum: sha1:630efaaab1b2098ce75a2d49cf602d89cf130b6f
-    pristine_git_object: 8f45843a802d82259df89e7617e28b364170763f
+    last_write_checksum: sha1:337d26aa3a959bd7bbbd2d509fd4a349e55ee9d6
+    pristine_git_object: c3080b6c614b74c91252488729d160583b324255
   tests/mockserver/internal/sdk/models/components/transcriptresponse.go:
     id: 09970dddd81d
     last_write_checksum: sha1:6d27d8127353d7fefaa4057c30667a96815d10c5
@@ -7577,8 +7616,8 @@ trackedFiles:
     pristine_git_object: 31fd4512d3d7ba5502627e92812dcfa0033d83a4
   tests/mockserver/internal/sdk/models/operations/getstockaggregates.go:
     id: 56e989d7dca9
-    last_write_checksum: sha1:15174d130e7a3e7fdf1f946ad863bf397739df40
-    pristine_git_object: b67bb7ae2448a70a4b8e622f84669ad363081ab2
+    last_write_checksum: sha1:cde8e51ba189c93ed97f9db0ad80cab0466f72e1
+    pristine_git_object: f0688a68a262bf17a05e3a197c61102ad1b12c83
   tests/mockserver/internal/sdk/models/operations/getstocklastquote.go:
     id: 5cb6dc9b079c
     last_write_checksum: sha1:19dad1790a991a9568a986c9af3db9215676bade
@@ -7739,6 +7778,10 @@ trackedFiles:
     id: fee5f5f5eb11
     last_write_checksum: sha1:fb84c3141db53e944f082050623b8bd9cd8bc88b
     pristine_git_object: 2b1b723f4d048f5d56c74142064598d1aaa06844
+  tests/mockserver/internal/sdk/models/operations/placeadvancedorder.go:
+    id: ab4e6d2717ee
+    last_write_checksum: sha1:2c6de17bd8479d436b6dbe1680b201d3830ac642
+    pristine_git_object: 1c4c0e3066e8b8dc836ad5f81d94948d95467adc
   tests/mockserver/internal/sdk/models/operations/placeorder.go:
     id: 96c447683c3a
     last_write_checksum: sha1:785aaff8eb0bf32777a8e1f84813316026e49fb4
@@ -7925,176 +7968,120 @@ trackedFiles:
     pristine_git_object: c67303cb9f5fbd7a6881054802bc1a27ca86e917
   tests/test_accounts.py:
     id: 4ed730af756b
-    last_write_checksum: sha1:27ad534af32f63684d4677cc2fe4076c2a006bcb
-    pristine_git_object: 497cac8c4d9ccbcac7a9a61375b7eaa58d53f457
-  tests/test_accounts_orders.py:
-    id: d28f95537649
-    last_write_checksum: sha1:490aba2f6a5d6d1f20c2af6233a474aca4ffcdc6
-    pristine_git_object: 40e9fc7c5a529191d3b54ceaa59c973d39720be6
+    last_write_checksum: sha1:495b37b2043c350d539ef97598b70964dd9d6c72
+    pristine_git_object: 0da6bb1a0d9e0820c52770d82b2a088db6ef8798
+  tests/test_alternativedata.py:
+    id: a50d55b1cf6c
+    last_write_checksum: sha1:95ad6b9a2837d796e1ff688470e1fd01d16df69d
+    pristine_git_object: 5354e9939740a40507a07e910abf12c275681990
   tests/test_analytics.py:
     id: 76e5a3df2977
-    last_write_checksum: sha1:45e09d4709be5d528e8f503f7113193f5a9be182
-    pristine_git_object: ae924dadeb89dc414d4355a4b89cd29117b69a34
+    last_write_checksum: sha1:2e9f4d2d53aed49836e46e581dddcb43d0745597
+    pristine_git_object: 7af13fdf8553c913b397716bcb79443b11684014
   tests/test_calendar.py:
     id: 255e2a2c77ee
-    last_write_checksum: sha1:8d416232d38cffeb0d607a75596305a6b26886ac
-    pristine_git_object: 912397f28b8f09484c256c1e2f750e4fe8a3010b
-  tests/test_calendars.py:
-    id: 771efbd9a389
-    last_write_checksum: sha1:a507207ae6694d6b19323cefc4a4b6721f51506d
-    pristine_git_object: 7a5ee04fdb9feff6c70805f2d71bbac6ca3452a1
-  tests/test_cashflowstatements.py:
-    id: 33cb1f399707
-    last_write_checksum: sha1:0c77d2cc6fab3859a77cd314168907d51d8c8c2c
-    pristine_git_object: f85311c8f6d60751bc681d99573ea9ef5135b2bd
+    last_write_checksum: sha1:67f70e4caae835bd08e16aae3f9637c5b944a227
+    pristine_git_object: a45f5558144067ef2bdb0b123e5d56a986a987ae
   tests/test_chart.py:
     id: 44d0980a09de
-    last_write_checksum: sha1:fc8d235d49313909a9e36ace64a09f8bf08347f0
-    pristine_git_object: 6ac2bb220ac140066752e4a51f2d7f88071822e2
+    last_write_checksum: sha1:eb240168e14811a7baa470832eb4c3ac6d465dc7
+    pristine_git_object: 655848582615bb024215b9d3c86bd2f4c111f94c
   tests/test_client.py:
     id: 6b61d4b06ccc
     last_write_checksum: sha1:ec1e16fd077dad8c45917c7841256afc339144d0
     pristine_git_object: ad48f5b1d6761ac73bbccca9296de30fa6e155fc
-  tests/test_companies.py:
-    id: f95d7feafb03
-    last_write_checksum: sha1:05dc3da999f2a781d72456e79b80daa446ba404a
-    pristine_git_object: a7646b32a4aa608e83e4a7c981da3a643c2122d9
   tests/test_company.py:
     id: 617e5c347ca8
-    last_write_checksum: sha1:cce9ca27b17e156cb335370ca3768cf4a77f6899
-    pristine_git_object: 39330d1ebdb8f35b996a8967f2642db8a6fc9605
+    last_write_checksum: sha1:580c369c01cc37212d54f5b9900e9e3f21646ded
+    pristine_git_object: 05d8a28b625909e9f834f94fa8e03e6c46b8f30a
   tests/test_corporateactions.py:
     id: 64b98b992371
-    last_write_checksum: sha1:131210be5dc9400986e231cd91915c4a4f4a26c1
-    pristine_git_object: d283a11735cf97a824cc7f7bf137cf669d57d86e
+    last_write_checksum: sha1:d3c286c7dcdb18cbf8a4569a2a4aa8806600fef7
+    pristine_git_object: b41ffae81bf1151fd8c13e3711aa290c42a632fb
   tests/test_economy.py:
     id: 8d54bac5c0be
     last_write_checksum: sha1:09ab5820f916f7227e7c6a26c2e3fc6ecb0c9006
     pristine_git_object: 00d049671c39f6cb3cb3e7d6dd75a51e8dbf8740
-  tests/test_equities.py:
-    id: 0ec394965167
-    last_write_checksum: sha1:d0cd2afa5a496bece2a2155e978d8c3c3d5f36be
-    pristine_git_object: 31d3db5d695e6a1cb2af65ab86a4690a9cbad0f6
+  tests/test_estimates.py:
+    id: 55fc1435de42
+    last_write_checksum: sha1:5cfb1301f3837cb760aeea0dc40047623c30bdca
+    pristine_git_object: 90b6c79e3b82b2a96cbe6d2c0145b8df6afde698
   tests/test_etf.py:
     id: 6a5828ba5d5a
-    last_write_checksum: sha1:53d8fccda0309231df7cf5c0f7a7b51ccc5d925c
-    pristine_git_object: 2b12d54f0f07566a3111ce8a59bcc72b0a62e457
-  tests/test_etfs.py:
-    id: 2881636f0fc4
-    last_write_checksum: sha1:fe5a93f5d2b48b2cac1043c9980771bc122769f1
-    pristine_git_object: dd1610c8ef284b6ef6f28e62623554f45426f652
+    last_write_checksum: sha1:5886b6457a6e2c287782cee02d8e0dfd862f6b5f
+    pristine_git_object: 24172ff7f34ea72a3cc8eebf6a98cb603ea2a729
   tests/test_filings.py:
     id: 0e60b05f5ae1
     last_write_checksum: sha1:4fb05c6210bdc0f637098668c3a3bcdb9a85b7fb
     pristine_git_object: e1f825687590ebaf7fd0bb5e648f7ac109cfadfb
   tests/test_financials.py:
     id: 37d5c28a2d25
-    last_write_checksum: sha1:fcee384d093235d06b796af9a6a7b570a06a840f
-    pristine_git_object: 411e1dd6934862c461b1a0336cfab058f363bbea
+    last_write_checksum: sha1:57f43c61d9cf13a8e2d1b2b7eae12eadefe0c6d6
+    pristine_git_object: 93136f007a3cf10f8cecd9f399f304f31bcb852d
+  tests/test_history.py:
+    id: d2287260f339
+    last_write_checksum: sha1:a450aa78e8c76b4399207fe770262ffe1e886b88
+    pristine_git_object: 3ebe84a80d32de7278cfa791b190d648be8deaba
   tests/test_indices.py:
     id: 7cb68df09c9c
-    last_write_checksum: sha1:63cffdea4c11d4be26eb76af499b4c6a6d93c5f3
-    pristine_git_object: 65a9d3dda7d0daee03d1a38f354f970ed91412ee
+    last_write_checksum: sha1:c3852b68cc50f4863cada153c6af3087bb7f23fa
+    pristine_git_object: 5453d8ca1fbc7f2f319c2644acf9ba4d261b476c
   tests/test_logos.py:
     id: 9edce4fabbbf
     last_write_checksum: sha1:730dbbcf4a462f52066a063b34277670756c6a58
     pristine_git_object: bd7a2791ba7f9ee299d119a69819b66d4661ebe7
   tests/test_market.py:
     id: aa919cc80926
-    last_write_checksum: sha1:47cf284194ccfdb629cc913da3453947b536e129
-    pristine_git_object: 97947ff75769f44b432a43331874cbfb1338c643
-  tests/test_marketdata.py:
-    id: 1f1fe8fdce51
-    last_write_checksum: sha1:8586279114181784286b3af5e78e47e1a2541fa8
-    pristine_git_object: d368cb5d7bba11ef84c95e9ed252a56b185d2ae6
+    last_write_checksum: sha1:664c7aa91a97866f3857fc853dbfc96b9bd94cf5
+    pristine_git_object: da694466447ec4b3f2a59dcb400c2078031c20e7
   tests/test_markets.py:
     id: 3c1d876429eb
-    last_write_checksum: sha1:8de3bf06a0c64be57c1668bc8e94ff98687e1326
-    pristine_git_object: 65709bb0ea6f8caa3aa922c9bd1db069d3fb6013
+    last_write_checksum: sha1:1fcf2f047b91a618c1bc2bfe151aa2fd068ab90d
+    pristine_git_object: 1ab34ce77bccbb0c3ed9b86587f15b438d4090b7
   tests/test_news_sdk.py:
     id: 4f5aa162e12e
-    last_write_checksum: sha1:3c8f7b005413c538f8615f01c7286710d0041024
-    pristine_git_object: 90838023466fd837c9abcf9d8dea227c9e924a0b
+    last_write_checksum: sha1:3f481f03bedea5f5ef9c0af0130274a2b3495fb6
+    pristine_git_object: 8375ba40dd3e6a214b1e41051de61117dbe86d5d
   tests/test_options.py:
     id: ba9c24914294
-    last_write_checksum: sha1:f657fedd9130b8f46b7b63d73504b978b34f85a6
-    pristine_git_object: c9071eaeb667616e2bb619946681ea93dfdb6619
+    last_write_checksum: sha1:96221b0dfddfcc81a3c7167357620a69de6045fe
+    pristine_git_object: fbd0de379386e19e344571fd7e6d8146e478f4ca
   tests/test_orders.py:
     id: a94664f5c6ec
-    last_write_checksum: sha1:f0234f51f38f4ce8a99211da0688f00800f1d851
-    pristine_git_object: a7c632fb9d6ab509b4996b90ac812f54a67b4600
+    last_write_checksum: sha1:c428a06136b916ef9ab88da9218ec69f62d8c6ad
+    pristine_git_object: e017be9a78e4d365a63c2922e5407d3bead0f226
   tests/test_ownership.py:
     id: 2ae90197caeb
-    last_write_checksum: sha1:8cac148c2336bc6a4255e49f3bd6e5c33a668f66
-    pristine_git_object: e442e24fd6a562061700219366d364af179abfbb
-  tests/test_predictionhistoricaldata.py:
-    id: a92968dcd3a7
-    last_write_checksum: sha1:2484b633021f4d958fcf70b3b414c4f4ded6ceaa
-    pristine_git_object: b66f5ab5ff9baddb9e24757ee3c8c2923a1529fa
-  tests/test_predictionmarketcategories.py:
-    id: f98282c519fa
-    last_write_checksum: sha1:299f9399b8a4661f4173152b6dd00bca62524063
-    pristine_git_object: 7b24baf26dc31fef1a120f8f1945a4a2fa9a47ef
-  tests/test_predictionmarkets.py:
-    id: ad0f632063bd
-    last_write_checksum: sha1:37197814320f0c8f5c196f385a0cbee201f37896
-    pristine_git_object: 2fa422503dc7bcc0150afc3409ac93bf2ebe787e
-  tests/test_predictionorders.py:
-    id: 3056db703de7
-    last_write_checksum: sha1:3ff9d5eab7a25f87373c5bc11f635cfb33ac0090
-    pristine_git_object: 6ab354cacf561c26c9636cfe6bf89d6a55c4dc50
-  tests/test_predictions.py:
-    id: 53b959e9051e
-    last_write_checksum: sha1:c60175ae6360f007a38e21264a7638e60fbdb3a1
-    pristine_git_object: 7837c74cc4340541142c68742cb70dd82ea75736
+    last_write_checksum: sha1:9bc7fe62f691dd930000665aee1a8177653809dd
+    pristine_git_object: ed1a4742e8644f40d148fdff36d51da608ae3e41
   tests/test_predictions_orders.py:
     id: 2efb131f44f8
-    last_write_checksum: sha1:14f17a4233f9ae5468f8efbeb705dc51e83808dd
-    pristine_git_object: 5d50100678caba39854572cc7fe448e42d1f9e2d
-  tests/test_predictionsmarkets.py:
-    id: 199eabac8046
-    last_write_checksum: sha1:dc73fc24a67f99fc1fbcd60a51bd8b14cb818a18
-    pristine_git_object: 5d14aa8492cd0eef9c8b8d8080d06d826d6c162f
+    last_write_checksum: sha1:c43162b19b366c984fd298a9a870918d7fcf0675
+    pristine_git_object: 91b7fea485c65d20f8573eaf5a2fa65c8bac99ed
   tests/test_signals.py:
     id: 6c023cbe4197
     last_write_checksum: sha1:aff4c138beab21d433f48bda396a58dcda8a0c1a
     pristine_git_object: 757fd611bb3eecd493be2a30372ce34013250de3
-  tests/test_stockalternative.py:
-    id: 72fd9d9f8604
-    last_write_checksum: sha1:dcd5ac65832cc9dc4ef1a7103a88a35e19dfc101
-    pristine_git_object: cb2fc16c00651e41d3cc56c93509f8245d6cfd91
-  tests/test_stockalternatives.py:
-    id: fa099f45aab0
-    last_write_checksum: sha1:73bb8f5ea78eaff0cf28433c5331bba5549f615b
-    pristine_git_object: c41e58ab27e72b9959a8bcbbd8b82a7cfd205f0a
-  tests/test_stockestimates.py:
-    id: d10d67b318ca
-    last_write_checksum: sha1:1e92465f99ac14128c11dbbaf4246c88045d38d4
-    pristine_git_object: 0ba2b2c9a2aafdaff01cbb0712c19509fc749763
   tests/test_stocks.py:
     id: a891792aac76
-    last_write_checksum: sha1:cb55f42409c81a93d66fe7fb616705c2fe4c0fe5
-    pristine_git_object: b8f2397d94a6208ebc6b47be81736e84a293f5f2
+    last_write_checksum: sha1:8487fb003adfd22cb6e566df9d2cd55fe1bb5c44
+    pristine_git_object: f72b7f1be2eafd0e25abcb903e85499d79d9ad35
   tests/test_technicalanalysis_sdk.py:
     id: 1eb688e470c4
-    last_write_checksum: sha1:1d4360460981591a010d56eb73f18185d5b35154
-    pristine_git_object: f490f8e9713e157e797aaa9614f3e94d6f665a51
-  tests/test_topmostactive.py:
-    id: 9a8ee2a6d77f
-    last_write_checksum: sha1:d5bd9fb9eb0b64d851b9c8a2eb31d7c87d1437c3
-    pristine_git_object: 89ffb5ca1bdf1db258af22b69171007e957a8aee
+    last_write_checksum: sha1:be7f56fb85026adfbb6a56b37ccd91149c003978
+    pristine_git_object: 1edc99acb92d5497812c3eb18c33443d264c6534
   tests/test_users.py:
     id: 439ef3f92479
-    last_write_checksum: sha1:b85b643de8319cf82bf03a5dd13f1226a0b2159d
-    pristine_git_object: d4d6898eee72236e3cd248579783790a4b8885ff
-  tests/test_users_accounts.py:
-    id: 5163d575fac2
-    last_write_checksum: sha1:1203823580e379ecc7372c07131a430a2665993d
-    pristine_git_object: 30dc207af640aa9cbb94e6910520836a33f59878
+    last_write_checksum: sha1:0fdf58a6f44090dc9a7678d934d24f76100490f4
+    pristine_git_object: b01e4e3ab1128473bdd43fcb2b6a5a044094db2f
+  tests/test_watchlist_sdk.py:
+    id: f0b83fe65a14
+    last_write_checksum: sha1:7bda79c9c3f1e74ff0641c6ea8edda390f79bd03
+    pristine_git_object: 22599adc2a5d90575d385b37467dff09a2f26322
   tests/test_watchlists.py:
     id: 5dc4eb491d1e
-    last_write_checksum: sha1:0e43e2f880073716a14c030ced4f0bc7f4e5a3cd
-    pristine_git_object: f227fadd3efa22cbd189e8b3dea80e390c3586f3
+    last_write_checksum: sha1:5e7e8958abd69bc2eb4ba0f0a20ef600c24fc08c
+    pristine_git_object: 2a5949adf32c75c692f03d04d8cfafd9f67baec0
 examples:
   getAccountPositions:
     speakeasy-default-get-account-positions:
@@ -8196,7 +8183,7 @@ examples:
           id: "TEST-ACCOUNT-001"
       responses:
         "200":
-          application/json: {"accountId": "TEST-ACCOUNT-001", "amountAvailableToWithdraw": "100000", "balance": "248874.14377781", "costOfPositions": "180000", "credit": "0", "creditRemaining": "0", "dayOpenPnl": "512.14", "dayRealizedPnl": "37.5", "dayTotalPnl": "549.64", "dayTradeBuyingPower": "50000", "dayTradeOvernightRegTBuyingPower": "48000", "freestockFrozenCash": "0", "grossMargin": "120000", "heldBackFunds": "0", "intradayMarginBalance": "7000", "maintReq": "75000", "marketValue": "180836.64377781", "netBuyingPower": "125000.5", "openPnl": "836.64377781", "optionBuyingPower": "25000", "pdt": "0", "pdtCreditRemaining": "0", "pendingOrdersCount": 0, "pendingOrdersMarginRequirements": "0", "realizedPl": "37.5", "settledFunds": "100000", "sma": "0", "smaCreditRemaining": "0", "sodFundsAvailableDate": "2026-01-14", "sodGrossFundsAvailable": "100000", "sodMarginTradeBalance": "-40000", "sodNetFundsAvailable": "98500", "sodPositionsMarketValue": "180000", "sodTtlEquity": "248000", "sodTtlEquityUpdatedAt": "2026-01-15T09:30:00Z", "startOfDayCash": "95000", "stockBuyingPower": "125000.5", "unrealizedPl": "836.64377781", "unsettledFunds": "5000", "valueBought": "45000", "valueSold": "12000"}
+          application/json: {"accountId": "TEST-ACCOUNT-001", "amountAvailableToWithdraw": "100000", "balance": "248874.14377781", "cashBalance": "105000", "costOfPositions": "180000", "credit": "0", "creditRemaining": "0", "dayOpenPnl": "512.14", "dayRealizedPnl": "37.5", "dayTotalPnl": "549.64", "dayTradeBuyingPower": "50000", "dayTradeOvernightRegTBuyingPower": "48000", "fundsAvailableForWithdrawal": "98500", "grossMargin": "120000", "heldBackFunds": "0", "intradayMarginBalance": "7000", "maintReq": "75000", "netBuyingPower": "125000.5", "openPnl": "836.64377781", "optionBuyingPower": "25000", "pdt": "0", "pdtCreditRemaining": "0", "pendingOrdersCount": 0, "pendingOrdersMarginRequirements": "0", "realizedPl": "37.5", "settledFunds": "100000", "sma": "0", "smaCreditRemaining": "0", "sodFundsAvailableDate": "2026-01-14", "sodGrossFundsAvailable": "100000", "sodMarginTradeBalance": "-40000", "sodNetFundsAvailable": "98500", "sodPositionsMarketValue": "180000", "sodTtlEquity": "248000", "sodTtlEquityUpdatedAt": "2026-01-15T09:30:00Z", "startOfDayCash": "95000", "stockBuyingPower": "125000.5", "unrealizedPl": "836.64377781", "unsettledFunds": "5000", "valueBought": "45000", "valueSold": "12000"}
         "400":
           application/json: {"codes": [{"code": "INVALID_PASSWORD", "description": "Password must be between 8 and 64 characters", "field": "password"}], "error": "string"}
         "401":
@@ -9665,7 +9652,7 @@ examples:
           to: "2024-03-15"
       responses:
         "200":
-          application/json: {"events": [{"calendarID": "te_395222", "category": "Continuing Jobless Claims", "country": "United States", "date": "2026-03-05", "event": "Continuing Jobless Claims", "forecast": "1850K", "importance": 1, "lastUpdate": "2026-03-03T10:49:26.58", "previous": "1833K", "reference": "Feb/21", "referenceDate": "2026-02-21T00:00:00Z", "source": "U.S. Department of Labor", "sourceUrl": "http://www.dol.gov", "symbol": "UNITEDSTACONJOBCLA", "teForecast": "1840.0K", "ticker": "UNITEDSTACONJOBCLA", "time": "13:30:00", "unit": "K"}]}
+          application/json: {"events": [{"calendarID": "te_395222", "category": "Continuing Jobless Claims", "country": "United States", "date": "2026-03-05", "event": "Continuing Jobless Claims", "forecast": "1850K", "importance": 1, "lastUpdate": "2026-03-03T10:49:26.58", "previous": "1833K", "reference": "Feb/21", "referenceDate": "2026-02-21T00:00:00", "source": "U.S. Department of Labor", "sourceUrl": "http://www.dol.gov", "symbol": "UNITEDSTACONJOBCLA", "teForecast": "1840.0K", "ticker": "UNITEDSTACONJOBCLA", "time": "13:30:00", "unit": "K"}]}
         "400":
           application/json: {"codes": [{"code": "INVALID_PASSWORD", "description": "Password must be between 8 and 64 characters", "field": "password"}], "error": "string"}
         "401":
@@ -17359,7 +17346,7 @@ examples:
           application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
     speakeasy-default-place-order:
       requestBody:
-        application/json: {"accountId": "<id>", "clientId": "CLIENT-001", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
+        application/json: {"accountId": "<id>", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
       responses:
         "200":
           application/json: {"avgPrice": "0", "clOrdId": "ORDER-20260115-001", "cumQty": "0", "leavesQty": "10", "ordRejReason": "", "qty": "10", "side": "BUY", "status": "NEW", "success": true, "symbol": "AAPL", "text": "Order accepted", "transactTime": "2026-01-15T14:30:05Z"}
@@ -17377,7 +17364,7 @@ examples:
           application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
     flat_string:
       requestBody:
-        application/json: {"accountId": "<id>", "clientId": "CLIENT-001", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
+        application/json: {"accountId": "<id>", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
       responses:
         "400":
           application/json: {"error": "string"}
@@ -17385,7 +17372,7 @@ examples:
           application/json: {"error": "string"}
     flat_with_codes:
       requestBody:
-        application/json: {"accountId": "<id>", "clientId": "CLIENT-001", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
+        application/json: {"currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
       responses:
         "400":
           application/json: {"codes": [{"code": "string", "description": "string", "field": "string"}], "error": "string"}
@@ -17393,25 +17380,25 @@ examples:
           application/json: {"codes": [{"code": "string", "description": "string"}], "error": "string"}
     nested_bad_request:
       requestBody:
-        application/json: {"accountId": "<id>", "clientId": "CLIENT-001", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
+        application/json: {"currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
       responses:
         "400":
           application/json: {"error": {"code": "INVALID_JSON", "message": "string", "type": "BAD_REQUEST"}}
     nested_shared_http_error:
       requestBody:
-        application/json: {"accountId": "<id>", "clientId": "CLIENT-001", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
+        application/json: {"accountId": "<id>", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
       responses:
         "400":
           application/json: {"error": {"code": "VALIDATION_ERROR", "details": {"fieldName": "field is required"}, "message": "Query parameter validation failed", "type": "VALIDATION"}}
     flat_message:
       requestBody:
-        application/json: {"clientId": "CLIENT-001", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
+        application/json: {"currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
       responses:
         "401":
           application/json: {"error": "string"}
     nested_error_object:
       requestBody:
-        application/json: {"clientId": "CLIENT-001", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
+        application/json: {"accountId": "<id>", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
       responses:
         "401":
           application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
@@ -17419,7 +17406,7 @@ examples:
           application/json: {"error": {"code": "INTERNAL_ERROR", "message": "string", "type": "INTERNAL"}}
     flat:
       requestBody:
-        application/json: {"clientId": "CLIENT-001", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
+        application/json: {"currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
       responses:
         "403":
           application/json: {"error": "string"}
@@ -17427,7 +17414,7 @@ examples:
           application/json: {"error": "string"}
     nested:
       requestBody:
-        application/json: {"accountId": "<id>", "clientId": "CLIENT-001", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
+        application/json: {"accountId": "<id>", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
       responses:
         "403":
           application/json: {"error": {"code": "INSUFFICIENT_SCOPE", "message": "string", "type": "AUTHORIZATION"}}
@@ -17435,7 +17422,7 @@ examples:
           application/json: {"error": {"code": "RESOURCE_NOT_FOUND", "message": "string", "type": "NOT_FOUND"}}
     service_unavailable:
       requestBody:
-        application/json: {"accountId": "<id>", "clientId": "CLIENT-001", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
+        application/json: {"currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
       responses:
         "503":
           application/json: {"error": {"code": "SERVICE_UNAVAILABLE", "message": "Service unavailable", "type": "SERVICE_UNAVAILABLE"}}
@@ -17633,19 +17620,19 @@ examples:
           application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
     equityPreview:
       requestBody:
-        application/json: {"clientId": "CLIENT-001", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
+        application/json: {"accountId": "<id>", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
       responses:
         "200":
           application/json: {"buyingPowerImpact": "120.0975", "commission": "0", "estimatedCost": "240.25", "estimatedMargin": "60.04875", "fees": "0", "numDayTrades": 0, "optionFees": "0", "optionPremium": "0", "optionRequirement": "0", "warnRuleId": "0"}
     optionPreview:
       requestBody:
-        application/json: {"accountId": "<id>", "clientId": "CLIENT-001", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
+        application/json: {"currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
       responses:
         "200":
           application/json: {"buyingPowerImpact": "550.70", "commission": "0.65", "estimatedCost": "550.00", "estimatedMargin": "0.00", "fees": "0.05", "numDayTrades": 0, "optionFees": "0.70", "optionPremium": "550.00", "optionRequirement": "0.00", "warnRuleId": "0"}
     flat_string:
       requestBody:
-        application/json: {"clientId": "CLIENT-001", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
+        application/json: {"currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
       responses:
         "400":
           application/json: {"error": "string"}
@@ -17653,7 +17640,7 @@ examples:
           application/json: {"error": "string"}
     flat_with_codes:
       requestBody:
-        application/json: {"accountId": "<id>", "clientId": "CLIENT-001", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
+        application/json: {"currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
       responses:
         "400":
           application/json: {"codes": [{"code": "string", "description": "string", "field": "string"}], "error": "string"}
@@ -17661,25 +17648,25 @@ examples:
           application/json: {"codes": [{"code": "string", "description": "string"}], "error": "string"}
     nested_bad_request:
       requestBody:
-        application/json: {"accountId": "<id>", "clientId": "CLIENT-001", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
+        application/json: {"accountId": "<id>", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
       responses:
         "400":
           application/json: {"error": {"code": "INVALID_JSON", "message": "string", "type": "BAD_REQUEST"}}
     nested_shared_http_error:
       requestBody:
-        application/json: {"accountId": "<id>", "clientId": "CLIENT-001", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
+        application/json: {"accountId": "<id>", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
       responses:
         "400":
           application/json: {"error": {"code": "VALIDATION_ERROR", "details": {"fieldName": "field is required"}, "message": "Query parameter validation failed", "type": "VALIDATION"}}
     flat_message:
       requestBody:
-        application/json: {"clientId": "CLIENT-001", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
+        application/json: {"accountId": "<id>", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
       responses:
         "401":
           application/json: {"error": "string"}
     nested_error_object:
       requestBody:
-        application/json: {"clientId": "CLIENT-001", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
+        application/json: {"currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
       responses:
         "401":
           application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
@@ -17687,7 +17674,7 @@ examples:
           application/json: {"error": {"code": "INTERNAL_ERROR", "message": "string", "type": "INTERNAL"}}
     flat:
       requestBody:
-        application/json: {"clientId": "CLIENT-001", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
+        application/json: {"currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
       responses:
         "403":
           application/json: {"error": "string"}
@@ -17695,7 +17682,7 @@ examples:
           application/json: {"error": "string"}
     nested:
       requestBody:
-        application/json: {"accountId": "<id>", "clientId": "CLIENT-001", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
+        application/json: {"accountId": "<id>", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
       responses:
         "403":
           application/json: {"error": {"code": "INSUFFICIENT_SCOPE", "message": "string", "type": "AUTHORIZATION"}}
@@ -17703,7 +17690,7 @@ examples:
           application/json: {"error": {"code": "RESOURCE_NOT_FOUND", "message": "string", "type": "NOT_FOUND"}}
     service_unavailable:
       requestBody:
-        application/json: {"accountId": "<id>", "clientId": "CLIENT-001", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
+        application/json: {"accountId": "<id>", "currency": "USD", "legs": [{"maturity": "2025-01-17", "positionEffect": "OPEN", "putCall": "CALL", "ratioQty": "1", "securityType": "CS", "side": "BUY", "strikePrice": "150.00", "symbol": "AAPL"}], "price": "150.00", "qty": "10", "side": "BUY", "stopPrice": "145.00", "symbol": "AAPL", "timeInForce": "DAY", "tradingAccountId": "TEST-ACCOUNT-001", "type": "LIMIT"}
       responses:
         "503":
           application/json: {"error": {"code": "SERVICE_UNAVAILABLE", "message": "Service unavailable", "type": "SERVICE_UNAVAILABLE"}}
@@ -22005,6 +21992,165 @@ examples:
       responses:
         "403":
           application/json: {"error": {"code": "INSUFFICIENT_SCOPE", "message": "string", "type": "AUTHORIZATION"}}
+  placeAdvancedOrder:
+    oco:
+      requestBody:
+        application/json: {"type": "OCO", "payload": {"tradingAccountId": "ACC123456", "orders": [{"symbol": "AAPL", "side": "SELL", "type": "LIMIT", "qty": "100", "price": "165.00", "timeInForce": "GTC"}, {"symbol": "AAPL", "side": "SELL", "type": "STOP", "qty": "100", "stopPrice": "140.00", "timeInForce": "GTC"}]}}
+      responses:
+        "200":
+          application/json: {"success": true, "listId": "<id>", "orders": [{"clOrdId": "<id>", "status": "PENDING_NEW"}], "parent": {"clOrdId": "<id>", "status": "PENDING_NEW"}, "children": [{"clOrdId": "<id>", "status": "PENDING_NEW"}], "entry": {"clOrdId": "<id>", "status": "PENDING_NEW"}, "profitTarget": {"clOrdId": "<id>", "status": "PENDING_NEW"}, "stopLoss": {"clOrdId": "<id>", "status": "PENDING_NEW"}}
+        "400":
+          application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
+        "401":
+          application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
+        "403":
+          application/json: {"codes": [{"code": "INVALID_PASSWORD", "description": "Password must be between 8 and 64 characters", "field": "password"}], "error": "string"}
+        "404":
+          application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
+        "408":
+          application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
+        "500":
+          application/json: {"codes": [{"code": "INVALID_PASSWORD", "description": "Password must be between 8 and 64 characters", "field": "password"}], "error": "string"}
+        "503":
+          application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
+    oto:
+      requestBody:
+        application/json: {"type": "OTO", "payload": {"tradingAccountId": "ACC123456", "parent": {"symbol": "AAPL", "side": "BUY", "type": "LIMIT", "qty": "100", "price": "150.00", "timeInForce": "DAY"}, "children": [{"symbol": "AAPL", "side": "SELL", "type": "LIMIT", "qty": "100", "price": "165.00", "timeInForce": "GTC"}]}}
+      responses:
+        "200":
+          application/json: {"success": true, "listId": "<id>", "orders": [{"clOrdId": "<id>", "status": "PENDING_NEW"}], "parent": {"clOrdId": "<id>", "status": "PENDING_NEW"}, "children": [{"clOrdId": "<id>", "status": "PENDING_NEW"}], "entry": {"clOrdId": "<id>", "status": "PENDING_NEW"}, "profitTarget": {"clOrdId": "<id>", "status": "PENDING_NEW"}, "stopLoss": {"clOrdId": "<id>", "status": "PENDING_NEW"}}
+        "400":
+          application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
+        "401":
+          application/json: {"codes": [{"code": "INVALID_PASSWORD", "description": "Password must be between 8 and 64 characters", "field": "password"}], "error": "string"}
+        "403":
+          application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
+        "404":
+          application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
+        "408":
+          application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
+        "500":
+          application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
+        "503":
+          application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
+    otoco:
+      requestBody:
+        application/json: {"type": "OTOCO", "payload": {"tradingAccountId": "ACC123456", "parent": {"symbol": "AAPL", "side": "BUY", "type": "LIMIT", "qty": "100", "price": "150.00", "timeInForce": "DAY"}, "children": [{"symbol": "AAPL", "side": "SELL", "type": "LIMIT", "qty": "100", "price": "165.00", "timeInForce": "GTC"}, {"symbol": "AAPL", "side": "SELL", "type": "STOP", "qty": "100", "stopPrice": "140.00", "timeInForce": "GTC"}]}}
+      responses:
+        "200":
+          application/json: {"success": true, "listId": "<id>", "orders": [{"clOrdId": "<id>", "status": "PENDING_NEW"}], "parent": {"clOrdId": "<id>", "status": "PENDING_NEW"}, "children": [{"clOrdId": "<id>", "status": "PENDING_NEW"}], "entry": {"clOrdId": "<id>", "status": "PENDING_NEW"}, "profitTarget": {"clOrdId": "<id>", "status": "PENDING_NEW"}, "stopLoss": {"clOrdId": "<id>", "status": "PENDING_NEW"}}
+        "400":
+          application/json: {"codes": [{"code": "INVALID_PASSWORD", "description": "Password must be between 8 and 64 characters", "field": "password"}], "error": "string"}
+        "401":
+          application/json: {"codes": [{"code": "INVALID_PASSWORD", "description": "Password must be between 8 and 64 characters", "field": "password"}], "error": "string"}
+        "403":
+          application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
+        "404":
+          application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
+        "408":
+          application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
+        "500":
+          application/json: {"codes": [{"code": "INVALID_PASSWORD", "description": "Password must be between 8 and 64 characters", "field": "password"}], "error": "string"}
+        "503":
+          application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
+    bracket:
+      requestBody:
+        application/json: {"type": "BRACKET", "payload": {"tradingAccountId": "ACC123456", "entry": {"symbol": "AAPL", "side": "BUY", "type": "LIMIT", "qty": "100", "price": "150.00", "timeInForce": "DAY"}, "profitTarget": {"symbol": "AAPL", "side": "SELL", "type": "LIMIT", "qty": "100", "price": "165.00", "timeInForce": "GTC"}, "stopLoss": {"symbol": "AAPL", "side": "SELL", "type": "STOP", "qty": "100", "stopPrice": "140.00", "timeInForce": "GTC"}}}
+      responses:
+        "200":
+          application/json: {"success": true, "listId": "<id>", "orders": [{"clOrdId": "<id>", "status": "PENDING_NEW"}], "parent": {"clOrdId": "<id>", "status": "PENDING_NEW"}, "children": [{"clOrdId": "<id>", "status": "PENDING_NEW"}], "entry": {"clOrdId": "<id>", "status": "PENDING_NEW"}, "profitTarget": {"clOrdId": "<id>", "status": "PENDING_NEW"}, "stopLoss": {"clOrdId": "<id>", "status": "PENDING_NEW"}}
+        "400":
+          application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
+        "401":
+          application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
+        "403":
+          application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
+        "404":
+          application/json: {"codes": [{"code": "INVALID_PASSWORD", "description": "Password must be between 8 and 64 characters", "field": "password"}], "error": "string"}
+        "408":
+          application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
+        "500":
+          application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
+        "503":
+          application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
+    speakeasy-default-place-advanced-order:
+      requestBody:
+        application/json: {"type": "BRACKET", "payload": {"tradingAccountId": "ACC123456", "entry": {"symbol": "AAPL", "side": "BUY_TO_COVER", "type": "STOP", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "EXTENDED_HOURS", "strikePrice": "150.00", "maturity": "2026-12-18"}, "profitTarget": {"symbol": "AAPL", "side": "BUY", "type": "STOP_LIMIT", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "EXT", "strikePrice": "150.00", "maturity": "2026-12-18"}, "stopLoss": {"symbol": "AAPL", "side": "SELL_SHORT", "type": "STOP_LIMIT", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "AT_THE_CLOSE", "strikePrice": "150.00", "maturity": "2026-12-18"}}}
+      responses:
+        "200":
+          application/json: {"success": true, "listId": "<id>", "orders": [{"clOrdId": "<id>", "status": "PENDING_NEW"}], "parent": {"clOrdId": "<id>", "status": "PENDING_NEW"}, "children": [{"clOrdId": "<id>", "status": "PENDING_NEW"}], "entry": {"clOrdId": "<id>", "status": "PENDING_NEW"}, "profitTarget": {"clOrdId": "<id>", "status": "PENDING_NEW"}, "stopLoss": {"clOrdId": "<id>", "status": "PENDING_NEW"}}
+        "400":
+          application/json: {"codes": [{"code": "INVALID_PASSWORD", "description": "Password must be between 8 and 64 characters", "field": "password"}], "error": "string"}
+        "401":
+          application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
+        "403":
+          application/json: {"codes": [{"code": "INVALID_PASSWORD", "description": "Password must be between 8 and 64 characters", "field": "password"}], "error": "string"}
+        "404":
+          application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
+        "408":
+          application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
+        "500":
+          application/json: {"codes": [{"code": "INVALID_PASSWORD", "description": "Password must be between 8 and 64 characters", "field": "password"}], "error": "string"}
+        "503":
+          application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
+    flat_string:
+      requestBody:
+        application/json: {"type": "BRACKET", "payload": {"tradingAccountId": "ACC123456", "entry": {"symbol": "AAPL", "side": "BUY_TO_COVER", "type": "STOP", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "EXTENDED_HOURS", "strikePrice": "150.00", "maturity": "2026-12-18"}, "profitTarget": {"symbol": "AAPL", "side": "BUY", "type": "STOP_LIMIT", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "EXT", "strikePrice": "150.00", "maturity": "2026-12-18"}, "stopLoss": {"symbol": "AAPL", "side": "SELL_SHORT", "type": "STOP_LIMIT", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "AT_THE_CLOSE", "strikePrice": "150.00", "maturity": "2026-12-18"}}}
+      responses:
+        "400":
+          application/json: {"error": "string"}
+        "500":
+          application/json: {"error": "string"}
+    flat_with_codes:
+      requestBody:
+        application/json: {"type": "BRACKET", "payload": {"tradingAccountId": "ACC123456", "entry": {"symbol": "AAPL", "side": "BUY_TO_COVER", "type": "STOP", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "EXTENDED_HOURS", "strikePrice": "150.00", "maturity": "2026-12-18"}, "profitTarget": {"symbol": "AAPL", "side": "BUY", "type": "STOP_LIMIT", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "EXT", "strikePrice": "150.00", "maturity": "2026-12-18"}, "stopLoss": {"symbol": "AAPL", "side": "SELL_SHORT", "type": "STOP_LIMIT", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "AT_THE_CLOSE", "strikePrice": "150.00", "maturity": "2026-12-18"}}}
+      responses:
+        "400":
+          application/json: {"codes": [{"code": "string", "description": "string", "field": "string"}], "error": "string"}
+        "401":
+          application/json: {"codes": [{"code": "string", "description": "string"}], "error": "string"}
+    nested_bad_request:
+      requestBody:
+        application/json: {"type": "BRACKET", "payload": {"tradingAccountId": "ACC123456", "entry": {"symbol": "AAPL", "side": "BUY_TO_COVER", "type": "STOP", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "EXTENDED_HOURS", "strikePrice": "150.00", "maturity": "2026-12-18"}, "profitTarget": {"symbol": "AAPL", "side": "BUY", "type": "STOP_LIMIT", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "EXT", "strikePrice": "150.00", "maturity": "2026-12-18"}, "stopLoss": {"symbol": "AAPL", "side": "SELL_SHORT", "type": "STOP_LIMIT", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "AT_THE_CLOSE", "strikePrice": "150.00", "maturity": "2026-12-18"}}}
+      responses:
+        "400":
+          application/json: {"error": {"code": "INVALID_JSON", "message": "string", "type": "BAD_REQUEST"}}
+    nested_shared_http_error:
+      requestBody:
+        application/json: {"type": "BRACKET", "payload": {"tradingAccountId": "ACC123456", "entry": {"symbol": "AAPL", "side": "BUY_TO_COVER", "type": "STOP", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "EXTENDED_HOURS", "strikePrice": "150.00", "maturity": "2026-12-18"}, "profitTarget": {"symbol": "AAPL", "side": "BUY", "type": "STOP_LIMIT", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "EXT", "strikePrice": "150.00", "maturity": "2026-12-18"}, "stopLoss": {"symbol": "AAPL", "side": "SELL_SHORT", "type": "STOP_LIMIT", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "AT_THE_CLOSE", "strikePrice": "150.00", "maturity": "2026-12-18"}}}
+      responses:
+        "400":
+          application/json: {"error": {"code": "VALIDATION_ERROR", "details": {"fieldName": "field is required"}, "message": "Query parameter validation failed", "type": "VALIDATION"}}
+    flat_message:
+      requestBody:
+        application/json: {"type": "BRACKET", "payload": {"tradingAccountId": "ACC123456", "entry": {"symbol": "AAPL", "side": "BUY_TO_COVER", "type": "STOP", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "EXTENDED_HOURS", "strikePrice": "150.00", "maturity": "2026-12-18"}, "profitTarget": {"symbol": "AAPL", "side": "BUY", "type": "STOP_LIMIT", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "EXT", "strikePrice": "150.00", "maturity": "2026-12-18"}, "stopLoss": {"symbol": "AAPL", "side": "SELL_SHORT", "type": "STOP_LIMIT", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "AT_THE_CLOSE", "strikePrice": "150.00", "maturity": "2026-12-18"}}}
+      responses:
+        "401":
+          application/json: {"error": "string"}
+    nested_error_object:
+      requestBody:
+        application/json: {"type": "BRACKET", "payload": {"tradingAccountId": "ACC123456", "entry": {"symbol": "AAPL", "side": "BUY_TO_COVER", "type": "STOP", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "EXTENDED_HOURS", "strikePrice": "150.00", "maturity": "2026-12-18"}, "profitTarget": {"symbol": "AAPL", "side": "BUY", "type": "STOP_LIMIT", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "EXT", "strikePrice": "150.00", "maturity": "2026-12-18"}, "stopLoss": {"symbol": "AAPL", "side": "SELL_SHORT", "type": "STOP_LIMIT", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "AT_THE_CLOSE", "strikePrice": "150.00", "maturity": "2026-12-18"}}}
+      responses:
+        "401":
+          application/json: {"error": {"code": "INVALID_TOKEN", "message": "string", "type": "AUTHENTICATION"}}
+        "500":
+          application/json: {"error": {"code": "INTERNAL_ERROR", "message": "string", "type": "INTERNAL"}}
+    flat:
+      requestBody:
+        application/json: {"type": "BRACKET", "payload": {"tradingAccountId": "ACC123456", "entry": {"symbol": "AAPL", "side": "BUY_TO_COVER", "type": "STOP", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "EXTENDED_HOURS", "strikePrice": "150.00", "maturity": "2026-12-18"}, "profitTarget": {"symbol": "AAPL", "side": "BUY", "type": "STOP_LIMIT", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "EXT", "strikePrice": "150.00", "maturity": "2026-12-18"}, "stopLoss": {"symbol": "AAPL", "side": "SELL_SHORT", "type": "STOP_LIMIT", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "AT_THE_CLOSE", "strikePrice": "150.00", "maturity": "2026-12-18"}}}
+      responses:
+        "403":
+          application/json: {"error": "string"}
+        "404":
+          application/json: {"error": "string"}
+    nested:
+      requestBody:
+        application/json: {"type": "BRACKET", "payload": {"tradingAccountId": "ACC123456", "entry": {"symbol": "AAPL", "side": "BUY_TO_COVER", "type": "STOP", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "EXTENDED_HOURS", "strikePrice": "150.00", "maturity": "2026-12-18"}, "profitTarget": {"symbol": "AAPL", "side": "BUY", "type": "STOP_LIMIT", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "EXT", "strikePrice": "150.00", "maturity": "2026-12-18"}, "stopLoss": {"symbol": "AAPL", "side": "SELL_SHORT", "type": "STOP_LIMIT", "qty": "100", "price": "150.00", "stopPrice": "140.00", "timeInForce": "AT_THE_CLOSE", "strikePrice": "150.00", "maturity": "2026-12-18"}}}
+      responses:
+        "403":
+          application/json: {"error": {"code": "INSUFFICIENT_SCOPE", "message": "string", "type": "AUTHORIZATION"}}
+        "404":
+          application/json: {"error": {"code": "RESOURCE_NOT_FOUND", "message": "string", "type": "NOT_FOUND"}}
 examplesVersion: 1.0.2
 generatedTests:
   getAccountPositions: "2026-10-19T13:21:29+05:30"
@@ -22269,3 +22415,8 @@ generatedTests:
   search-contracts: "2026-11-02T19:41:17+05:30"
   search-events: "2026-11-02T19:41:17+05:30"
   getUserInfo: "2026-11-02T19:41:17+05:30"
+  placeAdvancedOrder-oco: "2026-12-12T15:31:44+05:30"
+  placeAdvancedOrder-oto: "2026-12-12T15:31:44+05:30"
+  placeAdvancedOrder-otoco: "2026-12-12T15:31:44+05:30"
+  placeAdvancedOrder-bracket: "2026-12-12T15:31:44+05:30"
+  placeAdvancedOrder: "2026-12-12T15:31:44+05:30"

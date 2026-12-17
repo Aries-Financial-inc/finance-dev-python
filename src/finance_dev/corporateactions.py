@@ -1462,7 +1462,7 @@ class CorporateActions(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    def get_stock_split(
+    def get_splits(
         self,
         *,
         ticker: Optional[str] = None,
@@ -1619,7 +1619,7 @@ class CorporateActions(BaseSDK):
                 url = self._get_url(base_url, url_variables)
                 next_url = url + next_url
 
-            return self.get_stock_split(
+            return self.get_splits(
                 ticker=ticker,
                 tickers_any_of=tickers_any_of,
                 ticker_from=ticker_from,
@@ -1693,7 +1693,7 @@ class CorporateActions(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    async def get_stock_split_async(
+    async def get_splits_async(
         self,
         *,
         ticker: Optional[str] = None,
@@ -1850,7 +1850,7 @@ class CorporateActions(BaseSDK):
                 url = self._get_url(base_url, url_variables)
                 next_url = url + next_url
 
-            return self.get_stock_split(
+            return self.get_splits(
                 ticker=ticker,
                 tickers_any_of=tickers_any_of,
                 ticker_from=ticker_from,

@@ -29,23 +29,23 @@ func (e AdvancedOrderRole) ToPointer() *AdvancedOrderRole {
 	return &e
 }
 
-// AdvancedOrderType - Kind of advanced-order list the order was placed in.
+// TradeOrderV2AdvancedOrderType - Kind of advanced-order list the order was placed in.
 // - `OCO` — One-cancels-other siblings.
 // - `BRACKET` — Entry with a profit target and/or stop loss.
 // - `OTO` — Parent whose fill releases its children.
 // - `OTOCO` — Parent whose fill releases a one-cancels-other group.
 //
 // Omitted for ordinary orders.
-type AdvancedOrderType string
+type TradeOrderV2AdvancedOrderType string
 
 const (
-	AdvancedOrderTypeOco     AdvancedOrderType = "OCO"
-	AdvancedOrderTypeBracket AdvancedOrderType = "BRACKET"
-	AdvancedOrderTypeOto     AdvancedOrderType = "OTO"
-	AdvancedOrderTypeOtoco   AdvancedOrderType = "OTOCO"
+	TradeOrderV2AdvancedOrderTypeOco     TradeOrderV2AdvancedOrderType = "OCO"
+	TradeOrderV2AdvancedOrderTypeBracket TradeOrderV2AdvancedOrderType = "BRACKET"
+	TradeOrderV2AdvancedOrderTypeOto     TradeOrderV2AdvancedOrderType = "OTO"
+	TradeOrderV2AdvancedOrderTypeOtoco   TradeOrderV2AdvancedOrderType = "OTOCO"
 )
 
-func (e AdvancedOrderType) ToPointer() *AdvancedOrderType {
+func (e TradeOrderV2AdvancedOrderType) ToPointer() *TradeOrderV2AdvancedOrderType {
 	return &e
 }
 
@@ -155,7 +155,7 @@ type TradeOrderV2 struct {
 	// - `OTOCO` — Parent whose fill releases a one-cancels-other group.
 	//
 	// Omitted for ordinary orders.
-	AdvancedOrderType *AdvancedOrderType `json:"advancedOrderType,omitempty"`
+	AdvancedOrderType *TradeOrderV2AdvancedOrderType `json:"advancedOrderType,omitempty"`
 	// Average fill price at the order level. For multi-leg orders this may be zero; use each leg's `avgPrice` instead.
 	AvgPrice *string `json:"avgPrice,omitempty"`
 	// What kind of trade this order represents.
@@ -275,7 +275,7 @@ func (o *TradeOrderV2) GetAdvancedOrderRole() *AdvancedOrderRole {
 	return o.AdvancedOrderRole
 }
 
-func (o *TradeOrderV2) GetAdvancedOrderType() *AdvancedOrderType {
+func (o *TradeOrderV2) GetAdvancedOrderType() *TradeOrderV2AdvancedOrderType {
 	if o == nil {
 		return nil
 	}

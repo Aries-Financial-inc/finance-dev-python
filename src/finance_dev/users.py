@@ -2,33 +2,15 @@
 # @generated-id: 40ade9813c4b
 
 from .basesdk import BaseSDK
-from .sdkconfiguration import SDKConfiguration
 from finance_dev import errors, models, utils
 from finance_dev._hooks import HookContext
 from finance_dev.types import OptionalNullable, UNSET
-from finance_dev.users_accounts import UsersAccounts
 from finance_dev.utils.unmarshal_json_response import unmarshal_json_response
 from typing import Any, Mapping, Optional
 
 
 class Users(BaseSDK):
-    r"""Basic information about the authenticated user."""
-
-    accounts: UsersAccounts
-
-    def __init__(
-        self, sdk_config: SDKConfiguration, parent_ref: Optional[object] = None
-    ) -> None:
-        BaseSDK.__init__(self, sdk_config, parent_ref=parent_ref)
-        self.sdk_configuration = sdk_config
-        self._init_sdks()
-
-    def _init_sdks(self):
-        self.accounts = UsersAccounts(
-            self.sdk_configuration, parent_ref=self.parent_ref
-        )
-
-    def get_user_info(
+    def get_info(
         self,
         *,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -97,7 +79,20 @@ class Users(BaseSDK):
                 oauth2_scopes=["user:information"],
                 security_source=self.sdk_configuration.security,
                 tags=["Users"],
-                extensions=None,
+                extensions={
+                    "x-codeSamples": [
+                        {
+                            "label": "Python (SDK)",
+                            "lang": "python",
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.users.get_user_info()\n\n    assert res.user_info_response is not None\n\n    # Handle response\n    print(res.user_info_response)',
+                        },
+                        {
+                            "label": "Typescript (SDK)",
+                            "lang": "typescript",
+                            "source": 'import { FinanceDev } from "@ariesdotcom/finance-dev";\n\nconst financeDev = new FinanceDev({\n  security: {\n    clientID: "<YOUR_CLIENT_ID_HERE>",\n    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",\n  },\n});\n\nasync function run() {\n  const result = await financeDev.users.getUserInfo();\n\n  console.log(result);\n}\n\nrun();',
+                        },
+                    ]
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -127,7 +122,7 @@ class Users(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    async def get_user_info_async(
+    async def get_info_async(
         self,
         *,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -196,7 +191,20 @@ class Users(BaseSDK):
                 oauth2_scopes=["user:information"],
                 security_source=self.sdk_configuration.security,
                 tags=["Users"],
-                extensions=None,
+                extensions={
+                    "x-codeSamples": [
+                        {
+                            "label": "Python (SDK)",
+                            "lang": "python",
+                            "source": 'from finance_dev import FinanceDev, models\n\n\nwith FinanceDev(\n    security=models.Security(\n        client_id="<YOUR_CLIENT_ID_HERE>",\n        client_secret="<YOUR_CLIENT_SECRET_HERE>",\n    ),\n) as fd_client:\n\n    res = fd_client.users.get_user_info()\n\n    assert res.user_info_response is not None\n\n    # Handle response\n    print(res.user_info_response)',
+                        },
+                        {
+                            "label": "Typescript (SDK)",
+                            "lang": "typescript",
+                            "source": 'import { FinanceDev } from "@ariesdotcom/finance-dev";\n\nconst financeDev = new FinanceDev({\n  security: {\n    clientID: "<YOUR_CLIENT_ID_HERE>",\n    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",\n  },\n});\n\nasync function run() {\n  const result = await financeDev.users.getUserInfo();\n\n  console.log(result);\n}\n\nrun();',
+                        },
+                    ]
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),

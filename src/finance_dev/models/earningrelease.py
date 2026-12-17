@@ -132,7 +132,7 @@ class EarningReleaseTypedDict(TypedDict):
     logo: NotRequired[LogoTypedDict]
     r"""Company logos for UI display"""
     market_cap: NotRequired[Nullable[float]]
-    r"""Market capitalization in millions. Calculated as: (1) cached value if available and > 0, or (2) lastPrice × sharesOutstanding. Only present if both inputs are available."""
+    r"""Current market capitalization in millions of dollars, rounded to four decimal places. Uses the provided marketCap when available; otherwise falls back to sharesOutstanding × lastPrice. Omitted when neither source is available."""
     name: NotRequired[str]
     r"""Company name"""
     quarter: NotRequired[int]
@@ -189,7 +189,7 @@ class EarningRelease(BaseModel):
     market_cap: Annotated[
         OptionalNullable[float], pydantic.Field(alias="marketCap")
     ] = UNSET
-    r"""Market capitalization in millions. Calculated as: (1) cached value if available and > 0, or (2) lastPrice × sharesOutstanding. Only present if both inputs are available."""
+    r"""Current market capitalization in millions of dollars, rounded to four decimal places. Uses the provided marketCap when available; otherwise falls back to sharesOutstanding × lastPrice. Omitted when neither source is available."""
 
     name: Optional[str] = None
     r"""Company name"""

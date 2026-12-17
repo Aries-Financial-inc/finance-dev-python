@@ -21,7 +21,7 @@ def test_ownership_get_institutional_ownership_default():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.ownership.get_institutional(
+        res = fd_client.ownership.get(
             cusip="023135106",
             from_=date.fromisoformat("2024-01-01"),
             to=date.fromisoformat("2024-12-31"),
@@ -63,7 +63,7 @@ def test_ownership_get_institutional_portfolio_default():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.ownership.get_portfolio(
+        res = fd_client.ownership.get_institutional_portfolio(
             cik="0001067983",
             from_=date.fromisoformat("2024-01-01"),
             to=date.fromisoformat("2024-12-31"),
@@ -137,7 +137,7 @@ def test_ownership_get_fund_ownership_default():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.ownership.get_fund_data(symbol="<value>")
+        res = fd_client.ownership.get_fund(symbol="<value>")
         assert res.http_meta is not None
         assert res.http_meta.response is not None
         assert res.http_meta.response.status_code == 200

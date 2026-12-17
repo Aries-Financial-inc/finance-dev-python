@@ -4,11 +4,12 @@
 
 ### Available Operations
 
-* [get_executive](#get_executive) - Get Company Executives
-* [get_financial_metrics](#get_financial_metrics) - Get Company Financial Metrics
+* [get_executives](#get_executives) - Get Company Executives
+* [get_metrics](#get_metrics) - Get Company Financial Metrics
+* [get_peers](#get_peers) - Get Company Peers
 * [get_profile](#get_profile) - Get Company Profile
 
-## get_executive
+## get_executives
 
 Retrieve information about company executives and key management personnel including names, titles, compensation, and tenure.
 
@@ -28,7 +29,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.company.get_executive(symbol="AAPL")
+    res = fd_client.company.get_executives(symbol="AAPL")
 
     assert res.company_executive_response is not None
 
@@ -64,7 +65,7 @@ with FinanceDev(
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
 
-## get_financial_metrics
+## get_metrics
 
 Retrieve key financial metrics and ratios including market capitalization, P/E ratio, dividend yield, profit margins, and return on equity.
 
@@ -84,7 +85,7 @@ with FinanceDev(
     ),
 ) as fd_client:
 
-    res = fd_client.company.get_financial_metrics(symbol="AAPL", metric=models.GetCompanyMetricsMetric.ALL)
+    res = fd_client.company.get_metrics(symbol="AAPL", metric=models.GetCompanyMetricsMetric.ALL)
 
     assert res.basic_financials is not None
 
@@ -104,6 +105,62 @@ with FinanceDev(
 ### Response
 
 **[models.GetCompanyMetricsResponse](../../models/getcompanymetricsresponse.md)**
+
+### Errors
+
+| Error Type                         | Status Code                        | Content Type                       |
+| ---------------------------------- | ---------------------------------- | ---------------------------------- |
+| errors.AuthenticationErrorEnvelope | 400                                | application/json                   |
+| errors.ErrorResponse               | 400                                | application/json                   |
+| errors.ErrorResponse               | 401                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 401                                | application/json                   |
+| errors.ErrorResponse               | 403                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 403                                | application/json                   |
+| errors.ErrorResponse               | 404                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 404                                | application/json                   |
+| errors.ErrorResponse               | 500                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
+| errors.APIError                    | 4XX, 5XX                           | \*/\*                              |
+
+## get_peers
+
+Retrieve a list of peer companies within the same industry or sector that are comparable in size and business model.
+
+Returns 404 Not Found with error code `NOT_FOUND` when no peers are available for the specified symbol.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="getCompanyPeers" method="get" path="/v1/company/peers" example="default" -->
+```python
+from finance_dev import FinanceDev, models
+
+
+with FinanceDev(
+    security=models.Security(
+        client_id="<YOUR_CLIENT_ID_HERE>",
+        client_secret="<YOUR_CLIENT_SECRET_HERE>",
+    ),
+) as fd_client:
+
+    res = fd_client.company.get_peers(symbol="AAPL")
+
+    assert res.company_peers_response is not None
+
+    # Handle response
+    print(res.company_peers_response)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         | Example                                                             |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `symbol`                                                            | *str*                                                               | :heavy_check_mark:                                                  | Stock ticker symbol to research, such as AAPL.                      | AAPL                                                                |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |                                                                     |
+
+### Response
+
+**[models.GetCompanyPeersResponse](../../models/getcompanypeersresponse.md)**
 
 ### Errors
 

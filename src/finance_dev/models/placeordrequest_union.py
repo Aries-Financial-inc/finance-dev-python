@@ -47,8 +47,6 @@ class PlaceOrdRequest2TypedDict(TypedDict):
     """
     account_id: NotRequired[str]
     r"""Account identifier; provide accountId or tradingAccountId. Both may be supplied."""
-    client_id: NotRequired[str]
-    r"""Optional identifier from your app. Send this when you want to tag orders by app, user, strategy, or integration for your own reconciliation."""
     currency: NotRequired[str]
     r"""Three-letter currency code for the order. Use USD for U.S. dollar orders unless your integration supports another currency."""
     legs: NotRequired[List[OrdLegTypedDict]]
@@ -101,9 +99,6 @@ class PlaceOrdRequest2(BaseModel):
     account_id: Annotated[Optional[str], pydantic.Field(alias="accountId")] = None
     r"""Account identifier; provide accountId or tradingAccountId. Both may be supplied."""
 
-    client_id: Annotated[Optional[str], pydantic.Field(alias="clientId")] = None
-    r"""Optional identifier from your app. Send this when you want to tag orders by app, user, strategy, or integration for your own reconciliation."""
-
     currency: Optional[str] = None
     r"""Three-letter currency code for the order. Use USD for U.S. dollar orders unless your integration supports another currency."""
 
@@ -145,9 +140,7 @@ class PlaceOrdRequest2(BaseModel):
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
-        optional_fields = set(
-            ["accountId", "clientId", "currency", "legs", "price", "stopPrice"]
-        )
+        optional_fields = set(["accountId", "currency", "legs", "price", "stopPrice"])
         serialized = handler(self)
         m = {}
 
@@ -193,8 +186,6 @@ class PlaceOrdRequest1TypedDict(TypedDict):
     - `STOP` — Sits inactive until the market hits `stopPrice`, then converts to a market order. Common for stop-loss exits. Requires the `stopPrice` field.
     - `STOP_LIMIT` — Sits inactive until the market hits `stopPrice`, then converts to a limit order at `price`. More control than `STOP`, but the limit may not fill. Requires both `stopPrice` and `price`.
     """
-    client_id: NotRequired[str]
-    r"""Optional identifier from your app. Send this when you want to tag orders by app, user, strategy, or integration for your own reconciliation."""
     currency: NotRequired[str]
     r"""Three-letter currency code for the order. Use USD for U.S. dollar orders unless your integration supports another currency."""
     legs: NotRequired[List[OrdLegTypedDict]]
@@ -246,9 +237,6 @@ class PlaceOrdRequest1(BaseModel):
     - `STOP_LIMIT` — Sits inactive until the market hits `stopPrice`, then converts to a limit order at `price`. More control than `STOP`, but the limit may not fill. Requires both `stopPrice` and `price`.
     """
 
-    client_id: Annotated[Optional[str], pydantic.Field(alias="clientId")] = None
-    r"""Optional identifier from your app. Send this when you want to tag orders by app, user, strategy, or integration for your own reconciliation."""
-
     currency: Optional[str] = None
     r"""Three-letter currency code for the order. Use USD for U.S. dollar orders unless your integration supports another currency."""
 
@@ -296,7 +284,7 @@ class PlaceOrdRequest1(BaseModel):
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
         optional_fields = set(
-            ["clientId", "currency", "legs", "price", "stopPrice", "tradingAccountId"]
+            ["currency", "legs", "price", "stopPrice", "tradingAccountId"]
         )
         serialized = handler(self)
         m = {}

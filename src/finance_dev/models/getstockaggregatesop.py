@@ -14,7 +14,7 @@ from finance_dev.types import BaseModel, UNSET_SENTINEL
 from finance_dev.utils import FieldMetadata, QueryParamMetadata
 import pydantic
 from pydantic import field_serializer, model_serializer
-from typing import Optional
+from typing import Callable, Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
@@ -146,6 +146,8 @@ class GetStockAggregatesResponseTypedDict(TypedDict):
 
 
 class GetStockAggregatesResponse(BaseModel):
+    next: Callable[[], Optional[GetStockAggregatesResponse]]
+
     http_meta: Annotated[Optional[HTTPMetadata], pydantic.Field(exclude=True)] = None
 
     stock_aggregates_response: Optional[StockAggregatesResponse] = None

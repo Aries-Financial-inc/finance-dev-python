@@ -24,18 +24,63 @@ func pathPutV1ConfigWatchlist(dir *logging.HTTPFileDirectory, rt *tracking.Reque
 		count := rt.GetRequestCount(test, instanceID)
 
 		switch fmt.Sprintf("%s[%d]", test, count) {
+		case "replaceConfigWatchlists-resetToDefault[0]":
+			dir.HandlerFunc("replaceConfigWatchlists", testReplaceConfigWatchlistsReplaceConfigWatchlistsResetToDefault0)(w, req)
 		case "replaceConfigWatchlists-replaceAll[0]":
 			dir.HandlerFunc("replaceConfigWatchlists", testReplaceConfigWatchlistsReplaceConfigWatchlistsReplaceAll0)(w, req)
 		case "replaceConfigWatchlists-resetAll[0]":
 			dir.HandlerFunc("replaceConfigWatchlists", testReplaceConfigWatchlistsReplaceConfigWatchlistsResetAll0)(w, req)
 		case "replaceConfigWatchlists-replaced[0]":
 			dir.HandlerFunc("replaceConfigWatchlists", testReplaceConfigWatchlistsReplaceConfigWatchlistsReplaced0)(w, req)
-		case "replaceConfigWatchlists-resetToDefault[0]":
-			dir.HandlerFunc("replaceConfigWatchlists", testReplaceConfigWatchlistsReplaceConfigWatchlistsResetToDefault0)(w, req)
 		default:
 			http.Error(w, fmt.Sprintf("Unknown test: %s[%d]", test, count), http.StatusBadRequest)
 		}
 	}
+}
+
+func testReplaceConfigWatchlistsReplaceConfigWatchlistsResetToDefault0(w http.ResponseWriter, req *http.Request) {
+	if err := assert.SecurityAuthorizationHeader(req, true, "Bearer"); err != nil {
+		log.Printf("assertion error: %s\n", err)
+		http.Error(w, err.Error(), http.StatusUnauthorized)
+		return
+	}
+	if err := assert.ContentType(req, "application/json", true); err != nil {
+		log.Printf("assertion error: %s\n", err)
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	if err := assert.AcceptHeader(req, []string{"application/json"}); err != nil {
+		log.Printf("assertion error: %s\n", err)
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	if err := assert.HeaderExists(req, "User-Agent"); err != nil {
+		log.Printf("assertion error: %s\n", err)
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	var respBody *components.WatchlistResponse = &components.WatchlistResponse{
+		UserID: types.Int64(98765),
+		Watchlist: []components.Watchlist{
+			components.Watchlist{
+				ID:   types.Int64(12348),
+				Name: types.String("Default"),
+			},
+		},
+	}
+	respBodyBytes, err := utils.MarshalJSON(respBody, "", true)
+
+	if err != nil {
+		http.Error(
+			w,
+			"Unable to encode response body as JSON: "+err.Error(),
+			http.StatusInternalServerError,
+		)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusCreated)
+	_, _ = w.Write(respBodyBytes)
 }
 
 func testReplaceConfigWatchlistsReplaceConfigWatchlistsReplaceAll0(w http.ResponseWriter, req *http.Request) {
@@ -153,52 +198,6 @@ func testReplaceConfigWatchlistsReplaceConfigWatchlistsReplaced0(w http.Response
 					"BAC",
 					"GS",
 				})),
-			},
-		},
-	}
-	respBodyBytes, err := utils.MarshalJSON(respBody, "", true)
-
-	if err != nil {
-		http.Error(
-			w,
-			"Unable to encode response body as JSON: "+err.Error(),
-			http.StatusInternalServerError,
-		)
-		return
-	}
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(http.StatusCreated)
-	_, _ = w.Write(respBodyBytes)
-}
-
-func testReplaceConfigWatchlistsReplaceConfigWatchlistsResetToDefault0(w http.ResponseWriter, req *http.Request) {
-	if err := assert.SecurityAuthorizationHeader(req, true, "Bearer"); err != nil {
-		log.Printf("assertion error: %s\n", err)
-		http.Error(w, err.Error(), http.StatusUnauthorized)
-		return
-	}
-	if err := assert.ContentType(req, "application/json", true); err != nil {
-		log.Printf("assertion error: %s\n", err)
-		http.Error(w, err.Error(), http.StatusBadRequest)
-		return
-	}
-	if err := assert.AcceptHeader(req, []string{"application/json"}); err != nil {
-		log.Printf("assertion error: %s\n", err)
-		http.Error(w, err.Error(), http.StatusBadRequest)
-		return
-	}
-	if err := assert.HeaderExists(req, "User-Agent"); err != nil {
-		log.Printf("assertion error: %s\n", err)
-		http.Error(w, err.Error(), http.StatusBadRequest)
-		return
-	}
-	var respBody *components.WatchlistResponse = &components.WatchlistResponse{
-		UserID: types.Int64(98765),
-		Watchlist: []components.Watchlist{
-			components.Watchlist{
-				ID:      types.Int64(12348),
-				Name:    types.String("Default"),
-				Symbols: optionalnullable.From(types.Pointer([]string{})),
 			},
 		},
 	}

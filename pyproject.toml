@@ -1,10 +1,32 @@
 [project]
 name = "finance_dev"
-version = "0.10.0"
-description = "Python Client SDK to interact with finance.dev."
-authors = [{ name = "Aries Financial" },]
-readme = "README.md"
+version = "0.11.0"
+description = "Official Python SDK for the Aries API (Finance.dev): trade stocks, ETFs, options and prediction markets, with real-time market data and WebSockets."
+authors = [{ name = "aries.com" },]
+readme = "README-PYPI.md"
 requires-python = ">=3.10"
+keywords = [
+    "finance.dev", "aries", "aries api", "stock market api", "stock api", "trading api",
+    "brokerage api", "options api", "prediction market api", "market data",
+    "real-time stock data", "paper trading", "websocket", "sdk", "python",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
 dependencies = [
     "httpcore >=1.0.9",
     "httpx >=0.28.1",
@@ -12,6 +34,10 @@ dependencies = [
     "pydantic >=2.11.2",
     "websockets >=15.0,<18.0",
 ]
+urls.homepage = "https://finance.dev"
+urls.repository = "https://github.com/Aries-Financial-inc/finance-dev-python"
+urls.documentation = "https://finance.dev/sdks/python/overview"
+license = { text = "Apache-2.0" }
 
 [dependency-groups]
 dev = [

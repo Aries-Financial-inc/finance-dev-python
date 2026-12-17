@@ -67,6 +67,7 @@ def test_accounts_get_account_balance():
             account_id="TEST-ACCOUNT-001",
             amount_available_to_withdraw="100000",
             balance="248874.14377781",
+            cash_balance="105000",
             cost_of_positions="180000",
             credit="0",
             credit_remaining="0",
@@ -75,12 +76,11 @@ def test_accounts_get_account_balance():
             day_total_pnl="549.64",
             day_trade_buying_power="50000",
             day_trade_overnight_reg_t_buying_power="48000",
-            freestock_frozen_cash="0",
+            funds_available_for_withdrawal="98500",
             gross_margin="120000",
             held_back_funds="0",
             intraday_margin_balance="7000",
             maint_req="75000",
-            market_value="180836.64377781",
             net_buying_power="125000.5",
             open_pnl="836.64377781",
             option_buying_power="25000",
@@ -105,6 +105,30 @@ def test_accounts_get_account_balance():
             unsettled_funds="5000",
             value_bought="45000",
             value_sold="12000",
+        )
+
+
+def test_accounts_get_user_accounts():
+    test_http_client = create_test_http_client("getUserAccounts")
+
+    with FinanceDev(
+        server_url=os.getenv("TEST_SERVER_URL", "http://localhost:18080"),
+        client=test_http_client,
+        security=models.Security(
+            client_id="<YOUR_CLIENT_ID_HERE>",
+            client_secret="<YOUR_CLIENT_SECRET_HERE>",
+            token_url="/_mockserver/oauth2/token",
+        ),
+    ) as fd_client:
+        assert fd_client is not None
+
+        res = fd_client.accounts.get()
+        assert res.http_meta is not None
+        assert res.http_meta.response is not None
+        assert res.http_meta.response.status_code == 200
+        assert res.get_accounts_response is not None
+        assert res.get_accounts_response == models.GetAccountsResponse(
+            accounts=[],
         )
 
 
@@ -140,11 +164,9 @@ def test_accounts_get_account_balance_cash_account():
             day_total_pnl="-1.0061",
             day_trade_buying_power="1063.7",
             day_trade_overnight_reg_t_buying_power="265.9",
-            freestock_frozen_cash="0",
             gross_margin="0",
             held_back_funds="0",
             maint_req="0",
-            market_value="32.537",
             net_buying_power="267",
             open_pnl="-5.348",
             option_buying_power="265.9",
@@ -203,12 +225,10 @@ def test_accounts_get_account_balance_margin_account():
             day_total_pnl="549.64",
             day_trade_buying_power="50000",
             day_trade_overnight_reg_t_buying_power="48000",
-            freestock_frozen_cash="0",
             gross_margin="120000",
             held_back_funds="0",
             intraday_margin_balance="7000",
             maint_req="75000",
-            market_value="180836.64377781",
             net_buying_power="125000.5",
             open_pnl="836.64377781",
             option_buying_power="25000",

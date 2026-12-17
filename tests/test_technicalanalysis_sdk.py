@@ -73,7 +73,7 @@ def test_technicalanalysis_sdk_get_technical_patterns_default():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.technical_analysis.get_pattern(
+        res = fd_client.technical_analysis.get_patterns(
             symbol="AAPL", resolution=models.BarResolution.M
         )
         assert res.http_meta is not None
@@ -168,7 +168,7 @@ def test_technicalanalysis_sdk_get_aggregate_technical_indicators_default():
     ) as fd_client:
         assert fd_client is not None
 
-        res = fd_client.technical_analysis.get_technical_indicator(
+        res = fd_client.technical_analysis.get_aggregate_indicators(
             symbol="AAPL", resolution=models.BarResolution.D
         )
         assert res.http_meta is not None
